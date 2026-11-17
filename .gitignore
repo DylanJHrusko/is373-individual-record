@@ -1,0 +1,7 @@
+.env
+**/.env
+*.sqlite
+__pycache__/
+*.pyc
+.claude/
+**/.claude/

@@ -1,0 +1,205 @@
+#!/usr/bin/env python3
+"""RAG Glass Box — run `python3 app.py` and open http://localhost:8000
+
+Commands:
+  python3 app.py               start the web app (default)
+  python3 app.py doctor        test your Gemini key: one embedding + one short answer
+  python3 app.py ingest        pre-embed both document sets (do this the night before)
+  python3 app.py ask "..."     run one question in the terminal, printing every stage
+
+Standard library only: no pip install needed.
+"""
+from __future__ import annotations
+
+import json
+import os
+import mimetypes
+import sys
+import time
+import traceback
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+from glassbox.config import DATA, ROOT, get_settings
+from glassbox.gemini import Gemini, GeminiError
+from glassbox.pipeline import GlassBox
+from glassbox.store import Store
+
+STATIC = ROOT / "static"
+settings = get_settings()
+box = GlassBox(settings, Store(Path(os.environ.get("GLASSBOX_DB", DATA / "glassbox.sqlite"))))
+
+
+def _int(q: dict, key: str, default: int) -> int:
+    try:
+        return int(q.get(key, [default])[0])
+    except (TypeError, ValueError):
+        return default
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "RAGGlassBox/1.0"
+
+    def log_message(self, fmt, *args):  # quieter console
+        if "/api/" in (args[0] if args else ""):
+            sys.stderr.write("  " + (fmt % args) + "\n")
+
+    # ---- plumbing ----
+    def _json(self, data, status: int = 200):
+        body = json.dumps(data).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _sse(self, events):
+        """Server-Sent Events: push each pipeline event to the browser immediately."""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Accel-Buffering", "no")
+        self.end_headers()
+        try:
+            for ev in events:
+                self.wfile.write(f"data: {json.dumps(ev)}\n\n".encode("utf-8"))
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError):
+            return  # browser navigated away
+        except Exception as exc:  # noqa: BLE001
+            traceback.print_exc()
+            self.wfile.write(f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n".encode())
+        self.wfile.write(b'data: {"type": "end"}\n\n')
+        self.wfile.flush()
+
+    def _static(self, rel: str):
+        path = (STATIC / rel).resolve()
+        if STATIC.resolve() not in path.parents or not path.is_file():
+            self.send_error(404)
+            return
+        body = path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", mimetypes.guess_type(path.name)[0] or "application/octet-stream")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    # ---- routes ----
+    def do_GET(self):
+        url = urlparse(self.path)
+        q = parse_qs(url.query)
+        corpus = q.get("corpus", [""])[0]
+        strategy = q.get("strategy", ["paragraph"])[0]
+        size, overlap = _int(q, "size", 120), _int(q, "overlap", 0)
+
+        if url.path == "/":
+            return self._static("index.html")
+        if url.path.startswith("/static/"):
+            return self._static(url.path[len("/static/"):])
+        if url.path == "/api/status":
+            return self._json(box.status())
+        if url.path == "/api/preview":
+            if not corpus:
+                return self._json({"error": "corpus required"}, 400)
+            return self._json(box.preview(corpus, strategy, size, overlap))
+        if url.path == "/api/index":
+            return self._sse(box.build(corpus or "course", strategy, size, overlap))
+        if url.path == "/api/ask":
+            return self._sse(box.ask(
+                q.get("q", [""])[0], _int(q, "k", 4), q.get("mode", ["vector"])[0],
+                q.get("backend", ["gemini"])[0], q.get("rag", ["1"])[0] != "0"))
+        if url.path == "/api/check":
+            return self._sse(box.run_check(_int(q, "k", 4), q.get("mode", ["vector"])[0],
+                                           q.get("backend", ["gemini"])[0]))
+        self.send_error(404)
+
+
+# ------------------------------------------------------------------ CLI commands
+
+def print_events(events):
+    for ev in events:
+        kind = ev.get("type")
+        if kind == "token":
+            print(ev["text"], end="", flush=True)
+        elif kind in ("progress", "warn", "error"):
+            print(f"[{kind}] {ev['message']}")
+        elif kind == "step":
+            sid = ev["id"]
+            if sid == "generate":
+                print()
+            summary = {k: v for k, v in ev.items() if k not in ("type", "preview", "lists", "user", "system", "answer")}
+            print(f"── {sid.upper()} ── {json.dumps(summary)[:400]}")
+            if sid == "retrieve":
+                for name, cards in ev["lists"].items():
+                    print(f"   {name:8s}: " + ", ".join(f"{c['id']}({c['score']})" for c in cards))
+        elif kind == "ready":
+            st = ev["status"]
+            print(f"[ready] {st['corpus']}: {st['chunk_count']} chunks, Gemini vectors: {st['gemini_ready']}")
+
+
+def doctor():
+    print(f"Embedding model: {settings.embed_model} ({settings.embed_dim} dims)")
+    print(f"Chat model:      {settings.chat_model}")
+    if not settings.has_key:
+        print("✗ GEMINI_API_KEY is not set. Copy .env.example to .env and paste your key.")
+        return 1
+    g = Gemini(settings)
+    try:
+        t = time.perf_counter()
+        v = g.embed_batch(["Who organizes workshops?"], "RETRIEVAL_QUERY")[0]
+        print(f"✓ Embedding OK: {len(v)} numbers in {int((time.perf_counter()-t)*1000)} ms. First five: {[round(x, 4) for x in v[:5]]}")
+        if g._nested_config:
+            print("  (API needed the embedContentConfig request shape — handled automatically)")
+    except GeminiError as exc:
+        print(f"✗ Embedding failed: {exc}")
+        return 1
+    try:
+        t = time.perf_counter()
+        print("✓ Generation: ", end="", flush=True)
+        for piece in g.iter_stream(g.open_stream("Reply in one short sentence.", "Say hello to an IS373 class.")):
+            if "text" in piece:
+                print(piece["text"], end="", flush=True)
+            else:
+                print(f"\n  ({int((time.perf_counter()-t)*1000)} ms, usage={piece['usage']})")
+    except GeminiError as exc:
+        print(f"\n✗ Generation failed: {exc}")
+        print("  Tip: set GEMINI_CHAT_MODEL in .env to a model your key can use.")
+        return 1
+    print("All good — run `python3 app.py ingest`, then `python3 app.py`.")
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    cmd = argv[1] if len(argv) > 1 else "serve"
+    if cmd == "doctor":
+        return doctor()
+    if cmd == "ingest":
+        for corpus in ("club", "course"):
+            print(f"\n== {corpus} ==")
+            print_events(box.build(corpus))
+        return 0
+    if cmd == "ask":
+        print_events(box.build("course" if len(argv) < 4 else argv[3]))
+        print_events(box.ask(argv[2] if len(argv) > 2 else "What is chunking?"))
+        return 0
+    if cmd != "serve":
+        print(__doc__)
+        return 2
+
+    print("Building the index…")
+    print_events(box.build("course"))
+    server = ThreadingHTTPServer(("127.0.0.1", settings.port), Handler)
+    server.daemon_threads = True
+    print(f"\n  RAG Glass Box running →  http://localhost:{settings.port}\n  (Ctrl+C to stop)\n")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nbye")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

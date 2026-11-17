@@ -1,0 +1,8 @@
+[
+  {"question": "Who reviews membership applications?", "kind": "exact fact", "expect_docs": ["committee"]},
+  {"question": "How much does it cost to join per year?", "kind": "paraphrase", "expect_docs": ["membership"]},
+  {"question": "Where can I get help joining?", "kind": "paraphrase", "expect_docs": ["contacts", "membership", "conduct"]},
+  {"question": "Can visitors come to the workshops?", "kind": "exact fact", "expect_docs": ["events"]},
+  {"question": "Does the secretary approve membership applications?", "kind": "relationship", "expect_docs": ["committee", "membership"]},
+  {"question": "Who is the club president?", "kind": "unanswerable", "expect_docs": [], "expect_abstain": true}
+]

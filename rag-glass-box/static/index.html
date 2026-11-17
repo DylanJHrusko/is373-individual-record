@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Glass Box</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◇</span>
+    <div>
+      <h1>RAG Glass Box</h1>
+      <p class="sub">Watch retrieval-augmented generation happen, one stage at a time.</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <label class="field">Documents
+      <select id="corpus"></select>
+    </label>
+    <div id="pills" class="pills"></div>
+  </div>
+</header>
+
+<main>
+  <!-- Ask bar -->
+  <section class="card ask">
+    <form id="ask-form" autocomplete="off">
+      <input id="question" type="text" placeholder="Ask a question about the documents…" maxlength="500" required>
+      <button type="submit" id="ask-btn">Ask</button>
+    </form>
+    <div class="controls">
+      <div class="seg" id="mode" role="radiogroup" aria-label="Retrieval method">
+        <span class="seg-label">Retrieval</span>
+        <button type="button" data-v="vector" class="on">Vector</button>
+        <button type="button" data-v="keyword">Keyword</button>
+        <button type="button" data-v="hybrid">Hybrid</button>
+        <button type="button" data-v="graph" id="graph-btn">Graph</button>
+      </div>
+      <div class="seg" id="backend" role="radiogroup" aria-label="Vector source">
+        <span class="seg-label">Vectors</span>
+        <button type="button" data-v="gemini" class="on">Gemini</button>
+        <button type="button" data-v="tfidf">TF-IDF (offline)</button>
+      </div>
+      <label class="field inline">Top-k <input type="range" id="k" min="1" max="8" value="4"><output id="k-out">4</output></label>
+      <label class="switch"><input type="checkbox" id="rag" checked><span></span> RAG on</label>
+    </div>
+    <div id="suggested" class="chips"></div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline" id="timeline" aria-label="Pipeline stages">
+    <div class="node" data-step="question"><b>1</b><span>Question</span><em></em></div>
+    <div class="node" data-step="embed"><b>2</b><span>Embed</span><em></em></div>
+    <div class="node" data-step="retrieve"><b>3</b><span>Retrieve</span><em></em></div>
+    <div class="node" data-step="prompt"><b>4</b><span>Prompt</span><em></em></div>
+    <div class="node" data-step="generate"><b>5</b><span>Generate</span><em></em></div>
+    <div class="node" data-step="verify"><b>6</b><span>Verify</span><em></em></div>
+  </section>
+
+  <div class="grid two">
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="num">2</span> Embedding map</h2>
+        <span class="tag" id="map-tag">—</span>
+      </div>
+      <p class="explain" id="map-explain">Every dot is one chunk. Its position comes from its embedding, squashed from hundreds of dimensions to 2 with PCA. Chunks about similar things tend to land near each other.</p>
+      <div class="map-wrap"><svg id="map" viewBox="0 0 640 420" role="img" aria-label="2D map of chunk embeddings"></svg>
+        <div id="map-tip" class="tip" hidden></div></div>
+      <div id="legend" class="legend"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="num">5</span> Answer</h2>
+        <span class="tag" id="answer-tag">waiting</span>
+      </div>
+      <p class="explain" id="answer-explain">The model's reply streams in word by word. Source IDs in [brackets] are checked against what was actually retrieved.</p>
+      <div id="answer" class="answer empty">Ask something to begin.</div>
+      <div id="verify" class="verify"></div>
+      <div id="answer-meta" class="meta"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="num">3</span> Retrieval face-off</h2>
+      <span class="tag" id="ret-tag">—</span>
+    </div>
+    <p class="explain" id="ret-explain">The same question runs through three searches. <b>Keyword (BM25)</b> matches words. <b>Vector</b> matches meaning. <b>Hybrid</b> merges both rankings with reciprocal rank fusion. <b>Graph</b> follows relationships between the things your question names. Only the selected method's chunks go to the model.</p>
+    <div class="faceoff">
+      <div><h3>Keyword <small>BM25</small></h3><ol id="list-keyword" class="hits"></ol></div>
+      <div><h3>Vector <small>cosine</small></h3><ol id="list-vector" class="hits"></ol></div>
+      <div><h3>Hybrid <small>RRF</small></h3><ol id="list-hybrid" class="hits"></ol></div>
+      <div><h3>Graph <small>relationships</small></h3><ol id="list-graph" class="hits"></ol></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="num">3</span> Knowledge graph</h2>
+      <span class="tag" id="graph-tag">—</span>
+    </div>
+    <p class="explain" id="graph-explain">Gemini read every chunk and wrote down its facts as <b>subject → relation → object</b>, each linked to the chunk it came from. For a question, graph retrieval finds the entities it names and follows their connections up to 2 steps out.</p>
+    <div class="graph-layout">
+      <div class="map-wrap"><svg id="graph" viewBox="0 0 720 400" role="img" aria-label="Knowledge graph neighborhood of the question"></svg></div>
+      <div><h3>Facts found</h3><ol id="facts" class="facts"></ol></div>
+    </div>
+  </section>
+
+  <div class="grid two">
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="num">4</span> Prompt inspector</h2>
+        <span class="tag" id="prompt-tag">—</span>
+      </div>
+      <p class="explain">This is exactly what the model reads. RAG is mostly careful prompt building: rules, then evidence, then the question.</p>
+      <details open><summary>System instructions</summary><pre id="prompt-system" class="prompt"></pre></details>
+      <details open><summary>User message (sources + question)</summary><pre id="prompt-user" class="prompt tall"></pre></details>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2><span class="num">2</span> Your question as numbers</h2>
+        <span class="tag" id="fp-tag">—</span>
+      </div>
+      <p class="explain" id="fp-explain">An embedding is just a long list of numbers. Each square is one number: orange is positive, blue is negative, and stronger color means a bigger value.</p>
+      <div id="fingerprint" class="fingerprint"></div>
+      <h3 class="log-title">Live event trace</h3>
+      <ol id="log" class="log"></ol>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="num">1</span> Chunking lab</h2>
+      <span class="tag" id="chunk-tag">—</span>
+    </div>
+    <p class="explain">How you split documents changes what can be found. Move the sliders to re-chunk instantly (no API calls). <b>Apply</b> rebuilds the index and only embeds chunks it hasn't seen before.</p>
+    <div class="controls">
+      <div class="seg" id="strategy">
+        <span class="seg-label">Strategy</span>
+        <button type="button" data-v="paragraph" class="on">Paragraphs</button>
+        <button type="button" data-v="fixed">Fixed words</button>
+      </div>
+      <label class="field inline">Max words <input type="range" id="size" min="30" max="400" step="10" value="120"><output id="size-out">120</output></label>
+      <label class="field inline">Overlap <input type="range" id="overlap" min="0" max="60" step="5" value="0"><output id="overlap-out">0</output></label>
+      <label class="field inline">Show <select id="chunk-doc"></select></label>
+      <button type="button" id="apply" class="secondary">Apply &amp; rebuild</button>
+    </div>
+    <div id="chunk-stats" class="stats"></div>
+    <div id="chunks" class="chunks"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2><span class="num">6</span> Check mode</h2>
+      <span class="tag" id="check-tag">—</span>
+    </div>
+    <p class="explain">The professor's guide says to <i>check the system, not just the chatbot</i>. This runs the prepared questions, including one the documents can't answer, and checks whether retrieval found the expected source and whether the model admitted when it didn't know.</p>
+    <button type="button" id="run-check" class="secondary">Run test questions</button>
+    <div class="table-wrap"><table id="check-table" hidden>
+      <thead><tr><th>#</th><th>Question</th><th>Type</th><th>Expected</th><th>Retrieved</th><th>Verdict</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer class="foot">Local teaching demo · Documents: IS373 RAG student handouts and the lab's fictional Harbor Club fixtures · Models via the Gemini API</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
