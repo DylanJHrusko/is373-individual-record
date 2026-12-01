@@ -161,7 +161,7 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
 - **Hosted mode:** `/api/status` reports `"public": true`. A re-chunk request was refused, with 124 cache hits and 0 new embeddings.
 - **Other sites:** `trifffling.com`, `www`, `qa` and `calc` all still returned HTTPS 200. The deploy didn't touch my other five containers or Traefik.
 - **Problem found while deploying:** Docker Hub refused the droplet's pull with HTTP 429. That IP had used all of its 100 anonymous pulls per hour, probably because my trifffling-site WUD updater polls Docker Hub. **Decision:** I copied the exact CI-published image (same commit label) from my laptop with `docker save`, then ran `docker load` on the server, instead of rebuilding there. **Next:** log the droplet in to Docker Hub with a read-only token, so future pulls get the higher authenticated limit.
-- **Key incident:** while deploying, the Gemini key was accidentally pasted at a prompt that showed what was typed, so it appeared in my local terminal and in my AI-assistant session. It wasn't published or saved on disk. **Decision:** replace it with a new server-only key restricted to the droplet's IP, and revoke the old one. *(Pending.)*
+- **Key incident:** while deploying, the Gemini key was accidentally pasted at a prompt that showed what was typed, so it appeared in my local terminal and in my AI-assistant session. It wasn't published or saved on disk. **Decision:** replace it with a separate server-only key, and revoke the old one. **Done Dec 1, 2026 (~18:30 UTC):** the server now uses a different key, one that was never displayed anywhere. It was entered at a hidden prompt and stored as a root-provisioned secret file. After the swap, a live public question ("Who introduced Sentence-BERT, and when?") got a live answer citing `embeddings#2` with a green check. *Still to do:* revoke the exposed key, and restrict the new key to the droplet's IP and the Generative Language API.
 
 - **Pipeline:** the same model as my `is373_ci_cd` calculator. [GitHub Actions](../.github/workflows/rag-glass-box.yml) runs the unit tests, builds one image, and smoke-tests that exact image. On `main` only, it pushes the image to Docker Hub as `dylanhrusko/rag-glass-box:prod` and `:sha-<commit>`. The droplet pulls it, by hand or with the optional WUD updater, so GitHub holds no SSH key to my server.
 - **Host:** my existing DigitalOcean droplet, behind Traefik on the existing `hosting-web` network. HTTPS comes from the entry point's Let's Encrypt resolver. The planned hostname is `rag.trifffling.com` (DNS record still to be added).
@@ -200,6 +200,6 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
   - Do the partner walkthrough and log the feedback as a GitHub issue. Ask whether `build` should count as correct evidence for course Q3.
   - Reject citations on abstained answers.
   - Check my real free-tier limits in AI Studio.
-  - Replace the exposed Gemini key with an IP-restricted server-only key, and revoke the old one.
+  - Revoke the exposed Gemini key (already replaced on the server), and add IP and API restrictions to the new server key.
   - Log the droplet in to Docker Hub with a read-only token (pull limit).
   - Apply the server's pending security updates and reboot at a quiet time.
