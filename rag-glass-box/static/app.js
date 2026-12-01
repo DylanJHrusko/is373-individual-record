@@ -449,7 +449,9 @@ function rebuild(corpus) {
   if (ui.source) return;
   ui.t0 = 0;
   $("#apply").disabled = true; $("#ask-btn").disabled = true;
-  const params = new URLSearchParams({ corpus, strategy: ui.strategy, size: $("#size").value, overlap: $("#overlap").value });
+  const params = ui.public   // hosted: switching doc sets always uses the default (cached) chunking
+    ? new URLSearchParams({ corpus, strategy: "paragraph", size: 120, overlap: 0 })
+    : new URLSearchParams({ corpus, strategy: ui.strategy, size: $("#size").value, overlap: $("#overlap").value });
   log("step", `rebuilding index: ${params}`);
   stream(`/api/index?${params}`, (ev) => {
     if (ev.type === "ready") {
@@ -457,7 +459,7 @@ function rebuild(corpus) {
       resetTimeline();
       log("step", `index ready: ${ev.status.chunk_count} chunks`);
     } else if (ev.message) log(ev.type, ev.message);
-  }, () => { $("#apply").disabled = false; $("#ask-btn").disabled = false; });
+  }, () => { $("#apply").disabled = !!ui.public; $("#ask-btn").disabled = false; });
 }
 
 // ------------------------------------------------------------------ check mode
@@ -510,6 +512,13 @@ async function init() {
     log("progress", "The server is still building its index (first start can take a few minutes)…");
     await new Promise((r) => setTimeout(r, 5000));
     ui.status = await api("/api/status");
+  }
+  if (ui.status.public) {
+    // Hosted demo: re-chunking would spend embedding quota and change the index for everyone.
+    ui.public = true;
+    $("#apply").disabled = true;
+    $("#apply").title = "Turned off on the hosted demo. Run the app locally to rebuild with other chunk sizes.";
+    $("#apply").textContent = "Rebuild (local only)";
   }
   renderStatus();
   loadPreview();

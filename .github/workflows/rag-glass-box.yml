@@ -70,6 +70,10 @@ jobs:
           echo "rate-limit codes: $codes"
           echo "$codes" | grep -q 429
           test "$(docker inspect -f '{{.Config.User}}' smoke)" = "10001:10001"
+          # Hosted mode: re-chunking is refused (no new embedding spend), doc-set switching still works
+          curl -fsS http://127.0.0.1:18092/api/status | grep -q '"public": true'
+          docker restart smoke >/dev/null; sleep 3
+          curl -fsS -N --max-time 20 "http://127.0.0.1:18092/api/index?corpus=club&strategy=fixed&size=40" | grep -q "Re-chunking is turned off"
 
       - name: Show container log on failure
         if: failure()

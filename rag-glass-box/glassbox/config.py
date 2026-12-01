@@ -41,10 +41,23 @@ class Settings:
         return bool(self.api_key)
 
 
+def read_api_key() -> str:
+    """GEMINI_API_KEY_FILE (a mounted secret file) wins over GEMINI_API_KEY.
+    On the server the key lives only in a root-owned file, never in an environment
+    variable, so `docker inspect` and the container's process environment don't show it."""
+    path = os.environ.get("GEMINI_API_KEY_FILE", "").strip()
+    if path:
+        try:
+            return Path(path).read_text(encoding="utf-8").strip()
+        except OSError:
+            return ""   # missing or unreadable: run in offline mode rather than crash
+    return os.environ.get("GEMINI_API_KEY", "").strip()
+
+
 def get_settings() -> Settings:
     load_dotenv()
     return Settings(
-        api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
+        api_key=read_api_key(),
         embed_model=os.environ.get("GEMINI_EMBED_MODEL", "gemini-embedding-001"),
         chat_model=os.environ.get("GEMINI_CHAT_MODEL", "gemini-3.5-flash-lite"),
         embed_dim=int(os.environ.get("GEMINI_EMBED_DIM", "768")),

@@ -158,7 +158,10 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
 - **Models:** Gemini free tier. Embeddings use `gemini-embedding-001` (768 dims). Chat uses `gemini-3.5-flash-lite`. The app throttles itself to 90 embeddings and 10 chat calls per minute. No paid services, no model training.
 - **Storage:** a SQLite file on a Docker volume (`/data`), so the embedding cache survives redeploys. It can be seeded from my laptop so the first start makes no Gemini calls. No separate database service, so there's nothing to expose.
 - **Security:**
-  - The API key is only in the server's `.env`.
+  - The API key is only in a root-provisioned secret file on the server (UID 10001, mode 400), mounted read-only into the container. It's never an environment variable, and never in the image, the repo or GitHub. **Checked locally Dec 1, 2026:** the key appeared in none of `docker inspect`, `docker compose config`, the container environment, the logs, the image layers, or any HTTP response. The app also redacts it from anything sent to a browser.
+  - Planned: a separate server-only key restricted to the droplet's IP and the Generative Language API, on a project with no billing.
+  - Hosted mode turns off re-chunking, so visitors can't spend embedding quota. Switching doc sets still works because both are cached.
+  - The rate limit uses the address Traefik adds (the last `X-Forwarded-For` entry). **Checked locally:** spoofing a fake first entry still hit 429.
   - The container runs read-only, as UID 10001, with all capabilities dropped and `no-new-privileges`.
   - `ingest` is CLI-only.
   - The routes that spend Gemini quota are rate-limited per client IP (HTTP 429).

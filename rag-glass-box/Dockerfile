@@ -25,7 +25,7 @@ ARG BUILT_AT=unavailable
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     HOST=0.0.0.0 PORT=8000 \
     GLASSBOX_DB=/data/glassbox.sqlite \
-    RATE_LIMIT_PER_MINUTE=20 \
+    RATE_LIMIT_PER_MINUTE=20 PUBLIC_MODE=1 \
     COMMIT_SHA=$COMMIT_SHA BUILT_AT=$BUILT_AT
 LABEL org.opencontainers.image.source="https://github.com/DylanJHrusko/is373-individual-record" \
       org.opencontainers.image.revision="$COMMIT_SHA" \

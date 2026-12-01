@@ -1,5 +1,8 @@
 # Production on the droplet. Run from a checkout of this folder (for example /opt/rag-glass-box).
-# The server's ignored .env supplies GEMINI_API_KEY, APP_HOST and TRAEFIK_NETWORK.
+# The server's .env holds only non-secret settings (APP_HOST, TRAEFIK_NETWORK).
+# The Gemini key lives in ./secrets/gemini_api_key: owned by UID 10001, mode 400, mounted
+# read-only at /run/secrets/gemini_api_key. It is never an environment variable, so it does
+# not show up in `docker inspect`, `docker compose config` or the container's environment.
 # This joins the existing Traefik network; it never starts another proxy.
 name: rag-glass-box
 
@@ -19,6 +22,10 @@ services:
     environment:
       HOST: 0.0.0.0
       GLASSBOX_DB: /data/glassbox.sqlite
+      GEMINI_API_KEY_FILE: /run/secrets/gemini_api_key
+      PUBLIC_MODE: "1"
+    secrets:
+      - gemini_api_key
     volumes:
       - rag-data:/data            # embedding + graph + answer cache survives redeploys
     ports:
@@ -59,6 +66,10 @@ services:
     labels:
       wud.watch: "false"
     restart: unless-stopped
+
+secrets:
+  gemini_api_key:
+    file: ./secrets/gemini_api_key
 
 networks:
   hosting:

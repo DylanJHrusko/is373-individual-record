@@ -15,21 +15,30 @@ Traefik      → https://APP_HOST → container port 8000 on network hosting-web
 
 **2. DNS.** Add an A record for the hostname (for example `rag.trifffling.com`) pointing to the droplet. That's what I did for `calc.trifffling.com`.
 
-**3. On the droplet** (over SSH, as my non-root user, with `sudo` for Docker):
+**3. On the droplet** (over SSH as `dylanh`; `sudo` asks for my password):
 
 ```bash
-sudo mkdir -p /opt/rag-glass-box && sudo chown "$USER" /opt/rag-glass-box
-cd /opt/rag-glass-box
+sudo mkdir -p /opt/rag-glass-box/secrets && sudo chown "$USER" /opt/rag-glass-box && cd /opt/rag-glass-box
 curl -fsSLO https://raw.githubusercontent.com/DylanJHrusko/is373-individual-record/main/rag-glass-box/compose.yaml
-cat > .env <<'EOF'
-GEMINI_API_KEY=paste-key-here
-APP_HOST=rag.trifffling.com
-TRAEFIK_NETWORK=hosting-web
-RATE_LIMIT_PER_MINUTE=20
-EOF
-chmod 600 .env
+printf 'APP_HOST=rag.trifffling.com\nTRAEFIK_NETWORK=hosting-web\n' > .env     # no secrets in here
 sudo docker network ls | grep hosting-web     # the existing Traefik network must already exist
 ```
+
+**The Gemini key goes into a file that only the container's user can read.** It never goes into `.env`, an environment variable, the image, the repo or GitHub. `read -s` keeps it off the screen and out of shell history:
+
+```bash
+read -rsp "Gemini key: " K && printf '%s' "$K" | sudo tee secrets/gemini_api_key >/dev/null && unset K && echo
+sudo chown 10001:10001 secrets/gemini_api_key && sudo chmod 400 secrets/gemini_api_key && sudo chmod 700 secrets
+```
+
+After this, even my own login can't read the key without `sudo`. The container gets it as a read-only file at `/run/secrets/gemini_api_key`.
+
+**Strongly recommended: a separate, locked-down key for the server.** In AI Studio, create a new key just for the droplet. Then, in Google Cloud Console → APIs & Services → Credentials → that key:
+- **Application restrictions → IP addresses:** `157.230.95.176`. Then a copied key is useless from anywhere else.
+- **API restrictions:** only the "Generative Language API".
+- **No billing account** on that project, so the worst case is running out of free quota, not a bill.
+
+My laptop keeps its own key, and either one can be revoked without touching the other.
 
 **4. Optional: seed the cache so the first start makes no Gemini calls.** Without a seed, the first start embeds 124 chunks and extracts the graph, paced for the free tier, which takes several minutes. The page shows "still building" until it finishes. To seed, copy my laptop's cache into the volume:
 
@@ -62,8 +71,10 @@ curl -s https://rag.trifffling.com/health     # public check: expect "status": "
 
 ## What the hosted app does and doesn't protect
 
-- The API key exists only in the server's `.env` (mode 600). The browser never sees it.
+- The API key exists only in `secrets/gemini_api_key` on the server (UID 10001, mode 400, mounted read-only). It isn't an environment variable, so `docker inspect`, `docker compose config`, the container environment and the logs don't contain it. I checked all of those, plus every HTTP response and the image layers, on Dec 1, 2026. As a last line of defense, the app also replaces the key with `[redacted]` in anything it sends to a browser.
+- Hosted mode (`PUBLIC_MODE=1`) turns off re-chunking, so visitors can't spend embedding quota or change the index for everyone. Switching between the two doc sets still works, because both are cached.
+- The rate limit uses the address Traefik adds (the last `X-Forwarded-For` entry), so a fake header can't get around it.
 - `ingest` is CLI-only. The container runs read-only, as UID 10001, with no Linux capabilities. Only the `/data` volume is writable.
 - The routes that spend Gemini quota (`/api/ask`, `/api/check`, `/api/index`) are limited per client IP. The default is 20 units a minute; a check run costs 6 and a re-index costs 3. Over the limit, the app returns HTTP 429.
-- **Limit:** the app keeps **one shared index**. If a visitor switches the doc set or applies new chunk settings, the change applies to everyone until someone switches back. That's fine for a class demo, but not for a multi-user product.
+- **Limit:** the app keeps **one shared index**. If a visitor switches the doc set, the change applies to everyone until someone switches back. That's fine for a class demo, but not for a multi-user product.
 - **Limit:** the free-tier Gemini quota is per Google project. A busy class demo can run out. Answers that already ran live replay with a visible "replayed" label.

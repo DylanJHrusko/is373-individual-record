@@ -11,6 +11,7 @@ Standard library only: no pip install needed.
 """
 from __future__ import annotations
 
+import itertools
 import json
 import os
 import mimetypes
@@ -38,6 +39,10 @@ RELEASE = {"commit": os.environ.get("COMMIT_SHA", "local"), "built_at": os.envir
 # Public hosting: limit the routes that spend Gemini quota, per client IP, per minute.
 # 0 turns the limit off (the default for local use). /api/check asks 6 questions, so it costs 6.
 RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_MINUTE", "0"))
+# Hosted mode: visitors may switch doc sets (cached, free) but not re-chunk, because new chunk
+# settings mean new embedding calls on my key and would change the index for every visitor.
+PUBLIC_MODE = os.environ.get("PUBLIC_MODE", "0") == "1"
+DEFAULT_CHUNKING = ("paragraph", 120, 0)
 ROUTE_COST = {"/api/ask": 1, "/api/check": 6, "/api/index": 3}
 _hits: dict[str, list[float]] = {}
 _hits_lock = threading.Lock()
@@ -60,6 +65,21 @@ def rate_limited(client: str, cost: int, now: float | None = None) -> bool:
         return False
 
 
+def redact(text: str) -> str:
+    """Last line of defense: the API key must never appear in anything sent to a browser."""
+    return text.replace(settings.api_key, "[redacted]") if settings.api_key else text
+
+
+def client_ip(handler: BaseHTTPRequestHandler) -> str:
+    """Behind Traefik, the LAST X-Forwarded-For entry is the address Traefik itself saw.
+    Earlier entries are whatever the client claimed, so trusting them would let anyone
+    dodge the rate limit by sending a fake header."""
+    forwarded = handler.headers.get("X-Forwarded-For")
+    if forwarded:
+        return forwarded.split(",")[-1].strip()
+    return handler.client_address[0]
+
+
 def _int(q: dict, key: str, default: int) -> int:
     try:
         return int(q.get(key, [default])[0])
@@ -76,7 +96,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---- plumbing ----
     def _json(self, data, status: int = 200):
-        body = json.dumps(data).encode("utf-8")
+        body = redact(json.dumps(data)).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
@@ -93,13 +113,13 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         try:
             for ev in events:
-                self.wfile.write(f"data: {json.dumps(ev)}\n\n".encode("utf-8"))
+                self.wfile.write(f"data: {redact(json.dumps(ev))}\n\n".encode("utf-8"))
                 self.wfile.flush()
         except (BrokenPipeError, ConnectionResetError):
             return  # browser navigated away
         except Exception as exc:  # noqa: BLE001
             traceback.print_exc()
-            self.wfile.write(f"data: {json.dumps({'type': 'error', 'message': str(exc)})}\n\n".encode())
+            self.wfile.write(f"data: {redact(json.dumps({'type': 'error', 'message': str(exc)}))}\n\n".encode())
         self.wfile.write(b'data: {"type": "end"}\n\n')
         self.wfile.flush()
 
@@ -126,8 +146,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if url.path in ROUTE_COST:
             # Behind Traefik the real client is the first X-Forwarded-For address.
-            client = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
-            if rate_limited(client, ROUTE_COST[url.path]):
+            if rate_limited(client_ip(self), ROUTE_COST[url.path]):
                 self.send_response(429)
                 self.send_header("Retry-After", "60")
                 self.send_header("Content-Length", "0")
@@ -144,12 +163,18 @@ class Handler(BaseHTTPRequestHandler):
         if url.path.startswith("/static/"):
             return self._static(url.path[len("/static/"):])
         if url.path == "/api/status":
-            return self._json(box.status())
+            return self._json({**box.status(), "public": PUBLIC_MODE})
         if url.path == "/api/preview":
             if not corpus:
                 return self._json({"error": "corpus required"}, 400)
             return self._json(box.preview(corpus, strategy, size, overlap))
         if url.path == "/api/index":
+            if PUBLIC_MODE and (strategy, size, overlap) != DEFAULT_CHUNKING:
+                note = {"type": "warn", "message": "Re-chunking is turned off on the hosted demo "
+                        "(it would spend embedding quota and change the index for everyone). "
+                        "Using the default settings. Run the app locally to try other chunk sizes."}
+                strategy, size, overlap = DEFAULT_CHUNKING
+                return self._sse(itertools.chain([note], box.build(corpus or "course", strategy, size, overlap)))
             return self._sse(box.build(corpus or "course", strategy, size, overlap))
         if url.path == "/api/ask":
             return self._sse(box.ask(
