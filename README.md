@@ -33,14 +33,14 @@ Status labels: **planned** (not run yet), **observed locally** (I ran it on my l
 | Research question and intended user | [Question](docs/2-rag-technical.md#research-question-and-user) | decided |
 | Original technical sources and dates checked | [Sources](docs/2-rag-technical.md#technical-sources) | done (Gemini docs re-read Dec 1, 2026) |
 | Vector vs. graph comparison and choice | [Vector vs. graph](docs/2-rag-technical.md#vector-vs-graph-and-the-keyword-baseline) | decided: both, plus a BM25 baseline |
-| Chosen architecture | [Architecture](docs/2-rag-technical.md#architecture) | built locally; hosting planned |
+| Chosen architecture | [Architecture](docs/2-rag-technical.md#architecture) | built; **hosted** at [rag.trifffling.com](https://rag.trifffling.com) (Dec 1, 2026) |
 | Permitted-source manifest | [Manifest](docs/2-rag-technical.md#permitted-source-manifest) | done |
 | Sample representation (chunk + graph facts) | [Representation](docs/2-rag-technical.md#sample-representation-one-source-traced) | **observed locally**: live trace, Dec 1, 2026 |
 | Evaluation questions + live results | [Evaluation](docs/2-rag-technical.md#live-evaluation-results-dec-1-2026) | **observed locally**: 44/48 across 4 modes, Dec 1, 2026 |
 | Unit tests | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | **observed locally**: 20/20 pass, Nov 17 and Dec 1, 2026 |
 | Re-import (no duplicates) | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | **observed locally**, Dec 1, 2026 |
 | Partner walkthrough | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | planned (needs a classmate) |
-| Stories and checks for Build | [Stories](docs/2-rag-technical.md#observable-stories-and-checks-for-build) | 4 of 5 checks passed locally Dec 1, 2026; UI click check and hosting planned |
+| Stories and checks for Build | [Stories](docs/2-rag-technical.md#observable-stories-and-checks-for-build) | 4 of 5 checks passed locally Dec 1, 2026; app hosted; citation-click UI check planned |
 | Hosting, cost and resource limits | [Hosting](docs/2-rag-technical.md#hosting-and-resource-constraints) | **observed hosted** Dec 1, 2026: [rag.trifffling.com](https://rag.trifffling.com) (commit `5d511c1`) |
 | Next check | [Next](docs/2-rag-technical.md#changed--checked--next) | planned |
 

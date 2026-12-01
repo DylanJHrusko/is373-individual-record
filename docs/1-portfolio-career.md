@@ -138,7 +138,7 @@ Both layouts use the same content above.
 ## Peer check
 
 **Status: planned. Not done yet.** I will ask a classmate:
-1. Does the target reader (app/backend intern recruiter) follow from the three postings?
+1. Does the target reader (app/backend intern recruiter) follow from the postings (P1–P4)?
 2. Does the featured evidence answer the responsibilities in the map?
 3. Which parts are employer facts, and which are my guesses about fit?
 
