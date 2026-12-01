@@ -6,7 +6,7 @@
 
 ## Posting records
 
-These are three original employer postings across three role families. All three are internships I am eligible for as an NJIT IT student (NY/NJ area). For each one, the **responsibilities** are copied from the posting (employer facts). The **evidence** and **gap** columns are my own assessment (my hypotheses).
+These are four original employer postings across three role families. All four are internships I am eligible for as an NJIT IT student (NY/NJ area). For each one, the **responsibilities** are copied from the posting (employer facts). The **evidence** and **gap** columns are my own assessment (my hypotheses).
 
 ### P1. Guardian Life: 2027 Summer Intern, Digital & Technology, Application Development
 - **Role family:** application / software development
@@ -51,9 +51,32 @@ These are three original employer postings across three role families. All three
 - **Gap:** no security certification (I am studying for the CCNA) and no hands-on work with security frameworks (NIST, ISO 27001).
 - **Next action (by Dec 10, 2026):** add a short "security choices" section to the RAG app's hosting plan. It will cover keeping credentials on the server, keeping the database private and rate-limiting public requests.
 
+### P4. Star Mountain Capital: IT Intern (part-time, school year + summer)
+- **Role family:** IT support / systems administration (close to P3's IT family, but hands-on support rather than security governance)
+- **Source:** posting on NJIT's career platform (Handshake), https://njit.joinhandshake.com/jobs/12085913. It needs an NJIT Handshake login to view. Employer: Star Mountain Capital LLC, an asset management firm with 10–50 employees.
+- **Accessed:** Dec 1, 2026. **Open:** the posting says "apply by Dec 30, 2026". This is my one currently open posting.
+- **Location / eligibility:** onsite in New York, NY. Paid ($20–30/hr). Part-time during the school year (at least 15 hours a week), full-time in summer. US work authorization required. Minimum 3.5 GPA in core IT/CS coursework.
+- **Qualifications (posting lists them under one heading, not split into required/preferred):** desktop support in a multi-office or remote workforce; building automations and/or applications; working knowledge of computer hardware and I/O; focused research skills; detail-oriented, with strong communication and people skills.
+- **Three responsibilities:**
+  1. On-site and remote desktop support: system and software installation, hardware tracking and record keeping.
+  2. Software updates, network connectivity troubleshooting and server administration in a Windows 11 / Microsoft 365 environment (also printers, laptops, desktops and networked copiers).
+  3. Present designs of proposed functionality improvements to the team.
+- **Existing evidence:** server administration on my own DigitalOcean droplet (SSH keys only, firewall, Traefik, DNS; [my-server-studio](https://github.com/DylanJHrusko/my-server-studio)). "Building automations and/or applications": CI/CD automation in [trifffling-site](https://github.com/DylanJHrusko/trifffling-site) and the RAG Glass Box app. Communication and people skills: 8 years as a Starbucks shift supervisor training staff.
+- **Gap:** my server work is Linux. I have no documented experience supporting users in a Windows 11 / Microsoft 365 environment, and no hardware or asset-tracking examples. I am studying for the CCNA, which covers network troubleshooting, but I have not finished it.
+- **Next action (by Dec 15, 2026):** write a short "troubleshooting log" case study from my own server work (symptom → diagnosis → fix → record). It would show the support and record-keeping habits this posting asks for.
+
 ### FDE reference role
-The brief asks me to include a **Forward Deployed Engineer (FDE)** posting as a reference role. **Status: planned.** I have not yet saved and dated an original FDE posting.
-- **Next action (by Nov 19, 2026):** save one original FDE posting with its URL and access date, and list three responsibilities. I will treat it as a senior reference showing skills to build, not as a role I qualify for now.
+- **Posting:** Palantir Technologies, Forward Deployed Software Engineer (team "Delta"), https://jobs.lever.co/palantir/dab396d4-2f14-4796-aac0-0d82883dccf0
+- **Accessed:** Dec 1, 2026 (the posting was live and showed an Apply button). Palantir's own page says it "pioneered" the FDSE role, which is why I picked it as the reference.
+- **Location / terms:** New York, NY. Full-time, hybrid. Estimated salary $135,000–$200,000 a year. Travel up to 25% to client sites.
+- **Required:** 1+ years of relevant post-college work experience; a strong engineering background (CS, math, software engineering, physics, data science); strong coding in Python, Java, C++, TypeScript/JavaScript or similar.
+- **Valued:** an analytical approach to data structures, storage systems, cloud infrastructure and front-end frameworks; curiosity about large-scale data; working well with technical and non-technical people while objectives change.
+- **Three responsibilities:**
+  1. Develop custom applications tailored to customer needs.
+  2. Wrangle large-scale data and use AI to improve critical operations.
+  3. Engage directly with customer stakeholders, from technical teams to executives, and drive projects from idea to deployment.
+- **How I use it:** this is a **senior reference, not a role I qualify for now**. I don't meet the "1+ years post-college" requirement. It shows where directions A and B meet: building an app (A) over a customer's data with AI (B), then deploying it and explaining it to non-technical people (my supervisor experience, P3/P4).
+- **Skills to build toward it:** a deployed app that a non-technical person actually uses; a case study that explains a technical decision to a non-technical reader; experience on one major cloud platform.
 
 ## Two directions compared
 
@@ -65,7 +88,7 @@ The brief asks me to include a **Forward Deployed Engineer (FDE)** posting as a 
 | Fit with this course | Strong: the portfolio and RAG app are both web apps | Strong: RAG is a retrieval and data problem |
 | Eligibility | Open to sophomores and juniors (wider window) | Rising seniors and Master's students only |
 
-The security direction (P3) is a third option I am keeping in view. For now it supplies evidence (server hardening) rather than serving as the target.
+The IT direction (P3 security, P4 support/sysadmin) is a third option I am keeping in view. For now it supplies evidence (server hardening and administration) rather than serving as the target. P4 is also the one posting that is open right now, and it is part-time during the school year, so it fits my schedule before summer 2027.
 
 ## Provisional target and reader
 
@@ -82,6 +105,8 @@ The security direction (P3) is a third option I am keeping in view. For now it s
 | Follow best practices for coding, testing and documentation; work with CI/CD | P1 | trifffling-site: GitHub Actions → Docker → QA and production | "Deployment" case study |
 | Build and maintain data pipelines | P2 | RAG import: load, clean, chunk with stable IDs, cached embeddings | RAG case study, "Import" section |
 | Keep systems secure and well governed | P3 | Hardened droplet: SSH keys only, root disabled, firewall, Traefik | Short section in the Deployment case study |
+| Server administration and network troubleshooting | P4 | Same droplet: DNS, Traefik routing, firewall rules (Linux only; no Windows/M365 yet) | Deployment case study; planned troubleshooting log |
+| Present designs of proposed improvements to the team | P4 | RAG record: alternatives compared before each decision (vector vs. graph, two layouts) | RAG case study, "Decisions" section |
 
 ## Portfolio page outline
 
@@ -121,6 +146,8 @@ I will record their feedback, my decision and any changes here, and open a GitHu
 
 ## Changed / checked / next
 
-- **Changed:** created this record and chose a provisional target and layout.
+- **Changed:** created this record and chose a provisional target and layout. **Dec 1, 2026:** added P4 (Star Mountain Capital IT Intern), a currently open posting, with two map rows for it, and saved the FDE reference posting (Palantir FDSE).
 - **Checked (observed):** reread the saved original postings. On Nov 17, 2026, I rechecked the live URLs: Regeneron's page returns "Page Not Found", Guardian's deadline (Nov 13) has passed, and LS Direct's deadline (Oct 30) has passed.
-- **Next:** save an FDE reference posting (Nov 19), add one posting that is currently open, run the peer check, and build the home page and RAG case study for Build (Nov 24).
+- **Checked (observed), Dec 1, 2026:** read the P4 posting on Handshake; it is open until Dec 30, 2026.
+- **Checked (observed), Dec 1, 2026:** read the Palantir FDSE reference posting on Lever; it was live.
+- **Next:** write the P4 troubleshooting log (Dec 15), run the peer check, and build the home page and RAG case study for Build (Nov 24).

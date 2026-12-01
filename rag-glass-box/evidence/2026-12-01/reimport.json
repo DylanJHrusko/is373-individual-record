@@ -1,0 +1,66 @@
+{
+ "club": {
+  "before": {
+   "embeddings": 129,
+   "triples": 129
+  },
+  "after_first": {
+   "embeddings": 129,
+   "triples": 129
+  },
+  "after_second": {
+   "embeddings": 129,
+   "triples": 129
+  },
+  "first_build": [
+   "[progress] Loaded 5 documents \u2192 5 chunks (0 ms)",
+   "[progress] Built keyword index + offline TF-IDF vectors (88 dims) in 1 ms",
+   "[progress] Embedding cache: 5 hits, 0 new chunks to embed with gemini-embedding-001",
+   "[progress] Projected 5 Gemini vectors to 2D (2 ms)",
+   "[progress] Graph cache: 5 chunks known, 0 to read with gemini-3.5-flash-lite",
+   "[progress] Knowledge graph: 22 entities, 15 relationships",
+   "[ready] 5 chunks, gemini_ready=True"
+  ],
+  "second_build": [
+   "[progress] Loaded 5 documents \u2192 5 chunks (0 ms)",
+   "[progress] Built keyword index + offline TF-IDF vectors (88 dims) in 1 ms",
+   "[progress] Embedding cache: 5 hits, 0 new chunks to embed with gemini-embedding-001",
+   "[progress] Projected 5 Gemini vectors to 2D (2 ms)",
+   "[progress] Graph cache: 5 chunks known, 0 to read with gemini-3.5-flash-lite",
+   "[progress] Knowledge graph: 22 entities, 15 relationships",
+   "[ready] 5 chunks, gemini_ready=True"
+  ]
+ },
+ "course": {
+  "before": {
+   "embeddings": 129,
+   "triples": 129
+  },
+  "after_first": {
+   "embeddings": 129,
+   "triples": 129
+  },
+  "after_second": {
+   "embeddings": 129,
+   "triples": 129
+  },
+  "first_build": [
+   "[progress] Loaded 13 documents \u2192 124 chunks (5 ms)",
+   "[progress] Built keyword index + offline TF-IDF vectors (1005 dims) in 310 ms",
+   "[progress] Embedding cache: 124 hits, 0 new chunks to embed with gemini-embedding-001",
+   "[progress] Projected 124 Gemini vectors to 2D (226 ms)",
+   "[progress] Graph cache: 124 chunks known, 0 to read with gemini-3.5-flash-lite",
+   "[progress] Knowledge graph: 270 entities, 159 relationships",
+   "[ready] 124 chunks, gemini_ready=True"
+  ],
+  "second_build": [
+   "[progress] Loaded 13 documents \u2192 124 chunks (3 ms)",
+   "[progress] Built keyword index + offline TF-IDF vectors (1005 dims) in 302 ms",
+   "[progress] Embedding cache: 124 hits, 0 new chunks to embed with gemini-embedding-001",
+   "[progress] Projected 124 Gemini vectors to 2D (225 ms)",
+   "[progress] Graph cache: 124 chunks known, 0 to read with gemini-3.5-flash-lite",
+   "[progress] Knowledge graph: 270 entities, 159 relationships",
+   "[ready] 124 chunks, gemini_ready=True"
+  ]
+ }
+}

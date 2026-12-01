@@ -1,0 +1,1191 @@
+{
+ "course/keyword": [
+  {
+   "n": 1,
+   "question": "Who introduced Sentence-BERT, and when?",
+   "kind": "exact fact",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#2",
+    "embeddings#9",
+    "embeddings#3",
+    "embeddings#8"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#2",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Nils Reimers and Iryna Gurevych introduced Sentence-BERT in 2019 [embeddings#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "Why shouldn't I compare vectors made by two different embedding models?",
+   "kind": "paraphrase",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#5",
+    "embeddings#1",
+    "embeddings#4",
+    "ai-costs#2"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#5",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "You should never compare vectors from incompatible embedding models as if they shared a coordinate system [embeddings#5].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "My RAG app is broken. What should I check first?",
+   "kind": "paraphrase",
+   "expected": [
+    "stuck"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "stuck#1",
+    "from-app-studio#9",
+    "from-app-studio#7",
+    "build#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "stuck#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "To find out what is broken, you do not need to debug the entire application at once [stuck#1]. Instead, you should trace one source and one question from import to visible answer, and record the expected versus actual behavior [stuck#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "What are Groq's free-tier request limits?",
+   "kind": "exact fact",
+   "expected": [
+    "ai-costs"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "ai-costs#7",
+    "ai-costs#1",
+    "ai-costs#11",
+    "ai-costs#2"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "ai-costs#7",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Groq's published free limits are 30 requests per minute and 1,000 requests per day, applied at the organization level [ai-costs#7].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does Weaviate support hybrid search?",
+   "kind": "exact term",
+   "expected": [
+    "data-choices"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "data-choices#14",
+    "data-choices#13",
+    "data-choices#15",
+    "data-choices#17"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "data-choices#14",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, Weaviate supports hybrid search, which combines vector results with BM25F keyword results using configurable weighting and fusion [data-choices#14].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "What grade do I need on the final exam to pass IS373?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "index#1",
+    "data-choices#19",
+    "reference#1",
+    "library-survey#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "course/vector": [
+  {
+   "n": 1,
+   "question": "Who introduced Sentence-BERT, and when?",
+   "kind": "exact fact",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#2",
+    "embeddings#9",
+    "embeddings#1",
+    "data-choices#20"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#2",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Nils Reimers and Iryna Gurevych introduced Sentence-BERT in 2019 [embeddings#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "Why shouldn't I compare vectors made by two different embedding models?",
+   "kind": "paraphrase",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#4",
+    "embeddings#9",
+    "embeddings#5",
+    "embeddings#6"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#5",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "You should not compare vectors made by two different embedding models because they do not share a coordinate system [embeddings#5].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "My RAG app is broken. What should I check first?",
+   "kind": "paraphrase",
+   "expected": [
+    "stuck"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "build#6",
+    "index#6",
+    "stuck#3",
+    "index#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "stuck#3",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "If you are stuck, you should find the first broken step [stuck#3]. If the model responds but ignores documents, you should print the redacted retrieved context before the model call and fix retrieval or context selection [stuck#3]. If citations do not match the answer, you should open the source ID and passage to compare the claim, correct citation wiring, and add grounded evaluation [stuck#3]. If the model refuses or the endpoint fails, you should check server logs for status and readiness rather than tokens, and confirm the configured provider, access, and resource limit [stuck#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "What are Groq's free-tier request limits?",
+   "kind": "exact fact",
+   "expected": [
+    "ai-costs"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "ai-costs#7",
+    "ai-costs#11",
+    "ai-costs#14",
+    "ai-costs#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "ai-costs#7",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Groq's published free limits are 30 requests per minute and 1,000 requests per day, applied at the organization level [ai-costs#7].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does Weaviate support hybrid search?",
+   "kind": "exact term",
+   "expected": [
+    "data-choices"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "data-choices#16",
+    "data-choices#14",
+    "data-choices#18",
+    "data-choices#4"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "data-choices#14",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, Weaviate supports hybrid search, which combines vector results with BM25F keyword results using configurable weighting and fusion [data-choices#14].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "What grade do I need on the final exam to pass IS373?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "index#1",
+    "library-survey#8",
+    "prompts#9",
+    "embeddings#6"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "course/hybrid": [
+  {
+   "n": 1,
+   "question": "Who introduced Sentence-BERT, and when?",
+   "kind": "exact fact",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#2",
+    "embeddings#9",
+    "embeddings#3",
+    "embeddings#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#2",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Nils Reimers and Iryna Gurevych introduced Sentence-BERT in 2019 [embeddings#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "Why shouldn't I compare vectors made by two different embedding models?",
+   "kind": "paraphrase",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#4",
+    "embeddings#5",
+    "embeddings#1",
+    "embeddings#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#5",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "You should not compare vectors from incompatible embedding models because they do not share a coordinate system [embeddings#5].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "My RAG app is broken. What should I check first?",
+   "kind": "paraphrase",
+   "expected": [
+    "stuck"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "build#6",
+    "build#1",
+    "index#6",
+    "index#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "If your app already has login, a dashboard, or a working server, you should add a tiny permitted corpus and inspect the import/retrieval path first.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 4,
+   "question": "What are Groq's free-tier request limits?",
+   "kind": "exact fact",
+   "expected": [
+    "ai-costs"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "ai-costs#7",
+    "ai-costs#11",
+    "ai-costs#1",
+    "ai-costs#8"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "ai-costs#7",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Groq's published free limits are 30 requests per minute and 1,000 requests per day, applied at the organization level [ai-costs#7].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does Weaviate support hybrid search?",
+   "kind": "exact term",
+   "expected": [
+    "data-choices"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "data-choices#14",
+    "data-choices#16",
+    "data-choices#13",
+    "data-choices#18"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "data-choices#14",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, Weaviate features hybrid search that combines vector results with BM25F keyword results, offering configurable weighting and fusion [data-choices#14]. This is useful when questions require both conceptual similarity and exact product names or technical terms [data-choices#14].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "What grade do I need on the final exam to pass IS373?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "index#1",
+    "from-app-studio#9",
+    "prompts#2",
+    "library-survey#8"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "course/graph": [
+  {
+   "n": 1,
+   "question": "Who introduced Sentence-BERT, and when?",
+   "kind": "exact fact",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#2"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "embeddings#2",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Sentence-BERT was introduced by Nils Reimers and Iryna Gurevych in 2019 [embeddings#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "Why shouldn't I compare vectors made by two different embedding models?",
+   "kind": "paraphrase",
+   "expected": [
+    "embeddings"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "embeddings#1",
+    "embeddings#6",
+    "ai-costs#8",
+    "ai-costs#12"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 3,
+   "question": "My RAG app is broken. What should I check first?",
+   "kind": "paraphrase",
+   "expected": [
+    "stuck"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "build#6",
+    "from-app-studio#9",
+    "prompts#2",
+    "prompts#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "build#6",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "You should add a tiny permitted corpus and inspect the import/retrieval path first [build#6]. If your existing app already has login, a dashboard, or a working server, do not rewrite those parts [build#6].",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 4,
+   "question": "What are Groq's free-tier request limits?",
+   "kind": "exact fact",
+   "expected": [
+    "ai-costs"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "index#2",
+    "ai-costs#7",
+    "ai-costs#2",
+    "ai-costs#9"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "ai-costs#7",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Groq's published free limits include a request limit of 30 requests per minute and a daily request limit of 1,000 per day [ai-costs#7].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does Weaviate support hybrid search?",
+   "kind": "exact term",
+   "expected": [
+    "data-choices"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "data-choices#14"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "data-choices#14",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, Weaviate supports hybrid search, which combines vector results with BM25F keyword results with configurable weighting and fusion [data-choices#14].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "What grade do I need on the final exam to pass IS373?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "index#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [
+    {
+     "id": "index#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "I don't know based on these sources [index#1].",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "club/keyword": [
+  {
+   "n": 1,
+   "question": "Who reviews membership applications?",
+   "kind": "exact fact",
+   "expected": [
+    "committee"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "committee#1",
+    "membership#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "The Membership Committee reviews membership applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "How much does it cost to join per year?",
+   "kind": "paraphrase",
+   "expected": [
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "events#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [
+    {
+     "id": "events#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "I don't know based on these sources [events#1].",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 3,
+   "question": "Where can I get help joining?",
+   "kind": "paraphrase",
+   "expected": [
+    "contacts",
+    "membership",
+    "conduct"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "contacts#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "contacts#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "New members can request help joining through the welcome desk or the club secretary [contacts#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Can visitors come to the workshops?",
+   "kind": "exact fact",
+   "expected": [
+    "events"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "events#1",
+    "committee#1",
+    "contacts#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "events#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, visitors may attend public workshops after signing in at the welcome desk [events#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does the secretary approve membership applications?",
+   "kind": "relationship",
+   "expected": [
+    "committee",
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "committee#1",
+    "membership#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "No, the secretary does not approve membership applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Who is the club president?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "contacts#1",
+    "membership#1",
+    "conduct#1",
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "club/vector": [
+  {
+   "n": 1,
+   "question": "Who reviews membership applications?",
+   "kind": "exact fact",
+   "expected": [
+    "committee"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "membership#1",
+    "committee#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "The Membership Committee reviews membership applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "How much does it cost to join per year?",
+   "kind": "paraphrase",
+   "expected": [
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "membership#1",
+    "events#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "membership#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "The annual membership fee to join the Harbor Club is $15 [membership#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "Where can I get help joining?",
+   "kind": "paraphrase",
+   "expected": [
+    "contacts",
+    "membership",
+    "conduct"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "contacts#1",
+    "membership#1",
+    "conduct#1",
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "contacts#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "New members can request help through the welcome desk or by contacting the club secretary [contacts#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Can visitors come to the workshops?",
+   "kind": "exact fact",
+   "expected": [
+    "events"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "events#1",
+    "contacts#1",
+    "membership#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "events#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, visitors may attend public workshops after signing in at the welcome desk [events#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does the secretary approve membership applications?",
+   "kind": "relationship",
+   "expected": [
+    "committee",
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "membership#1",
+    "committee#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "No, the secretary does not approve membership applications [committee#1]. Instead, membership applications are reviewed by the Membership Committee [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Who is the club president?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "contacts#1",
+    "conduct#1",
+    "membership#1",
+    "events#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "club/hybrid": [
+  {
+   "n": 1,
+   "question": "Who reviews membership applications?",
+   "kind": "exact fact",
+   "expected": [
+    "committee"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "membership#1",
+    "committee#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "The Membership Committee reviews membership applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "How much does it cost to join per year?",
+   "kind": "paraphrase",
+   "expected": [
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "events#1",
+    "membership#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "membership#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "The annual membership fee to join the Fictional Harbor Club is $15 [membership#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "Where can I get help joining?",
+   "kind": "paraphrase",
+   "expected": [
+    "contacts",
+    "membership",
+    "conduct"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "contacts#1",
+    "membership#1",
+    "conduct#1",
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "contacts#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "New members can request help through the welcome desk or the club secretary [contacts#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Can visitors come to the workshops?",
+   "kind": "exact fact",
+   "expected": [
+    "events"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "events#1",
+    "contacts#1",
+    "committee#1",
+    "membership#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "events#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, visitors may attend public workshops after signing in at the welcome desk [events#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does the secretary approve membership applications?",
+   "kind": "relationship",
+   "expected": [
+    "committee",
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "membership#1",
+    "committee#1",
+    "contacts#1",
+    "conduct#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "No, the secretary does not approve membership applications [committee#1]. Instead, the Membership Committee reviews applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Who is the club president?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "contacts#1",
+    "conduct#1",
+    "membership#1",
+    "events#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "club/graph": [
+  {
+   "n": 1,
+   "question": "Who reviews membership applications?",
+   "kind": "exact fact",
+   "expected": [
+    "committee"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Based on the sources, the Membership Committee reviews applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "How much does it cost to join per year?",
+   "kind": "paraphrase",
+   "expected": [
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "membership#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "membership#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "The annual membership fee to join is 15 dollars [membership#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "Where can I get help joining?",
+   "kind": "paraphrase",
+   "expected": [
+    "contacts",
+    "membership",
+    "conduct"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "contacts#1",
+    "conduct#1",
+    "membership#1",
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "contacts#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "New members can request help through the welcome desk or the club secretary [contacts#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Can visitors come to the workshops?",
+   "kind": "exact fact",
+   "expected": [
+    "events"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "events#1",
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "events#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "Yes, visitors may attend public workshops after signing in at the welcome desk [events#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "Does the secretary approve membership applications?",
+   "kind": "relationship",
+   "expected": [
+    "committee",
+    "membership"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "committee#1",
+    "contacts#1",
+    "conduct#1",
+    "membership#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [
+    {
+     "id": "committee#1",
+     "status": "retrieved"
+    }
+   ],
+   "answer": "No, the secretary does not approve membership applications [committee#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Who is the club president?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "contacts#1",
+    "conduct#1",
+    "membership#1",
+    "committee#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ]
+}

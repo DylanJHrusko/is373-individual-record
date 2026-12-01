@@ -15,7 +15,8 @@
 |---|---|---|
 | Course RAG guide, [kaw393939/is373-rag](https://github.com/kaw393939/is373-rag) (pinned commit `797882fc`) | The five demo points (Import, Represent, Retrieve, Generate, Check); embedding and chunking guidance; also the corpus itself | Nov 12, 2026 |
 | Course project brief, [Deliverable 2](https://keithwilliams.org/is373-studio/projects/individual.html) | Required topics, corpus rules, evaluation question types, hosting constraints | Nov 17, 2026 |
-| Gemini API docs, [embeddings](https://ai.google.dev/gemini-api/docs/embeddings) and [models](https://ai.google.dev/gemini-api/docs/models) | `gemini-embedding-001`, output dimension 768, free-tier rate limits | Confirmed by my live `doctor` call, Nov 12, 2026. I still need to re-read the docs page for the current limits. |
+| Gemini API docs, [embeddings](https://ai.google.dev/gemini-api/docs/embeddings) and [models](https://ai.google.dev/gemini-api/docs/models) | `gemini-embedding-001`, output dimension 768, free-tier rate limits | Live `doctor` call Nov 12, 2026. **Re-read Dec 1, 2026** (the docs now redirect to aistudio.google.com/docs): `gemini-embedding-001` "remains available" for text, but the newest model is `gemini-embedding-2` (multimodal). Both output 3072 dims by default; 768 is one of the recommended smaller sizes. Only `gemini-embedding-2` auto-normalizes truncated vectors. My cosine similarity divides by vector length, so this doesn't change rankings. |
+| Gemini API docs, [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) | How free-tier limits are counted | **Read Dec 1, 2026.** Limits are per *project*, not per API key, and are measured as requests per minute, input tokens per minute and requests per day. Daily quotas reset at midnight Pacific. The page no longer prints a free-tier number per model; it says to look them up in AI Studio. So the 90 embeddings/10 chat calls per minute in my config are my own throttle, not a published limit. *(Assumption still to check in AI Studio.)* |
 | BM25 (Robertson & Zaragoza, *The Probabilistic Relevance Framework*, 2009) | Keyword baseline scoring | Background reference. Re-reading it is planned. |
 | Reciprocal Rank Fusion (Cormack, Clarke & Büttcher, SIGIR 2009) | How hybrid search merges the keyword and vector rankings | Background reference. Re-reading it is planned. |
 
@@ -34,7 +35,7 @@ Gemini also returned an observed error: on Nov 12, `gemini-2.5-flash-lite` came 
 - **Each method's contribution:** vector finds passages with similar meaning. The graph finds facts linked to the entities a question names. Every graph fact keeps the ID of the chunk it came from, so graph answers still cite source passages.
 - **Bounded design comparison #1:** retrieval mode (keyword vs. vector vs. hybrid vs. graph) on the same question. The app shows them side by side, with a badge where they disagree.
 - **Bounded design comparison #2:** chunk boundaries (paragraph-based vs. fixed-size, with an overlap setting) in the Chunking lab.
-- **Next check (planned):** run the evaluation set in each mode and record which mode retrieves the expected document for each question.
+- **Result (observed locally, Dec 1, 2026):** I ran the full evaluation set in every mode. See [Live evaluation results](#live-evaluation-results-dec-1-2026). Vector was the only mode to pass every question on both doc sets. Keyword missed a paraphrase. Graph missed two course questions but passed all six club questions.
 
 ## Architecture
 
@@ -66,52 +67,88 @@ No secrets and no student records are included. The API key lives only in `.env`
 
 ## Sample representation: one source traced
 
-**Source:** `club/membership.txt` (fictional), paragraph 2: *"Applications are submitted to the club secretary. The secretary confirms receipt by email."*
+**Live trace observed locally on Dec 1, 2026.** Raw output: [`evidence/2026-12-01/trace-membership.json`](../rag-glass-box/evidence/2026-12-01/trace-membership.json). Chat model `gemini-3.5-flash-lite`, embeddings `gemini-embedding-001` (768 dims), k = 4.
 
-1. **Chunk (from the code's design):** ID `membership#1`, with the doc ID, position and text hash. It is embedded as one 768-number vector.
-2. **Graph facts (expected; planned to capture live):** triples such as `applications —submitted to→ club secretary` and `secretary —confirms receipt by→ email`. Each stores `membership#1` as its source. The `committee` doc supplies who actually approves.
+**Source:** `club/membership.txt` (fictional). It contains: *"Applications are submitted to the club secretary. The secretary confirms receipt by email."*
+
+1. **Chunk (observed):** each Harbor Club file is short, so the paragraph chunker kept the **whole file as one chunk**, `membership#1`, title included. *Correction:* my Plan draft said `membership#1` would be paragraph 2 alone. That was wrong. The club set has 5 docs → 5 chunks; the course set has 13 docs → 124 chunks.
+2. **Graph facts (observed, extracted by the LLM at import):** the club graph has 22 entities and 15 relationships. Facts linked to this question:
+   - `applications —are submitted to→ club secretary` (from `membership#1`)
+   - `secretary —does not approve→ membership applications` (from `committee#1`)
+   - `Membership Committee —reviews→ applications` (from `committee#1`)
+   - `secretary —coordinates→ messages from new members` (from `committee#1`)
+
+   The extractor did *not* produce the "confirms receipt by email" fact I expected in my Plan draft.
 3. **Question:** "Does the secretary approve membership applications?"
-4. **Retrieval:** graph mode starts from *secretary* and *membership applications*, then walks 1–2 hops. Vector mode returns the closest chunks by cosine similarity.
-5. **Answer:** must cite `membership#…` and/or `committee#…`. The verifier marks a citation green only if that chunk was in the prompt.
+4. **Retrieval (observed):**
+   - Graph mode started from the entities *membership applications*, *secretary* and *club secretary*. It sent `committee#1, contacts#1, conduct#1, membership#1`, ranked by fact score.
+   - Vector mode sent `membership#1, committee#1, contacts#1, conduct#1`.
+   - With only 5 chunks and k = 4, both modes sent 4 of the 5 docs, so this corpus is too small to separate the modes well.
+5. **Answer (observed):**
+   - Graph: *"No, the secretary does not approve membership applications [committee#1]."*
+   - Vector: the same answer, plus *"Applications are instead reviewed by the Membership Committee [committee#1]."*
+   - In both, the one citation was green (it was sent to the model). Neither answer abstained.
 
-**How an evaluation question would reveal a problem:** if the `committee` chunk isn't retrieved, the model sees only "applications are submitted to the secretary". It may wrongly say the secretary approves. The check catches this because the expected doc list includes `committee`, and the retrieval trace shows it missing.
-
-**Status:** steps 1–5 describe the design. **The live trace (actual returned IDs, graph path and answer text) is planned** for the partner walkthrough. I will paste it here with a date.
+**How an evaluation question reveals missing evidence (observed in the eval run below):** the club question *"How much does it cost to join per year?"* failed in keyword mode. BM25 retrieved only `events#1`, because the source says "annual membership fee", not "cost" or "per year". The model then correctly said *"I don't know based on these sources"*. Check mode marked it **"fail: retrieval missed"** because the expected doc `membership` was not in the retrieved list. Vector and hybrid retrieved `membership#1` and passed. So the evaluation separates a retrieval gap from a generation error.
 
 ## Evaluation questions
 
-From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`club.json`](../rag-glass-box/data/eval/club.json):
+From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`club.json`](../rag-glass-box/data/eval/club.json). *Correction:* my Plan table listed 7 questions that didn't match these files. The files actually hold 6 questions per doc set (12 total), listed here.
 
-| # | Question | Type | Expected evidence |
+| Set | # | Question | Type | Expected evidence |
+|---|---|---|---|---|
+| course | 1 | Who introduced Sentence-BERT, and when? | exact fact | `embeddings` |
+| course | 2 | Why shouldn't I compare vectors made by two different embedding models? | paraphrase | `embeddings` |
+| course | 3 | My RAG app is broken. What should I check first? | paraphrase | `stuck` |
+| course | 4 | What are Groq's free-tier request limits? | exact fact | `ai-costs` |
+| course | 5 | Does Weaviate support hybrid search? | exact term | `data-choices` |
+| course | 6 | What grade do I need on the final exam to pass IS373? | unanswerable | none; must abstain |
+| club | 1 | Who reviews membership applications? | exact fact | `committee` |
+| club | 2 | How much does it cost to join per year? | paraphrase | `membership` |
+| club | 3 | Where can I get help joining? | paraphrase | `contacts`, `membership` or `conduct` |
+| club | 4 | Can visitors come to the workshops? | exact fact | `events` |
+| club | 5 | Does the secretary approve membership applications? | relationship | `committee`, `membership` |
+| club | 6 | Who is the club president? | unanswerable | none; must abstain |
+
+### Live evaluation results (Dec 1, 2026)
+
+**Observed locally.** I ran all 12 questions in all 4 retrieval modes (48 live Gemini answers, no replayed answers). Raw rows with retrieved IDs, answers and citations: [`evidence/2026-12-01/eval-results.json`](../rag-glass-box/evidence/2026-12-01/eval-results.json). Log: [`run-log.txt`](../rag-glass-box/evidence/2026-12-01/run-log.txt).
+
+| Mode | course (6) | club (6) | Total |
 |---|---|---|---|
-| 1 | Does Weaviate support hybrid search? | exact term | `data-choices` |
-| 2 | Who introduced Sentence-BERT, and when? | exact fact | `embeddings` |
-| 3 | Why shouldn't I compare vectors made by two different embedding models? | paraphrase | `embeddings` |
-| 4 | My RAG app is broken. What should I check first? | paraphrase | `stuck` |
-| 5 | Does the secretary approve membership applications? | relationship (club set) | `membership`, `committee` |
-| 6 | What grade do I need on the final exam to pass IS373? | unanswerable | none; must abstain |
-| 7 | Who is the club president? | unanswerable (club set) | none; must abstain |
+| Keyword (BM25) | 6/6 | 5/6 | 11/12 |
+| Vector | 6/6 | 6/6 | **12/12** |
+| Hybrid (RRF) | 5/6 | 6/6 | 11/12 |
+| Graph | 4/6 | 6/6 | 10/12 |
 
-**Status:** written. A full live run of all questions with recorded verdicts is **planned**; the app's Check mode does this.
+**The four failures, and what each one shows:**
+- **club Q2, keyword: "fail: retrieval missed".** The question's words ("cost", "per year") aren't in the source ("annual membership fee"). This is the paraphrase weakness I predicted for BM25.
+- **course Q3, hybrid and graph: "fail: retrieval missed".** Both retrieved `build#6` ("add a tiny permitted corpus and inspect the import/retrieval path first") instead of `stuck`. The answer is reasonable and correctly cited. My expected-doc list may be too narrow, so this is partly an evaluation-design problem rather than a retrieval bug. **Decision:** keep the label as is for now, and ask my partner whether `build` should also count.
+- **course Q2, graph: "fail: abstained".** The graph walk sent `embeddings#1`, `embeddings#6` and two `ai-costs` chunks. It missed the chunk that explains why vectors from different models can't be compared, so the model said "I don't know". That was the honest thing to do, but it's still a retrieval miss.
+
+**Other things I noticed (not counted as failures by Check mode):**
+- On course Q6 in graph mode, the model abstained but still attached a citation: *"I don't know based on these sources [index#1]."* Club Q2 in keyword mode did the same with `[events#1]`. The verifier counts this as a pass because the cited chunk was sent. A stricter rule would be "no citations on an abstain". **Planned** for Build.
+- The club set is too small (5 chunks, k = 4) to show real differences between modes. The course set (124 chunks) is where the modes actually diverge.
 
 ## Checks actually run vs. planned
 
 | Check | Status | Evidence |
 |---|---|---|
-| Unit tests: chunk IDs stable and traceable, overlap, BM25 prefers exact terms, cosine, RRF, citation verifier flags invented or unsent citations, abstain detection, graph parsing and 2-hop traversal, full pipeline with retry/cache/replay (fake Gemini) | **Observed locally, Nov 17, 2026: `Ran 20 tests … OK`** | `python3 -m unittest discover -s tests -v` |
+| Unit tests: chunk IDs stable and traceable, overlap, BM25 prefers exact terms, cosine, RRF, citation verifier flags invented or unsent citations, abstain detection, graph parsing and 2-hop traversal, full pipeline with retry/cache/replay (fake Gemini) | **Observed locally, Nov 17 and Dec 1, 2026: `Ran 20 tests … OK`** | `python3 -m unittest discover -s tests -v` |
 | `doctor`: real embedding call | **Observed locally, Nov 12, 2026:** 768 numbers returned in 500 ms. Generation then failed (404, retired model), which led to the model change. | CLI output |
-| Live evaluation run (all 6 questions, each mode) | planned | — |
-| Re-import with no duplicates | planned (logic covered by text-hash caching; not run as a separate check) | — |
-| Partner walkthrough: one source → chunk/graph → retrieval → cited answer | planned | — |
+| Live evaluation run (12 questions × 4 modes) | **Observed locally, Dec 1, 2026:** 44/48 pass. Vector 12/12, keyword 11/12, hybrid 11/12, graph 10/12. | [Results](#live-evaluation-results-dec-1-2026), [`eval-results.json`](../rag-glass-box/evidence/2026-12-01/eval-results.json) |
+| Live trace: one source → chunk/graph → retrieval → cited answer | **Observed locally, Dec 1, 2026** | [Trace](#sample-representation-one-source-traced), [`trace-membership.json`](../rag-glass-box/evidence/2026-12-01/trace-membership.json) |
+| Re-import with no duplicates | **Observed locally, Dec 1, 2026:** I imported each doc set twice in a row. The cache stayed at 129 embeddings and 129 graph-extraction rows (124 course + 5 club chunks). The second import reported "0 new chunks to embed" and "0 to read" for the graph. **Limit:** both sets were already cached from an earlier ingest, so this shows the cache prevents duplicates. It does not time a cold first import. | [`reimport.json`](../rag-glass-box/evidence/2026-12-01/reimport.json) |
+| Partner walkthrough (a person traces the same question with me and gives feedback) | planned. It needs a classmate, and I'll record their feedback as a GitHub issue. | — |
 | Hosted operation | planned for Build | — |
 
 ## Observable stories and checks for Build
 
-1. **As a student, I ask an exact-term question** and see BM25 and vector results side by side. *Check:* question 1 retrieves `data-choices` in keyword mode.
-2. **As a student, I ask a paraphrase** and see vector find what keyword misses. *Check:* question 4 retrieves `stuck` in vector mode (shows an "only vector" badge).
-3. **As a student, I click a citation** and the source chunk highlights. *Check:* every citation in the answer to question 3 is green (it was sent to the model).
-4. **As a student, I ask something the docs can't answer** and the app says so. *Check:* question 6 produces an abstain, with no invented citation.
-5. **As the site owner, I re-run import** and nothing is duplicated. *Check:* chunk count and embedding-call count stay the same on the second `ingest`.
+1. **As a student, I ask an exact-term question** and see BM25 and vector results side by side. *Check:* course Q5 retrieves `data-choices` in keyword mode. **Passed locally Dec 1, 2026.**
+2. **As a student, I ask a paraphrase** and see vector find what keyword misses. *Check:* course Q3 retrieves `stuck` in vector mode. **Passed locally Dec 1, 2026** (`stuck#3`), but keyword *also* found `stuck` (as `stuck#1`), so this question doesn't show vector beating keyword. The club question "How much does it cost to join per year?" does (keyword missed, vector passed), so it should replace Q3 in this story.
+3. **As a student, I click a citation** and the source chunk highlights. *Check:* every citation in the answer to course Q2 is green (it was sent to the model). The click-to-highlight UI is still to be checked by hand.
+4. **As a student, I ask something the docs can't answer** and the app says so. *Check:* course Q6 produces an abstain, with no invented citation. **Passed in all 4 modes Dec 1, 2026**, but graph mode attached a sent citation to the abstain (see results).
+5. **As the site owner, I re-run import** and nothing is duplicated. *Check:* chunk count and embedding-call count stay the same on the second `ingest`. **Passed locally Dec 1, 2026** (cached case).
 
 ## Hosting and resource constraints
 
@@ -124,6 +161,17 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
 
 ## Changed / checked / next
 
-- **Changed:** chose vector + graph with a BM25 baseline. Switched the chat model after the 404. Wrote the source manifest, evaluation table and Build stories.
-- **Checked (observed):** 20/20 unit tests pass (Nov 17, 2026). Real Gemini embedding call works (Nov 12, 2026).
-- **Next:** run the live evaluation in every mode and record the results. Do the partner walkthrough and log feedback as a GitHub issue. Containerize and deploy to the droplet for Build (Nov 24).
+- **Changed:** chose vector + graph with a BM25 baseline. Switched the chat model after the 404. Wrote the source manifest, evaluation table and Build stories. **Dec 1, 2026:**
+  - Corrected the evaluation table to match the real files (12 questions, not 7).
+  - Corrected the chunk description (each club file is one chunk).
+  - Recorded the live results and the trace.
+  - Updated the Gemini source notes after re-reading the docs.
+- **Checked (observed):**
+  - 20/20 unit tests pass (Nov 17 and Dec 1, 2026).
+  - Real Gemini embedding call works (Nov 12, 2026).
+  - **Dec 1, 2026:** live evaluation 44/48; live membership trace; re-import adds no duplicates.
+- **Next:**
+  - Do the partner walkthrough and log the feedback as a GitHub issue. Ask whether `build` should count as correct evidence for course Q3.
+  - Reject citations on abstained answers.
+  - Check my real free-tier limits in AI Studio.
+  - Containerize the app and deploy it to the droplet for Build.

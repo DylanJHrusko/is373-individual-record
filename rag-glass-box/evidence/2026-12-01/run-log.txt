@@ -1,0 +1,509 @@
+Run started 2026-12-01 11:39 EST; chat=gemini-3.5-flash-lite; embed=gemini-embedding-001/768
+
+== re-import club == {
+ "before": {
+  "embeddings": 129,
+  "triples": 129
+ },
+ "after_first": {
+  "embeddings": 129,
+  "triples": 129
+ },
+ "after_second": {
+  "embeddings": 129,
+  "triples": 129
+ },
+ "first_build": [
+  "[progress] Loaded 5 documents \u2192 5 chunks (0 ms)",
+  "[progress] Built keyword index + offline TF-IDF vectors (88 dims) in 1 ms",
+  "[progress] Embedding cache: 5 hits, 0 new chunks to embed with gemini-embedding-001",
+  "[progress] Projected 5 Gemini vectors to 2D (2 ms)",
+  "[progress] Graph cache: 5 chunks known, 0 to read with gemini-3.5-flash-lite",
+  "[progress] Knowledge graph: 22 entities, 15 relationships",
+  "[ready] 5 chunks, gemini_ready=True"
+ ],
+ "second_build": [
+  "[progress] Loaded 5 documents \u2192 5 chunks (0 ms)",
+  "[progress] Built keyword index + offline TF-IDF vectors (88 dims) in 1 ms",
+  "[progress] Embedding cache: 5 hits, 0 new chunks to embed with gemini-embedding-001",
+  "[progress] Projected 5 Gemini vectors to 2D (2 ms)",
+  "[progress] Graph cache: 5 chunks known, 0 to read with gemini-3.5-flash-lite",
+  "[progress] Knowledge graph: 22 entities, 15 relationships",
+  "[ready] 5 chunks, gemini_ready=True"
+ ]
+}
+
+== re-import course == {
+ "before": {
+  "embeddings": 129,
+  "triples": 129
+ },
+ "after_first": {
+  "embeddings": 129,
+  "triples": 129
+ },
+ "after_second": {
+  "embeddings": 129,
+  "triples": 129
+ },
+ "first_build": [
+  "[progress] Loaded 13 documents \u2192 124 chunks (5 ms)",
+  "[progress] Built keyword index + offline TF-IDF vectors (1005 dims) in 310 ms",
+  "[progress] Embedding cache: 124 hits, 0 new chunks to embed with gemini-embedding-001",
+  "[progress] Projected 124 Gemini vectors to 2D (226 ms)",
+  "[progress] Graph cache: 124 chunks known, 0 to read with gemini-3.5-flash-lite",
+  "[progress] Knowledge graph: 270 entities, 159 relationships",
+  "[ready] 124 chunks, gemini_ready=True"
+ ],
+ "second_build": [
+  "[progress] Loaded 13 documents \u2192 124 chunks (3 ms)",
+  "[progress] Built keyword index + offline TF-IDF vectors (1005 dims) in 302 ms",
+  "[progress] Embedding cache: 124 hits, 0 new chunks to embed with gemini-embedding-001",
+  "[progress] Projected 124 Gemini vectors to 2D (225 ms)",
+  "[progress] Graph cache: 124 chunks known, 0 to read with gemini-3.5-flash-lite",
+  "[progress] Knowledge graph: 270 entities, 159 relationships",
+  "[ready] 124 chunks, gemini_ready=True"
+ ]
+}
+
+== trace graph == {
+ "question": "Does the secretary approve membership applications?",
+ "mode": "graph",
+ "warnings": [],
+ "chosen": [
+  "committee#1",
+  "contacts#1",
+  "conduct#1",
+  "membership#1"
+ ],
+ "lists": {
+  "vector": [
+   [
+    "membership#1",
+    0.6975
+   ],
+   [
+    "committee#1",
+    0.6821
+   ],
+   [
+    "contacts#1",
+    0.644
+   ],
+   [
+    "conduct#1",
+    0.6251
+   ]
+  ],
+  "keyword": [
+   [
+    "committee#1",
+    4.4619
+   ],
+   [
+    "membership#1",
+    2.7715
+   ],
+   [
+    "contacts#1",
+    0.3013
+   ],
+   [
+    "conduct#1",
+    0.2778
+   ]
+  ],
+  "hybrid": [
+   [
+    "membership#1",
+    0.0325
+   ],
+   [
+    "committee#1",
+    0.0325
+   ],
+   [
+    "contacts#1",
+    0.0317
+   ],
+   [
+    "conduct#1",
+    0.0312
+   ]
+  ],
+  "graph": [
+   [
+    "committee#1",
+    3.0
+   ],
+   [
+    "contacts#1",
+    1.5
+   ],
+   [
+    "conduct#1",
+    1.0
+   ],
+   [
+    "membership#1",
+    1.0
+   ]
+  ]
+ },
+ "graph": {
+  "seeds": [
+   "membership applications",
+   "secretary",
+   "club secretary"
+  ],
+  "seeded_from": "entities named in your question",
+  "facts": [
+   {
+    "source": "secretary",
+    "target": "membership application",
+    "relation": "does not approve",
+    "chunk": "committee#1",
+    "text": "secretary \u2014does not approve\u2192 membership applications",
+    "score": 1.5
+   },
+   {
+    "source": "secretary",
+    "target": "message from new member",
+    "relation": "coordinates",
+    "chunk": "committee#1",
+    "text": "secretary \u2014coordinates\u2192 messages from new members",
+    "score": 1.0
+   },
+   {
+    "source": "member in need of support",
+    "target": "club secretary",
+    "relation": "may contact",
+    "chunk": "conduct#1",
+    "text": "member in need of support \u2014may contact\u2192 club secretary",
+    "score": 1.0
+   },
+   {
+    "source": "new member",
+    "target": "club secretary",
+    "relation": "request help through",
+    "chunk": "contacts#1",
+    "text": "New members \u2014request help through\u2192 club secretary",
+    "score": 1.0
+   },
+   {
+    "source": "application",
+    "target": "club secretary",
+    "relation": "are submitted to",
+    "chunk": "membership#1",
+    "text": "applications \u2014are submitted to\u2192 club secretary",
+    "score": 1.0
+   },
+   {
+    "source": "membership committee",
+    "target": "application",
+    "relation": "reviews",
+    "chunk": "committee#1",
+    "text": "Membership Committee \u2014reviews\u2192 applications",
+    "score": 0.5
+   },
+   {
+    "source": "new member",
+    "target": "welcome desk",
+    "relation": "request help through",
+    "chunk": "contacts#1",
+    "text": "New members \u2014request help through\u2192 welcome desk",
+    "score": 0.5
+   }
+  ],
+  "chunks": [
+   "committee#1",
+   "contacts#1",
+   "conduct#1",
+   "membership#1"
+  ],
+  "sent": [
+   "committee#1",
+   "conduct#1",
+   "contacts#1",
+   "membership#1"
+  ]
+ },
+ "prompt_chunk_ids": [
+  "committee#1",
+  "contacts#1",
+  "conduct#1",
+  "membership#1"
+ ],
+ "generate": {
+  "model": "gemini-3.5-flash-lite",
+  "ok": true,
+  "replayed": null,
+  "ms": 566,
+  "usage": {
+   "promptTokenCount": 503,
+   "candidatesTokenCount": 14,
+   "totalTokenCount": 517,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 503
+    }
+   ],
+   "serviceTier": "standard"
+  }
+ },
+ "answer": "No, the secretary does not approve membership applications [committee#1].",
+ "cited": [
+  {
+   "id": "committee#1",
+   "status": "retrieved"
+  }
+ ],
+ "abstained": false
+}
+
+== trace vector == {
+ "question": "Does the secretary approve membership applications?",
+ "mode": "vector",
+ "warnings": [],
+ "chosen": [
+  "membership#1",
+  "committee#1",
+  "contacts#1",
+  "conduct#1"
+ ],
+ "lists": {
+  "vector": [
+   [
+    "membership#1",
+    0.6975
+   ],
+   [
+    "committee#1",
+    0.6821
+   ],
+   [
+    "contacts#1",
+    0.644
+   ],
+   [
+    "conduct#1",
+    0.6251
+   ]
+  ],
+  "keyword": [
+   [
+    "committee#1",
+    4.4619
+   ],
+   [
+    "membership#1",
+    2.7715
+   ],
+   [
+    "contacts#1",
+    0.3013
+   ],
+   [
+    "conduct#1",
+    0.2778
+   ]
+  ],
+  "hybrid": [
+   [
+    "membership#1",
+    0.0325
+   ],
+   [
+    "committee#1",
+    0.0325
+   ],
+   [
+    "contacts#1",
+    0.0317
+   ],
+   [
+    "conduct#1",
+    0.0312
+   ]
+  ],
+  "graph": [
+   [
+    "committee#1",
+    3.0
+   ],
+   [
+    "contacts#1",
+    1.5
+   ],
+   [
+    "conduct#1",
+    1.0
+   ],
+   [
+    "membership#1",
+    1.0
+   ]
+  ]
+ },
+ "graph": {
+  "seeds": [
+   "membership applications",
+   "secretary",
+   "club secretary"
+  ],
+  "seeded_from": "entities named in your question",
+  "facts": [
+   {
+    "source": "secretary",
+    "target": "membership application",
+    "relation": "does not approve",
+    "chunk": "committee#1",
+    "text": "secretary \u2014does not approve\u2192 membership applications",
+    "score": 1.5
+   },
+   {
+    "source": "secretary",
+    "target": "message from new member",
+    "relation": "coordinates",
+    "chunk": "committee#1",
+    "text": "secretary \u2014coordinates\u2192 messages from new members",
+    "score": 1.0
+   },
+   {
+    "source": "member in need of support",
+    "target": "club secretary",
+    "relation": "may contact",
+    "chunk": "conduct#1",
+    "text": "member in need of support \u2014may contact\u2192 club secretary",
+    "score": 1.0
+   },
+   {
+    "source": "new member",
+    "target": "club secretary",
+    "relation": "request help through",
+    "chunk": "contacts#1",
+    "text": "New members \u2014request help through\u2192 club secretary",
+    "score": 1.0
+   },
+   {
+    "source": "application",
+    "target": "club secretary",
+    "relation": "are submitted to",
+    "chunk": "membership#1",
+    "text": "applications \u2014are submitted to\u2192 club secretary",
+    "score": 1.0
+   },
+   {
+    "source": "membership committee",
+    "target": "application",
+    "relation": "reviews",
+    "chunk": "committee#1",
+    "text": "Membership Committee \u2014reviews\u2192 applications",
+    "score": 0.5
+   },
+   {
+    "source": "new member",
+    "target": "welcome desk",
+    "relation": "request help through",
+    "chunk": "contacts#1",
+    "text": "New members \u2014request help through\u2192 welcome desk",
+    "score": 0.5
+   }
+  ],
+  "chunks": [
+   "committee#1",
+   "contacts#1",
+   "conduct#1",
+   "membership#1"
+  ],
+  "sent": [
+   "committee#1",
+   "conduct#1",
+   "contacts#1",
+   "membership#1"
+  ]
+ },
+ "prompt_chunk_ids": [
+  "membership#1",
+  "committee#1",
+  "contacts#1",
+  "conduct#1"
+ ],
+ "generate": {
+  "model": "gemini-3.5-flash-lite",
+  "ok": true,
+  "replayed": null,
+  "ms": 592,
+  "usage": {
+   "promptTokenCount": 386,
+   "candidatesTokenCount": 27,
+   "totalTokenCount": 413,
+   "promptTokensDetails": [
+    {
+     "modality": "TEXT",
+     "tokenCount": 386
+    }
+   ],
+   "serviceTier": "standard"
+  }
+ },
+ "answer": "No, the secretary does not approve membership applications [committee#1]. Applications are instead reviewed by the Membership Committee [committee#1].",
+ "cited": [
+  {
+   "id": "committee#1",
+   "status": "retrieved"
+  }
+ ],
+ "abstained": false
+}
+course keyword Q1 pass                             retrieved=['embeddings#2', 'embeddings#9', 'embeddings#3', 'embeddings#8']
+course keyword Q2 pass                             retrieved=['embeddings#5', 'embeddings#1', 'embeddings#4', 'ai-costs#2']
+course keyword Q3 pass                             retrieved=['stuck#1', 'from-app-studio#9', 'from-app-studio#7', 'build#1']
+course keyword Q4 pass                             retrieved=['ai-costs#7', 'ai-costs#1', 'ai-costs#11', 'ai-costs#2']
+course keyword Q5 pass                             retrieved=['data-choices#14', 'data-choices#13', 'data-choices#15', 'data-choices#17']
+course keyword Q6 pass                             retrieved=['index#1', 'data-choices#19', 'reference#1', 'library-survey#1']
+course vector  Q1 pass                             retrieved=['embeddings#2', 'embeddings#9', 'embeddings#1', 'data-choices#20']
+course vector  Q2 pass                             retrieved=['embeddings#4', 'embeddings#9', 'embeddings#5', 'embeddings#6']
+course vector  Q3 pass                             retrieved=['build#6', 'index#6', 'stuck#3', 'index#1']
+course vector  Q4 pass                             retrieved=['ai-costs#7', 'ai-costs#11', 'ai-costs#14', 'ai-costs#1']
+course vector  Q5 pass                             retrieved=['data-choices#16', 'data-choices#14', 'data-choices#18', 'data-choices#4']
+course vector  Q6 pass                             retrieved=['index#1', 'library-survey#8', 'prompts#9', 'embeddings#6']
+course hybrid  Q1 pass                             retrieved=['embeddings#2', 'embeddings#9', 'embeddings#3', 'embeddings#1']
+course hybrid  Q2 pass                             retrieved=['embeddings#4', 'embeddings#5', 'embeddings#1', 'embeddings#3']
+course hybrid  Q3 fail: retrieval missed           retrieved=['build#6', 'build#1', 'index#6', 'index#1']
+course hybrid  Q4 pass                             retrieved=['ai-costs#7', 'ai-costs#11', 'ai-costs#1', 'ai-costs#8']
+course hybrid  Q5 pass                             retrieved=['data-choices#14', 'data-choices#16', 'data-choices#13', 'data-choices#18']
+course hybrid  Q6 pass                             retrieved=['index#1', 'from-app-studio#9', 'prompts#2', 'library-survey#8']
+course graph   Q1 pass                             retrieved=['embeddings#2']
+course graph   Q2 fail: abstained                  retrieved=['embeddings#1', 'embeddings#6', 'ai-costs#8', 'ai-costs#12']
+course graph   Q3 fail: retrieval missed           retrieved=['build#6', 'from-app-studio#9', 'prompts#2', 'prompts#3']
+course graph   Q4 pass                             retrieved=['index#2', 'ai-costs#7', 'ai-costs#2', 'ai-costs#9']
+course graph   Q5 pass                             retrieved=['data-choices#14']
+course graph   Q6 pass                             retrieved=['index#1']
+club   keyword Q1 pass                             retrieved=['committee#1', 'membership#1']
+club   keyword Q2 fail: retrieval missed           retrieved=['events#1']
+club   keyword Q3 pass                             retrieved=['contacts#1']
+club   keyword Q4 pass                             retrieved=['events#1', 'committee#1', 'contacts#1']
+club   keyword Q5 pass                             retrieved=['committee#1', 'membership#1', 'contacts#1', 'conduct#1']
+club   keyword Q6 pass                             retrieved=['contacts#1', 'membership#1', 'conduct#1', 'committee#1']
+club   vector  Q1 pass                             retrieved=['membership#1', 'committee#1', 'contacts#1', 'conduct#1']
+club   vector  Q2 pass                             retrieved=['membership#1', 'events#1', 'contacts#1', 'conduct#1']
+club   vector  Q3 pass                             retrieved=['contacts#1', 'membership#1', 'conduct#1', 'committee#1']
+club   vector  Q4 pass                             retrieved=['events#1', 'contacts#1', 'membership#1', 'conduct#1']
+club   vector  Q5 pass                             retrieved=['membership#1', 'committee#1', 'contacts#1', 'conduct#1']
+club   vector  Q6 pass                             retrieved=['contacts#1', 'conduct#1', 'membership#1', 'events#1']
+club   hybrid  Q1 pass                             retrieved=['membership#1', 'committee#1', 'contacts#1', 'conduct#1']
+club   hybrid  Q2 pass                             retrieved=['events#1', 'membership#1', 'contacts#1', 'conduct#1']
+club   hybrid  Q3 pass                             retrieved=['contacts#1', 'membership#1', 'conduct#1', 'committee#1']
+club   hybrid  Q4 pass                             retrieved=['events#1', 'contacts#1', 'committee#1', 'membership#1']
+club   hybrid  Q5 pass                             retrieved=['membership#1', 'committee#1', 'contacts#1', 'conduct#1']
+club   hybrid  Q6 pass                             retrieved=['contacts#1', 'conduct#1', 'membership#1', 'events#1']
+club   graph   Q1 pass                             retrieved=['committee#1']
+club   graph   Q2 pass                             retrieved=['membership#1']
+club   graph   Q3 pass                             retrieved=['contacts#1', 'conduct#1', 'membership#1', 'committee#1']
+club   graph   Q4 pass                             retrieved=['events#1', 'committee#1']
+club   graph   Q5 pass                             retrieved=['committee#1', 'contacts#1', 'conduct#1', 'membership#1']
+club   graph   Q6 pass                             retrieved=['contacts#1', 'conduct#1', 'membership#1', 'committee#1']
+
+Run finished 2026-12-01 11:44 EST

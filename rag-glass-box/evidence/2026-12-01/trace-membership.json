@@ -1,0 +1,396 @@
+{
+ "graph": {
+  "question": "Does the secretary approve membership applications?",
+  "mode": "graph",
+  "warnings": [],
+  "chosen": [
+   "committee#1",
+   "contacts#1",
+   "conduct#1",
+   "membership#1"
+  ],
+  "lists": {
+   "vector": [
+    [
+     "membership#1",
+     0.6975
+    ],
+    [
+     "committee#1",
+     0.6821
+    ],
+    [
+     "contacts#1",
+     0.644
+    ],
+    [
+     "conduct#1",
+     0.6251
+    ]
+   ],
+   "keyword": [
+    [
+     "committee#1",
+     4.4619
+    ],
+    [
+     "membership#1",
+     2.7715
+    ],
+    [
+     "contacts#1",
+     0.3013
+    ],
+    [
+     "conduct#1",
+     0.2778
+    ]
+   ],
+   "hybrid": [
+    [
+     "membership#1",
+     0.0325
+    ],
+    [
+     "committee#1",
+     0.0325
+    ],
+    [
+     "contacts#1",
+     0.0317
+    ],
+    [
+     "conduct#1",
+     0.0312
+    ]
+   ],
+   "graph": [
+    [
+     "committee#1",
+     3.0
+    ],
+    [
+     "contacts#1",
+     1.5
+    ],
+    [
+     "conduct#1",
+     1.0
+    ],
+    [
+     "membership#1",
+     1.0
+    ]
+   ]
+  },
+  "graph": {
+   "seeds": [
+    "membership applications",
+    "secretary",
+    "club secretary"
+   ],
+   "seeded_from": "entities named in your question",
+   "facts": [
+    {
+     "source": "secretary",
+     "target": "membership application",
+     "relation": "does not approve",
+     "chunk": "committee#1",
+     "text": "secretary \u2014does not approve\u2192 membership applications",
+     "score": 1.5
+    },
+    {
+     "source": "secretary",
+     "target": "message from new member",
+     "relation": "coordinates",
+     "chunk": "committee#1",
+     "text": "secretary \u2014coordinates\u2192 messages from new members",
+     "score": 1.0
+    },
+    {
+     "source": "member in need of support",
+     "target": "club secretary",
+     "relation": "may contact",
+     "chunk": "conduct#1",
+     "text": "member in need of support \u2014may contact\u2192 club secretary",
+     "score": 1.0
+    },
+    {
+     "source": "new member",
+     "target": "club secretary",
+     "relation": "request help through",
+     "chunk": "contacts#1",
+     "text": "New members \u2014request help through\u2192 club secretary",
+     "score": 1.0
+    },
+    {
+     "source": "application",
+     "target": "club secretary",
+     "relation": "are submitted to",
+     "chunk": "membership#1",
+     "text": "applications \u2014are submitted to\u2192 club secretary",
+     "score": 1.0
+    },
+    {
+     "source": "membership committee",
+     "target": "application",
+     "relation": "reviews",
+     "chunk": "committee#1",
+     "text": "Membership Committee \u2014reviews\u2192 applications",
+     "score": 0.5
+    },
+    {
+     "source": "new member",
+     "target": "welcome desk",
+     "relation": "request help through",
+     "chunk": "contacts#1",
+     "text": "New members \u2014request help through\u2192 welcome desk",
+     "score": 0.5
+    }
+   ],
+   "chunks": [
+    "committee#1",
+    "contacts#1",
+    "conduct#1",
+    "membership#1"
+   ],
+   "sent": [
+    "committee#1",
+    "conduct#1",
+    "contacts#1",
+    "membership#1"
+   ]
+  },
+  "prompt_chunk_ids": [
+   "committee#1",
+   "contacts#1",
+   "conduct#1",
+   "membership#1"
+  ],
+  "generate": {
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "replayed": null,
+   "ms": 566,
+   "usage": {
+    "promptTokenCount": 503,
+    "candidatesTokenCount": 14,
+    "totalTokenCount": 517,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 503
+     }
+    ],
+    "serviceTier": "standard"
+   }
+  },
+  "answer": "No, the secretary does not approve membership applications [committee#1].",
+  "cited": [
+   {
+    "id": "committee#1",
+    "status": "retrieved"
+   }
+  ],
+  "abstained": false
+ },
+ "vector": {
+  "question": "Does the secretary approve membership applications?",
+  "mode": "vector",
+  "warnings": [],
+  "chosen": [
+   "membership#1",
+   "committee#1",
+   "contacts#1",
+   "conduct#1"
+  ],
+  "lists": {
+   "vector": [
+    [
+     "membership#1",
+     0.6975
+    ],
+    [
+     "committee#1",
+     0.6821
+    ],
+    [
+     "contacts#1",
+     0.644
+    ],
+    [
+     "conduct#1",
+     0.6251
+    ]
+   ],
+   "keyword": [
+    [
+     "committee#1",
+     4.4619
+    ],
+    [
+     "membership#1",
+     2.7715
+    ],
+    [
+     "contacts#1",
+     0.3013
+    ],
+    [
+     "conduct#1",
+     0.2778
+    ]
+   ],
+   "hybrid": [
+    [
+     "membership#1",
+     0.0325
+    ],
+    [
+     "committee#1",
+     0.0325
+    ],
+    [
+     "contacts#1",
+     0.0317
+    ],
+    [
+     "conduct#1",
+     0.0312
+    ]
+   ],
+   "graph": [
+    [
+     "committee#1",
+     3.0
+    ],
+    [
+     "contacts#1",
+     1.5
+    ],
+    [
+     "conduct#1",
+     1.0
+    ],
+    [
+     "membership#1",
+     1.0
+    ]
+   ]
+  },
+  "graph": {
+   "seeds": [
+    "membership applications",
+    "secretary",
+    "club secretary"
+   ],
+   "seeded_from": "entities named in your question",
+   "facts": [
+    {
+     "source": "secretary",
+     "target": "membership application",
+     "relation": "does not approve",
+     "chunk": "committee#1",
+     "text": "secretary \u2014does not approve\u2192 membership applications",
+     "score": 1.5
+    },
+    {
+     "source": "secretary",
+     "target": "message from new member",
+     "relation": "coordinates",
+     "chunk": "committee#1",
+     "text": "secretary \u2014coordinates\u2192 messages from new members",
+     "score": 1.0
+    },
+    {
+     "source": "member in need of support",
+     "target": "club secretary",
+     "relation": "may contact",
+     "chunk": "conduct#1",
+     "text": "member in need of support \u2014may contact\u2192 club secretary",
+     "score": 1.0
+    },
+    {
+     "source": "new member",
+     "target": "club secretary",
+     "relation": "request help through",
+     "chunk": "contacts#1",
+     "text": "New members \u2014request help through\u2192 club secretary",
+     "score": 1.0
+    },
+    {
+     "source": "application",
+     "target": "club secretary",
+     "relation": "are submitted to",
+     "chunk": "membership#1",
+     "text": "applications \u2014are submitted to\u2192 club secretary",
+     "score": 1.0
+    },
+    {
+     "source": "membership committee",
+     "target": "application",
+     "relation": "reviews",
+     "chunk": "committee#1",
+     "text": "Membership Committee \u2014reviews\u2192 applications",
+     "score": 0.5
+    },
+    {
+     "source": "new member",
+     "target": "welcome desk",
+     "relation": "request help through",
+     "chunk": "contacts#1",
+     "text": "New members \u2014request help through\u2192 welcome desk",
+     "score": 0.5
+    }
+   ],
+   "chunks": [
+    "committee#1",
+    "contacts#1",
+    "conduct#1",
+    "membership#1"
+   ],
+   "sent": [
+    "committee#1",
+    "conduct#1",
+    "contacts#1",
+    "membership#1"
+   ]
+  },
+  "prompt_chunk_ids": [
+   "membership#1",
+   "committee#1",
+   "contacts#1",
+   "conduct#1"
+  ],
+  "generate": {
+   "model": "gemini-3.5-flash-lite",
+   "ok": true,
+   "replayed": null,
+   "ms": 592,
+   "usage": {
+    "promptTokenCount": 386,
+    "candidatesTokenCount": 27,
+    "totalTokenCount": 413,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 386
+     }
+    ],
+    "serviceTier": "standard"
+   }
+  },
+  "answer": "No, the secretary does not approve membership applications [committee#1]. Applications are instead reviewed by the Membership Committee [committee#1].",
+  "cited": [
+   {
+    "id": "committee#1",
+    "status": "retrieved"
+   }
+  ],
+  "abstained": false
+ },
+ "chunk_text": {
+  "committee#1": "# Fictional Harbor Club committees\n\nThis is a synthetic organization chart. The Events Committee plans workshops. The Membership Committee reviews applications.\n\nThe secretary coordinates messages from new members, but the secretary does not approve membership applications.",
+  "membership#1": "# Fictional Harbor Club membership\n\nThis is a synthetic teaching fixture, not a real policy. Membership is available to local residents who complete the application. The annual membership fee is $15.\n\nApplications are submitted to the club secretary. The secretary confirms receipt by email."
+ }
+}
