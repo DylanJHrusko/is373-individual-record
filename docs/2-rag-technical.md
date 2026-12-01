@@ -139,7 +139,7 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
 | Live evaluation run (12 questions × 4 modes) | **Observed locally, Dec 1, 2026:** 44/48 pass. Vector 12/12, keyword 11/12, hybrid 11/12, graph 10/12. | [Results](#live-evaluation-results-dec-1-2026), [`eval-results.json`](../rag-glass-box/evidence/2026-12-01/eval-results.json) |
 | Live trace: one source → chunk/graph → retrieval → cited answer | **Observed locally, Dec 1, 2026** | [Trace](#sample-representation-one-source-traced), [`trace-membership.json`](../rag-glass-box/evidence/2026-12-01/trace-membership.json) |
 | Re-import with no duplicates | **Observed locally, Dec 1, 2026:** I imported each doc set twice in a row. The cache stayed at 129 embeddings and 129 graph-extraction rows (124 course + 5 club chunks). The second import reported "0 new chunks to embed" and "0 to read" for the graph. **Limit:** both sets were already cached from an earlier ingest, so this shows the cache prevents duplicates. It does not time a cold first import. | [`reimport.json`](../rag-glass-box/evidence/2026-12-01/reimport.json) |
-| Partner walkthrough (a person traces the same question with me and gives feedback) | planned. It needs a classmate, and I'll record their feedback as a GitHub issue. | — |
+| Partner walkthrough (a person traces the same question with me and gives feedback) | **Partly done, Dec 1, 2026:** classmate Alex Wiemer checked my work and said it works the same as his. Still to do: the traced walkthrough of one question, and recording his feedback as a GitHub issue. | — |
 | Hosted operation | planned for Build | — |
 
 ## Observable stories and checks for Build

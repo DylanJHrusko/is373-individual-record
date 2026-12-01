@@ -24,7 +24,7 @@ Status labels: **planned** (not run yet), **observed locally** (I ran it on my l
 | Responsibility-to-evidence map | [Map](docs/1-portfolio-career.md#responsibility-to-evidence-map) | done |
 | Portfolio page outline | [Outline](docs/1-portfolio-career.md#portfolio-page-outline) | planned |
 | Two layouts compared and one chosen | [Layouts](docs/1-portfolio-career.md#two-layouts-compared) | decided |
-| Peer check: do reader and evidence follow from the postings? | [Peer check](docs/1-portfolio-career.md#peer-check) | planned |
+| Peer check: do reader and evidence follow from the postings? | [Peer check](docs/1-portfolio-career.md#peer-check) | partly done: Alex Wiemer reviewed (Dec 1, 2026); specific answers pending |
 
 ### 2. RAG app + technical research
 
@@ -39,7 +39,7 @@ Status labels: **planned** (not run yet), **observed locally** (I ran it on my l
 | Evaluation questions + live results | [Evaluation](docs/2-rag-technical.md#live-evaluation-results-dec-1-2026) | **observed locally**: 44/48 across 4 modes, Dec 1, 2026 |
 | Unit tests | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | **observed locally**: 20/20 pass, Nov 17 and Dec 1, 2026 |
 | Re-import (no duplicates) | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | **observed locally**, Dec 1, 2026 |
-| Partner walkthrough | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | planned (needs a classmate) |
+| Partner walkthrough | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | partly done: Alex Wiemer checked it works the same as his (Dec 1, 2026); traced walkthrough pending |
 | Stories and checks for Build | [Stories](docs/2-rag-technical.md#observable-stories-and-checks-for-build) | 4 of 5 checks passed locally Dec 1, 2026; app hosted; citation-click UI check planned |
 | Hosting, cost and resource limits | [Hosting](docs/2-rag-technical.md#hosting-and-resource-constraints) | **observed hosted** Dec 1, 2026: [rag.trifffling.com](https://rag.trifffling.com) (commit `5d511c1`) |
 | Next check | [Next](docs/2-rag-technical.md#changed--checked--next) | planned |

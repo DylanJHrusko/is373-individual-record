@@ -137,12 +137,16 @@ Both layouts use the same content above.
 
 ## Peer check
 
-**Status: planned. Not done yet.** I will ask a classmate:
+**Status: partly done.**
+
+**Feedback received (Dec 1, 2026):** my classmate **Alex Wiemer** reviewed my work and told me it works the same as his.
+- **Decision:** no change yet. This is a general confirmation that my record and app match his.
+- **Not yet answered:** the three specific questions below. I'll ask him for one sentence on each and record the answers here, with any change and a GitHub issue if something changes.
+
+The questions:
 1. Does the target reader (app/backend intern recruiter) follow from the postings (P1–P4)?
 2. Does the featured evidence answer the responsibilities in the map?
 3. Which parts are employer facts, and which are my guesses about fit?
-
-I will record their feedback, my decision and any changes here, and open a GitHub issue for any change.
 
 ## Changed / checked / next
 
@@ -150,4 +154,5 @@ I will record their feedback, my decision and any changes here, and open a GitHu
 - **Checked (observed):** reread the saved original postings. On Nov 17, 2026, I rechecked the live URLs: Regeneron's page returns "Page Not Found", Guardian's deadline (Nov 13) has passed, and LS Direct's deadline (Oct 30) has passed.
 - **Checked (observed), Dec 1, 2026:** read the P4 posting on Handshake; it is open until Dec 30, 2026.
 - **Checked (observed), Dec 1, 2026:** read the Palantir FDSE reference posting on Lever; it was live.
+- **Peer, Dec 1, 2026:** Alex Wiemer reviewed my work and said it works the same as his (general confirmation; the three specific questions are still to answer).
 - **Next:** write the P4 troubleshooting log (Dec 15), run the peer check, and build the home page and RAG case study for Build (Nov 24).
