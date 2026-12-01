@@ -505,6 +505,12 @@ async function init() {
   $("#run-check").addEventListener("click", runCheck);
   setupMapTips();
   ui.status = await api("/api/status");
+  // On a fresh server the first import runs in the background; wait for it instead of breaking.
+  while (ui.status.chunk_count == null) {
+    log("progress", "The server is still building its index (first start can take a few minutes)…");
+    await new Promise((r) => setTimeout(r, 5000));
+    ui.status = await api("/api/status");
+  }
   renderStatus();
   loadPreview();
   log("step", `ready: ${ui.status.corpus_label}, ${ui.status.chunk_count} chunks`);

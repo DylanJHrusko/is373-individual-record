@@ -1,0 +1,91 @@
+name: RAG Glass Box CI / CD
+
+# Test → build one image → smoke-test that exact image → (main only) push it to Docker Hub.
+# The droplet pulls :prod (by hand or with the optional WUD updater), so GitHub never holds
+# an SSH key to the server. Same model as my is373_ci_cd calculator pipeline.
+
+on:
+  pull_request:
+    paths: ["rag-glass-box/**", ".github/workflows/rag-glass-box.yml"]
+  push:
+    branches: [main]
+    paths: ["rag-glass-box/**", ".github/workflows/rag-glass-box.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'push' && 'rag-production' || format('rag-verify-{0}', github.ref) }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+env:
+  IMAGE: dylanhrusko/rag-glass-box
+
+jobs:
+  test-build-publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: rag-glass-box
+    steps:
+      - name: Check out the exact commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Unit tests (no Gemini key; fake Gemini server)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Record build time
+        id: meta
+        run: echo "built_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+      - name: Build the release image once
+        run: |
+          docker build \
+            --build-arg COMMIT_SHA=${{ github.sha }} \
+            --build-arg BUILT_AT=${{ steps.meta.outputs.built_at }} \
+            -t "$IMAGE:sha-${{ github.sha }}" .
+
+      - name: Smoke-test that exact image (offline mode, production restrictions)
+        run: |
+          docker run -d --name smoke -p 127.0.0.1:18092:8000 \
+            --read-only --cap-drop ALL --security-opt no-new-privileges:true \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
+            -e RATE_LIMIT_PER_MINUTE=5 \
+            "$IMAGE:sha-${{ github.sha }}"
+          for i in $(seq 1 30); do
+            body=$(curl -fsS http://127.0.0.1:18092/health || true)
+            echo "$body" | grep -q '"status": "ok"' && break
+            sleep 1
+          done
+          echo "health: $body"
+          echo "$body" | grep -q "\"commit\": \"${{ github.sha }}\""
+          curl -fsS http://127.0.0.1:18092/api/status | python3 -c 'import json,sys; s=json.load(sys.stdin); print(s["corpus"], s["chunk_count"]); assert s["chunk_count"] > 0'
+          curl -fsS http://127.0.0.1:18092/ | grep -q "RAG Glass Box"
+          # A question in offline TF-IDF mode returns real retrieval events
+          curl -fsS -N --max-time 20 "http://127.0.0.1:18092/api/ask?q=What%20is%20chunking%3F&backend=tfidf" | grep -q '"id": "retrieve"'
+          # The rate limit answers 429 once a client spends its 5 per minute
+          codes=$(for i in 1 2 3 4 5; do curl -s -o /dev/null -w '%{http_code} ' --max-time 20 "http://127.0.0.1:18092/api/ask?q=hi&backend=tfidf"; done)
+          echo "rate-limit codes: $codes"
+          echo "$codes" | grep -q 429
+          test "$(docker inspect -f '{{.Config.User}}' smoke)" = "10001:10001"
+
+      - name: Show container log on failure
+        if: failure()
+        run: docker logs smoke || true
+
+      - name: Log in to Docker Hub (main only, after tests pass)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        with:
+          username: dylanhrusko
+          password: ${{ secrets.DOCKER_API_KEY }}
+
+      - name: Publish the tested image (no rebuild) and move :prod
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker push "$IMAGE:sha-${{ github.sha }}"
+          docker tag "$IMAGE:sha-${{ github.sha }}" "$IMAGE:prod"
+          docker push "$IMAGE:prod"
+          echo "Published $IMAGE:sha-${{ github.sha }} and :prod" >> "$GITHUB_STEP_SUMMARY"

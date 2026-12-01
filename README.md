@@ -7,7 +7,7 @@ This is my individual record for IS373. It has two separate deliverables:
 
 The group content system (Deliverable 3) lives in the shared team record, not here.
 
-**Stage:** Plan (review due Nov 17, 2026). Neither deliverable is hosted yet. Hosting is planned for Build (Nov 24).
+**Stage:** Plan (review due Nov 17, 2026). Neither deliverable is hosted yet. The RAG app's Docker image and CI/CD pipeline are written and tested locally (Dec 1, 2026); deploying it to the droplet is the next step.
 
 ## Research-review index
 
@@ -41,7 +41,7 @@ Status labels: **planned** (not run yet), **observed locally** (I ran it on my l
 | Re-import (no duplicates) | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | **observed locally**, Dec 1, 2026 |
 | Partner walkthrough | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | planned (needs a classmate) |
 | Stories and checks for Build | [Stories](docs/2-rag-technical.md#observable-stories-and-checks-for-build) | 4 of 5 checks passed locally Dec 1, 2026; UI click check and hosting planned |
-| Hosting, cost and resource limits | [Hosting](docs/2-rag-technical.md#hosting-and-resource-constraints) | planned |
+| Hosting, cost and resource limits | [Hosting](docs/2-rag-technical.md#hosting-and-resource-constraints) | Docker + CI/CD written; container **observed locally** Dec 1, 2026; droplet deploy planned |
 | Next check | [Next](docs/2-rag-technical.md#changed--checked--next) | planned |
 
 ### Decision trail and AI use

@@ -15,6 +15,7 @@ import json
 import os
 import mimetypes
 import sys
+import threading
 import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,6 +30,34 @@ from glassbox.store import Store
 STATIC = ROOT / "static"
 settings = get_settings()
 box = GlassBox(settings, Store(Path(os.environ.get("GLASSBOX_DB", DATA / "glassbox.sqlite"))))
+
+
+HOST = os.environ.get("HOST", "127.0.0.1")   # the container sets 0.0.0.0; locally stay on loopback
+RELEASE = {"commit": os.environ.get("COMMIT_SHA", "local"), "built_at": os.environ.get("BUILT_AT", "unavailable")}
+
+# Public hosting: limit the routes that spend Gemini quota, per client IP, per minute.
+# 0 turns the limit off (the default for local use). /api/check asks 6 questions, so it costs 6.
+RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_MINUTE", "0"))
+ROUTE_COST = {"/api/ask": 1, "/api/check": 6, "/api/index": 3}
+_hits: dict[str, list[float]] = {}
+_hits_lock = threading.Lock()
+
+
+def rate_limited(client: str, cost: int, now: float | None = None) -> bool:
+    """Sliding one-minute window. Returns True when this request would exceed the limit."""
+    if RATE_LIMIT <= 0:
+        return False
+    now = time.monotonic() if now is None else now
+    with _hits_lock:
+        window = [t for t in _hits.get(client, []) if now - t < 60]
+        if len(window) + cost > RATE_LIMIT:
+            _hits[client] = window
+            return True
+        _hits[client] = window + [now] * cost
+        if len(_hits) > 10_000:   # forget idle clients so memory stays bounded
+            for key in [k for k, v in _hits.items() if not v or now - v[-1] >= 60]:
+                _hits.pop(key, None)
+        return False
 
 
 def _int(q: dict, key: str, default: int) -> int:
@@ -95,8 +124,23 @@ class Handler(BaseHTTPRequestHandler):
         strategy = q.get("strategy", ["paragraph"])[0]
         size, overlap = _int(q, "size", 120), _int(q, "overlap", 0)
 
+        if url.path in ROUTE_COST:
+            # Behind Traefik the real client is the first X-Forwarded-For address.
+            client = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+            if rate_limited(client, ROUTE_COST[url.path]):
+                self.send_response(429)
+                self.send_header("Retry-After", "60")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+
         if url.path == "/":
             return self._static("index.html")
+        if url.path == "/health":
+            st = box.status()
+            return self._json({"status": "ok" if box.state else "starting", **RELEASE,
+                               "has_key": settings.has_key, "corpus": st.get("corpus"),
+                               "chunks": st.get("chunk_count"), "gemini_ready": st.get("gemini_ready")})
         if url.path.startswith("/static/"):
             return self._static(url.path[len("/static/"):])
         if url.path == "/api/status":
@@ -189,9 +233,11 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
 
-    print("Building the index…")
-    print_events(box.build("course"))
-    server = ThreadingHTTPServer(("127.0.0.1", settings.port), Handler)
+    # Serve right away and build in the background: a first import on a fresh server can take
+    # minutes (free-tier pacing), and /health should answer "starting" meanwhile, not time out.
+    print("Building the index in the background…")
+    threading.Thread(target=lambda: print_events(box.build("course")), daemon=True).start()
+    server = ThreadingHTTPServer((HOST, settings.port), Handler)
     server.daemon_threads = True
     print(f"\n  RAG Glass Box running →  http://localhost:{settings.port}\n  (Ctrl+C to stop)\n")
     try:

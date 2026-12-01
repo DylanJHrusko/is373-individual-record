@@ -152,12 +152,24 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
 
 ## Hosting and resource constraints
 
-**Status: planned.**
-- **Host:** my existing DigitalOcean droplet (Ubuntu 24.04), behind Traefik, deployed through the same GitHub Actions → Docker CI as my other sites.
+**Status: deployment files written and tested locally on Dec 1, 2026. Not deployed to the droplet yet.** Steps: [`rag-glass-box/DEPLOY.md`](../rag-glass-box/DEPLOY.md).
+- **Pipeline:** the same model as my `is373_ci_cd` calculator. [GitHub Actions](../.github/workflows/rag-glass-box.yml) runs the unit tests, builds one image, and smoke-tests that exact image. On `main` only, it pushes the image to Docker Hub as `dylanhrusko/rag-glass-box:prod` and `:sha-<commit>`. The droplet pulls it, by hand or with the optional WUD updater, so GitHub holds no SSH key to my server.
+- **Host:** my existing DigitalOcean droplet, behind Traefik on the existing `hosting-web` network. HTTPS comes from the entry point's Let's Encrypt resolver. The planned hostname is `rag.trifffling.com` (DNS record still to be added).
 - **Models:** Gemini free tier. Embeddings use `gemini-embedding-001` (768 dims). Chat uses `gemini-3.5-flash-lite`. The app throttles itself to 90 embeddings and 10 chat calls per minute. No paid services, no model training.
-- **Storage:** SQLite file on a Docker volume, so it persists across deploys. No separate database service, which means there is nothing to expose publicly.
-- **Security:** API key only in a server-side environment variable. `ingest` and admin actions are CLI or server only, never public. Public question requests are rate-limited.
-- **Risk:** the free-tier quota may be too small for a class-wide demo. The fallback is labeled replay mode, and I will document the limit.
+- **Storage:** a SQLite file on a Docker volume (`/data`), so the embedding cache survives redeploys. It can be seeded from my laptop so the first start makes no Gemini calls. No separate database service, so there's nothing to expose.
+- **Security:**
+  - The API key is only in the server's `.env`.
+  - The container runs read-only, as UID 10001, with all capabilities dropped and `no-new-privileges`.
+  - `ingest` is CLI-only.
+  - The routes that spend Gemini quota are rate-limited per client IP (HTTP 429).
+  - The loopback port 8092 is for checks over SSH only.
+- **Checks observed locally, Dec 1, 2026:**
+  - Unit tests 20/20.
+  - Image built.
+  - CI smoke test against that image in offline mode, with production restrictions: `/health` reported the build commit; status showed 124 chunks; the page loaded; a question streamed retrieval events; the 5th request in a minute returned 429 (limit set to 5); the user was 10001.
+  - The same image with my real key and a seeded cache: 124 cache hits, 0 new embeddings, and a live cited answer to "Does Weaviate support hybrid search?" (`data-choices#14`, green).
+- **Not yet observed:** the GitHub Actions run itself (it needs the `DOCKER_API_KEY` secret), the Docker Hub push, DNS, public HTTPS and the public `/health` commit.
+- **Risk:** the free-tier quota may be too small for a class-wide demo. The fallback is labeled replay mode. Another limit: the app has one shared index, so a visitor who changes the doc set changes it for everyone.
 
 ## Changed / checked / next
 
@@ -174,4 +186,4 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
   - Do the partner walkthrough and log the feedback as a GitHub issue. Ask whether `build` should count as correct evidence for course Q3.
   - Reject citations on abstained answers.
   - Check my real free-tier limits in AI Studio.
-  - Containerize the app and deploy it to the droplet for Build.
+  - Add the `DOCKER_API_KEY` secret and DNS record, deploy with [DEPLOY.md](../rag-glass-box/DEPLOY.md), and record the public `/health` commit.
