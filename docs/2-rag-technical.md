@@ -152,7 +152,17 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
 
 ## Hosting and resource constraints
 
-**Status: deployment files written and tested locally on Dec 1, 2026. Not deployed to the droplet yet.** Steps: [`rag-glass-box/DEPLOY.md`](../rag-glass-box/DEPLOY.md).
+**Status: observed hosted, Dec 1, 2026, at https://rag.trifffling.com.** Steps: [`rag-glass-box/DEPLOY.md`](../rag-glass-box/DEPLOY.md).
+
+**Hosted checks (observed Dec 1, 2026, ~18:05 UTC):**
+- **Release:** public `/health` returned `"status": "ok"`, commit `5d511c1888f2c48b4ebfe67ea8b3af1a9bebcadb`, built `2026-12-01T17:45:21Z`, 124 chunks. That's the image CI tested and published in [run 46706777469](https://github.com/DylanJHrusko/is373-individual-record/actions/runs/46706777469).
+- **TLS:** a trusted Let's Encrypt certificate for `rag.trifffling.com` (valid until Mar 1, 2027). HTTP redirects to HTTPS (308).
+- **Live answer:** a question through the public URL ("Does Weaviate support hybrid search?") got a live Gemini answer, not a replay, citing `data-choices#14` with a green check.
+- **Hosted mode:** `/api/status` reports `"public": true`. A re-chunk request was refused, with 124 cache hits and 0 new embeddings.
+- **Other sites:** `trifffling.com`, `www`, `qa` and `calc` all still returned HTTPS 200. The deploy didn't touch my other five containers or Traefik.
+- **Problem found while deploying:** Docker Hub refused the droplet's pull with HTTP 429. That IP had used all of its 100 anonymous pulls per hour, probably because my trifffling-site WUD updater polls Docker Hub. **Decision:** I copied the exact CI-published image (same commit label) from my laptop with `docker save`, then ran `docker load` on the server, instead of rebuilding there. **Next:** log the droplet in to Docker Hub with a read-only token, so future pulls get the higher authenticated limit.
+- **Key incident:** while deploying, the Gemini key was accidentally pasted at a prompt that showed what was typed, so it appeared in my local terminal and in my AI-assistant session. It wasn't published or saved on disk. **Decision:** replace it with a new server-only key restricted to the droplet's IP, and revoke the old one. *(Pending.)*
+
 - **Pipeline:** the same model as my `is373_ci_cd` calculator. [GitHub Actions](../.github/workflows/rag-glass-box.yml) runs the unit tests, builds one image, and smoke-tests that exact image. On `main` only, it pushes the image to Docker Hub as `dylanhrusko/rag-glass-box:prod` and `:sha-<commit>`. The droplet pulls it, by hand or with the optional WUD updater, so GitHub holds no SSH key to my server.
 - **Host:** my existing DigitalOcean droplet, behind Traefik on the existing `hosting-web` network. HTTPS comes from the entry point's Let's Encrypt resolver. The planned hostname is `rag.trifffling.com` (DNS record still to be added).
 - **Models:** Gemini free tier. Embeddings use `gemini-embedding-001` (768 dims). Chat uses `gemini-3.5-flash-lite`. The app throttles itself to 90 embeddings and 10 chat calls per minute. No paid services, no model training.
@@ -171,7 +181,7 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
   - Image built.
   - CI smoke test against that image in offline mode, with production restrictions: `/health` reported the build commit; status showed 124 chunks; the page loaded; a question streamed retrieval events; the 5th request in a minute returned 429 (limit set to 5); the user was 10001.
   - The same image with my real key and a seeded cache: 124 cache hits, 0 new embeddings, and a live cited answer to "Does Weaviate support hybrid search?" (`data-choices#14`, green).
-- **Not yet observed:** the GitHub Actions run itself (it needs the `DOCKER_API_KEY` secret), the Docker Hub push, DNS, public HTTPS and the public `/health` commit.
+- **CI/CD observed:** GitHub Actions tests, builds, smoke-tests and publishes on every push to `main` that changes the app (first green publish: [run 46702806082](https://github.com/DylanJHrusko/is373-individual-record/actions/runs/46702806082)).
 - **Risk:** the free-tier quota may be too small for a class-wide demo. The fallback is labeled replay mode. Another limit: the app has one shared index, so a visitor who changes the doc set changes it for everyone.
 
 ## Changed / checked / next
@@ -185,8 +195,11 @@ From [`data/eval/course.json`](../rag-glass-box/data/eval/course.json) and [`clu
   - 20/20 unit tests pass (Nov 17 and Dec 1, 2026).
   - Real Gemini embedding call works (Nov 12, 2026).
   - **Dec 1, 2026:** live evaluation 44/48; live membership trace; re-import adds no duplicates.
+  - **Dec 1, 2026, hosted:** https://rag.trifffling.com serves commit `5d511c1` over trusted HTTPS, with a live cited answer.
 - **Next:**
   - Do the partner walkthrough and log the feedback as a GitHub issue. Ask whether `build` should count as correct evidence for course Q3.
   - Reject citations on abstained answers.
   - Check my real free-tier limits in AI Studio.
-  - Add the `DOCKER_API_KEY` secret and DNS record, deploy with [DEPLOY.md](../rag-glass-box/DEPLOY.md), and record the public `/health` commit.
+  - Replace the exposed Gemini key with an IP-restricted server-only key, and revoke the old one.
+  - Log the droplet in to Docker Hub with a read-only token (pull limit).
+  - Apply the server's pending security updates and reboot at a quiet time.

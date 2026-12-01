@@ -63,6 +63,22 @@ curl -s https://rag.trifffling.com/health     # public check: expect "status": "
 
 `/health` reports the commit the image was built from, so I can confirm the public site runs the commit CI just published.
 
+## If Docker Hub says `429 Too Many Requests`
+
+Anonymous pulls are limited per IP (100 an hour when this was observed on Dec 1, 2026), and anything else on the droplet that polls Docker Hub, such as another WUD updater, uses up the same allowance. Two fixes:
+- **Copy the exact image from a machine that has it** (no rebuild): `docker save dylanhrusko/rag-glass-box:prod | gzip > rag-image.tar.gz` → `scp` → `sudo docker load -i rag-image.tar.gz` → `sudo docker compose up -d --pull never prod`.
+- **Long-term:** `sudo docker login -u dylanhrusko` on the droplet, with a **read-only** Docker Hub token (never the CI read/write one), so pulls get the higher authenticated limit.
+
+## Replacing the Gemini key
+
+On the droplet, run this in an interactive SSH session (`ssh -t`). It hides the key while you type, rewrites only the secret file, restarts the container, and runs a live test:
+
+```bash
+cd /opt/rag-glass-box && sudo -v && read -rsp "New key: " K && echo && printf '%s' "$K" | sudo tee secrets/gemini_api_key >/dev/null && unset K && sudo docker compose restart prod
+```
+
+Then revoke the old key in AI Studio.
+
 ## Updating
 
 - **Manual:** after CI publishes, run `sudo docker compose pull && sudo docker compose up -d prod`.
