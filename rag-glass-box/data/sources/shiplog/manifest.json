@@ -1,0 +1,462 @@
+{
+ "fetched": "2026-12-08",
+ "sources": {
+  "k8s": {
+   "repo": "kubernetes/website",
+   "commit": "91e8a7cbcdccfc9139b4fcd967b16710e3fb7f50",
+   "license": "CC-BY-4.0",
+   "attribution": "Kubernetes Documentation, \u00a9 The Kubernetes Authors",
+   "url": "https://kubernetes.io/docs/"
+  },
+  "docker": {
+   "repo": "docker/docs",
+   "commit": "14f1c00e924943343abf574a45abe455d874d531",
+   "license": "Apache-2.0",
+   "attribution": "Docker Documentation, \u00a9 Docker Inc.",
+   "url": "https://docs.docker.com/"
+  },
+  "traefik": {
+   "repo": "traefik/traefik",
+   "commit": "43b27758c5ffc5fd92f50652fa1bcb7a4d97cf2b",
+   "license": "MIT",
+   "attribution": "Traefik Documentation, \u00a9 Traefik Labs",
+   "url": "https://doc.traefik.io/traefik/"
+  }
+ },
+ "pages": [
+  {
+   "id": "k8s/overview",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/overview/_index.md",
+   "file": "k8s/concepts/overview/_index.md",
+   "url": "https://kubernetes.io/docs/concepts/overview/",
+   "words_raw": 1489
+  },
+  {
+   "id": "k8s/overview/components",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/overview/components.md",
+   "file": "k8s/concepts/overview/components.md",
+   "url": "https://kubernetes.io/docs/concepts/overview/components/",
+   "words_raw": 363
+  },
+  {
+   "id": "k8s/overview/kubectl",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/overview/kubectl.md",
+   "file": "k8s/concepts/overview/kubectl.md",
+   "url": "https://kubernetes.io/docs/concepts/overview/kubectl/",
+   "words_raw": 662
+  },
+  {
+   "id": "k8s/overview/working-with-objects",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/overview/working-with-objects/_index.md",
+   "file": "k8s/concepts/overview/working-with-objects/_index.md",
+   "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+   "words_raw": 1161
+  },
+  {
+   "id": "k8s/overview/working-with-objects/labels",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/overview/working-with-objects/labels.md",
+   "file": "k8s/concepts/overview/working-with-objects/labels.md",
+   "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/",
+   "words_raw": 1970
+  },
+  {
+   "id": "k8s/overview/working-with-objects/namespaces",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+   "file": "k8s/concepts/overview/working-with-objects/namespaces.md",
+   "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/",
+   "words_raw": 806
+  },
+  {
+   "id": "k8s/architecture",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/architecture/_index.md",
+   "file": "k8s/concepts/architecture/_index.md",
+   "url": "https://kubernetes.io/docs/concepts/architecture/",
+   "words_raw": 1260
+  },
+  {
+   "id": "k8s/architecture/nodes",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/architecture/nodes.md",
+   "file": "k8s/concepts/architecture/nodes.md",
+   "url": "https://kubernetes.io/docs/concepts/architecture/nodes/",
+   "words_raw": 2026
+  },
+  {
+   "id": "k8s/architecture/controller",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/architecture/controller.md",
+   "file": "k8s/concepts/architecture/controller.md",
+   "url": "https://kubernetes.io/docs/concepts/architecture/controller/",
+   "words_raw": 1104
+  },
+  {
+   "id": "k8s/architecture/self-healing",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/architecture/self-healing.md",
+   "file": "k8s/concepts/architecture/self-healing.md",
+   "url": "https://kubernetes.io/docs/concepts/architecture/self-healing/",
+   "words_raw": 339
+  },
+  {
+   "id": "k8s/containers",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/containers/_index.md",
+   "file": "k8s/concepts/containers/_index.md",
+   "url": "https://kubernetes.io/docs/concepts/containers/",
+   "words_raw": 316
+  },
+  {
+   "id": "k8s/containers/images",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/containers/images.md",
+   "file": "k8s/concepts/containers/images.md",
+   "url": "https://kubernetes.io/docs/concepts/containers/images/",
+   "words_raw": 3909
+  },
+  {
+   "id": "k8s/workloads/pods",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/workloads/pods/_index.md",
+   "file": "k8s/concepts/workloads/pods/_index.md",
+   "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+   "words_raw": 3478
+  },
+  {
+   "id": "k8s/workloads/controllers/deployment",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/workloads/controllers/deployment.md",
+   "file": "k8s/concepts/workloads/controllers/deployment.md",
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+   "words_raw": 7746
+  },
+  {
+   "id": "k8s/workloads/controllers/replicaset",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/workloads/controllers/replicaset.md",
+   "file": "k8s/concepts/workloads/controllers/replicaset.md",
+   "url": "https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/",
+   "words_raw": 2551
+  },
+  {
+   "id": "k8s/services-networking",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/services-networking/_index.md",
+   "file": "k8s/concepts/services-networking/_index.md",
+   "url": "https://kubernetes.io/docs/concepts/services-networking/",
+   "words_raw": 724
+  },
+  {
+   "id": "k8s/services-networking/service",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/services-networking/service.md",
+   "file": "k8s/concepts/services-networking/service.md",
+   "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+   "words_raw": 6425
+  },
+  {
+   "id": "k8s/services-networking/ingress",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/services-networking/ingress.md",
+   "file": "k8s/concepts/services-networking/ingress.md",
+   "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+   "words_raw": 3416
+  },
+  {
+   "id": "k8s/services-networking/ingress-controllers",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/services-networking/ingress-controllers.md",
+   "file": "k8s/concepts/services-networking/ingress-controllers.md",
+   "url": "https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/",
+   "words_raw": 764
+  },
+  {
+   "id": "k8s/configuration/configmap",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/configuration/configmap.md",
+   "file": "k8s/concepts/configuration/configmap.md",
+   "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+   "words_raw": 1854
+  },
+  {
+   "id": "k8s/configuration/secret",
+   "source": "k8s",
+   "path": "content/en/docs/concepts/configuration/secret.md",
+   "file": "k8s/concepts/configuration/secret.md",
+   "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+   "words_raw": 4466
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/_index.md",
+   "file": "k8s/tutorials/kubernetes-basics/_index.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+   "words_raw": 319
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics/create-cluster/cluster-intro",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro.md",
+   "file": "k8s/tutorials/kubernetes-basics/create-cluster/cluster-intro.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/create-cluster/cluster-intro/",
+   "words_raw": 664
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro.md",
+   "file": "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/deploy-app/deploy-intro/",
+   "words_raw": 1156
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics/explore/explore-intro",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/explore/explore-intro.md",
+   "file": "k8s/tutorials/kubernetes-basics/explore/explore-intro.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/explore/explore-intro/",
+   "words_raw": 1227
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics/expose/expose-intro",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/expose/expose-intro.md",
+   "file": "k8s/tutorials/kubernetes-basics/expose/expose-intro.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/",
+   "words_raw": 1434
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics/scale/scale-intro",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/scale/scale-intro.md",
+   "file": "k8s/tutorials/kubernetes-basics/scale/scale-intro.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/scale/scale-intro/",
+   "words_raw": 1132
+  },
+  {
+   "id": "k8s/tutorials/kubernetes-basics/update/update-intro",
+   "source": "k8s",
+   "path": "content/en/docs/tutorials/kubernetes-basics/update/update-intro.md",
+   "file": "k8s/tutorials/kubernetes-basics/update/update-intro.md",
+   "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/",
+   "words_raw": 966
+  },
+  {
+   "id": "docker/engine",
+   "source": "docker",
+   "path": "content/manuals/engine/_index.md",
+   "file": "docker/engine/_index.md",
+   "url": "https://docs.docker.com/engine/",
+   "words_raw": 373
+  },
+  {
+   "id": "docker/build/concepts/overview",
+   "source": "docker",
+   "path": "content/manuals/build/concepts/overview.md",
+   "file": "docker/build/concepts/overview.md",
+   "url": "https://docs.docker.com/build/concepts/overview/",
+   "words_raw": 480
+  },
+  {
+   "id": "docker/build/concepts/dockerfile",
+   "source": "docker",
+   "path": "content/manuals/build/concepts/dockerfile.md",
+   "file": "docker/build/concepts/dockerfile.md",
+   "url": "https://docs.docker.com/build/concepts/dockerfile/",
+   "words_raw": 1471
+  },
+  {
+   "id": "docker/build/concepts/context",
+   "source": "docker",
+   "path": "content/manuals/build/concepts/context.md",
+   "file": "docker/build/concepts/context.md",
+   "url": "https://docs.docker.com/build/concepts/context/",
+   "words_raw": 3606
+  },
+  {
+   "id": "docker/engine/network",
+   "source": "docker",
+   "path": "content/manuals/engine/network/_index.md",
+   "file": "docker/engine/network/_index.md",
+   "url": "https://docs.docker.com/engine/network/",
+   "words_raw": 1993
+  },
+  {
+   "id": "docker/engine/network/drivers/bridge",
+   "source": "docker",
+   "path": "content/manuals/engine/network/drivers/bridge.md",
+   "file": "docker/engine/network/drivers/bridge.md",
+   "url": "https://docs.docker.com/engine/network/drivers/bridge/",
+   "words_raw": 3453
+  },
+  {
+   "id": "docker/engine/storage",
+   "source": "docker",
+   "path": "content/manuals/engine/storage/_index.md",
+   "file": "docker/engine/storage/_index.md",
+   "url": "https://docs.docker.com/engine/storage/",
+   "words_raw": 705
+  },
+  {
+   "id": "docker/engine/storage/volumes",
+   "source": "docker",
+   "path": "content/manuals/engine/storage/volumes.md",
+   "file": "docker/engine/storage/volumes.md",
+   "url": "https://docs.docker.com/engine/storage/volumes/",
+   "words_raw": 3986
+  },
+  {
+   "id": "docker/engine/storage/bind-mounts",
+   "source": "docker",
+   "path": "content/manuals/engine/storage/bind-mounts.md",
+   "file": "docker/engine/storage/bind-mounts.md",
+   "url": "https://docs.docker.com/engine/storage/bind-mounts/",
+   "words_raw": 2690
+  },
+  {
+   "id": "docker/compose",
+   "source": "docker",
+   "path": "content/manuals/compose/_index.md",
+   "file": "docker/compose/_index.md",
+   "url": "https://docs.docker.com/compose/",
+   "words_raw": 357
+  },
+  {
+   "id": "docker/compose/intro/compose-application-model",
+   "source": "docker",
+   "path": "content/manuals/compose/intro/compose-application-model.md",
+   "file": "docker/compose/intro/compose-application-model.md",
+   "url": "https://docs.docker.com/compose/intro/compose-application-model/",
+   "words_raw": 1189
+  },
+  {
+   "id": "docker/compose/intro/features-uses",
+   "source": "docker",
+   "path": "content/manuals/compose/intro/features-uses.md",
+   "file": "docker/compose/intro/features-uses.md",
+   "url": "https://docs.docker.com/compose/intro/features-uses/",
+   "words_raw": 450
+  },
+  {
+   "id": "docker/compose/how-tos/networking",
+   "source": "docker",
+   "path": "content/manuals/compose/how-tos/networking.md",
+   "file": "docker/compose/how-tos/networking.md",
+   "url": "https://docs.docker.com/compose/how-tos/networking/",
+   "words_raw": 2038
+  },
+  {
+   "id": "docker/compose/how-tos/environment-variables/set-environment-variables",
+   "source": "docker",
+   "path": "content/manuals/compose/how-tos/environment-variables/set-environment-variables.md",
+   "file": "docker/compose/how-tos/environment-variables/set-environment-variables.md",
+   "url": "https://docs.docker.com/compose/how-tos/environment-variables/set-environment-variables/",
+   "words_raw": 720
+  },
+  {
+   "id": "docker/compose/how-tos/startup-order",
+   "source": "docker",
+   "path": "content/manuals/compose/how-tos/startup-order.md",
+   "file": "docker/compose/how-tos/startup-order.md",
+   "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+   "words_raw": 407
+  },
+  {
+   "id": "traefik/getting-started",
+   "source": "traefik",
+   "path": "docs/content/getting-started/index.md",
+   "file": "traefik/getting-started/index.md",
+   "url": "https://doc.traefik.io/traefik/getting-started/",
+   "words_raw": 107
+  },
+  {
+   "id": "traefik/getting-started/configuration-overview",
+   "source": "traefik",
+   "path": "docs/content/getting-started/configuration-overview.md",
+   "file": "traefik/getting-started/configuration-overview.md",
+   "url": "https://doc.traefik.io/traefik/getting-started/configuration-overview/",
+   "words_raw": 511
+  },
+  {
+   "id": "traefik/getting-started/docker",
+   "source": "traefik",
+   "path": "docs/content/getting-started/docker.md",
+   "file": "traefik/getting-started/docker.md",
+   "url": "https://doc.traefik.io/traefik/getting-started/docker/",
+   "words_raw": 460
+  },
+  {
+   "id": "traefik/getting-started/faq",
+   "source": "traefik",
+   "path": "docs/content/getting-started/faq.md",
+   "file": "traefik/getting-started/faq.md",
+   "url": "https://doc.traefik.io/traefik/getting-started/faq/",
+   "words_raw": 1570
+  },
+  {
+   "id": "traefik/expose/overview",
+   "source": "traefik",
+   "path": "docs/content/expose/overview.md",
+   "file": "traefik/expose/overview.md",
+   "url": "https://doc.traefik.io/traefik/expose/overview/",
+   "words_raw": 397
+  },
+  {
+   "id": "traefik/expose/docker/basic",
+   "source": "traefik",
+   "path": "docs/content/expose/docker/basic.md",
+   "file": "traefik/expose/docker/basic.md",
+   "url": "https://doc.traefik.io/traefik/expose/docker/basic/",
+   "words_raw": 698
+  },
+  {
+   "id": "traefik/expose/docker/advanced",
+   "source": "traefik",
+   "path": "docs/content/expose/docker/advanced.md",
+   "file": "traefik/expose/docker/advanced.md",
+   "url": "https://doc.traefik.io/traefik/expose/docker/advanced/",
+   "words_raw": 1972
+  },
+  {
+   "id": "traefik/setup/docker",
+   "source": "traefik",
+   "path": "docs/content/setup/docker.md",
+   "file": "traefik/setup/docker.md",
+   "url": "https://doc.traefik.io/traefik/setup/docker/",
+   "words_raw": 1216
+  },
+  {
+   "id": "traefik/reference/install-configuration/providers/docker",
+   "source": "traefik",
+   "path": "docs/content/reference/install-configuration/providers/docker.md",
+   "file": "traefik/reference/install-configuration/providers/docker.md",
+   "url": "https://doc.traefik.io/traefik/reference/install-configuration/providers/docker/",
+   "words_raw": 2291
+  },
+  {
+   "id": "traefik/reference/install-configuration/tls/certificate-resolvers/acme",
+   "source": "traefik",
+   "path": "docs/content/reference/install-configuration/tls/certificate-resolvers/acme.md",
+   "file": "traefik/reference/install-configuration/tls/certificate-resolvers/acme.md",
+   "url": "https://doc.traefik.io/traefik/reference/install-configuration/tls/certificate-resolvers/acme/",
+   "words_raw": 2092
+  },
+  {
+   "id": "traefik/reference/routing-configuration/http/routing/rules-and-priority",
+   "source": "traefik",
+   "path": "docs/content/reference/routing-configuration/http/routing/rules-and-priority.md",
+   "file": "traefik/reference/routing-configuration/http/routing/rules-and-priority.md",
+   "url": "https://doc.traefik.io/traefik/reference/routing-configuration/http/routing/rules-and-priority/",
+   "words_raw": 1751
+  }
+ ],
+ "glossary_terms": 163,
+ "total_words_raw": 90710
+}
