@@ -34,7 +34,18 @@ box = GlassBox(settings, Store(Path(os.environ.get("GLASSBOX_DB", DATA / "glassb
 
 
 HOST = os.environ.get("HOST", "127.0.0.1")   # the container sets 0.0.0.0; locally stay on loopback
-RELEASE = {"commit": os.environ.get("COMMIT_SHA", "local"), "built_at": os.environ.get("BUILT_AT", "unavailable")}
+def read_release() -> dict:
+    """Which build is running. Read from release.json baked into the image (see Dockerfile);
+    env vars are only a fallback, because an updater that recreates the container copies the
+    old container's environment and would report a stale commit."""
+    try:
+        data = json.loads((ROOT / "release.json").read_text(encoding="utf-8"))
+        return {"commit": str(data.get("commit", "local")), "built_at": str(data.get("built_at", "unavailable"))}
+    except (OSError, ValueError):
+        return {"commit": os.environ.get("COMMIT_SHA", "local"), "built_at": os.environ.get("BUILT_AT", "unavailable")}
+
+
+RELEASE = read_release()
 
 # Public hosting: limit the routes that spend Gemini quota, per client IP, per minute.
 # 0 turns the limit off (the default for local use). /api/check asks 6 questions, so it costs 6.
