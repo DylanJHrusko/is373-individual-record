@@ -99,10 +99,12 @@ def _tooltip_text(m: re.Match, terms_seed: dict) -> str:
 
 # ---------------------------------------------------------------- cleaning
 
-def clean_page(raw: str, glossary: dict[str, GlossaryTerm] | None = None) -> tuple[str, str, list[str], list[str]]:
+def clean_page(raw: str, glossary: dict[str, GlossaryTerm] | None = None,
+               pairs: list | None = None) -> tuple[str, str, list[str], list[str]]:
     """Return (title, cleaned_markdown, raw_link_targets, glossary_term_ids).
 
-    Code blocks are copied through untouched (their indentation matters).
+    If `pairs` is given, it is filled with (link text, href) so the graph can tie a
+    link to the passage it appears in. Code blocks are copied through untouched.
     """
     glossary = glossary or {}
     meta, body = _parse_frontmatter(raw)
@@ -207,6 +209,8 @@ def clean_page(raw: str, glossary: dict[str, GlossaryTerm] | None = None) -> tup
     # lines is still caught. Code lines (no PROSE marker) are never touched.
     def link(m: re.Match) -> str:
         links.append(m.group(2))
+        if pairs is not None:
+            pairs.append((m.group(1), m.group(2)))
         return m.group(1)
 
     def clean_prose(run: list[str]) -> list[str]:
@@ -298,7 +302,10 @@ def load_docs_corpus(folder: Path) -> tuple[list[Document], dict[str, GlossaryTe
     docs: list[Document] = []
     for page in manifest["pages"]:
         raw = (folder / page["file"]).read_text(encoding="utf-8")
-        title, text, raw_links, terms = clean_page(raw, glossary)
+        pairs: list = []
+        title, text, raw_links, terms = clean_page(raw, glossary, pairs)
+        anchor_of = {href: anchor for anchor, href in pairs}
+        anchors: dict[str, list[str]] = {}
         src = sources[page["source"]]
         targets: list[str] = []
         external: list[str] = []
@@ -318,11 +325,15 @@ def load_docs_corpus(folder: Path) -> tuple[list[Document], dict[str, GlossaryTe
             if target and target != page["id"]:
                 if target not in targets:
                     targets.append(target)
+                anchor = re.sub(r"[`*_]", "", anchor_of.get(href, "")).strip()
+                if anchor and anchor not in anchors.setdefault(target, []):
+                    anchors[target].append(anchor)
             elif not target and resolved not in external:
                 external.append(resolved)
         docs.append(Document(id=page["id"], title=title or page["id"], filename=page["file"], text=text,
                              url=page["url"], source=page["source"], links=targets,
-                             terms=list(dict.fromkeys(terms)), external_links=external))
+                             terms=list(dict.fromkeys(terms)), external_links=external,
+                             link_anchors=anchors))
     return docs, glossary
 
 

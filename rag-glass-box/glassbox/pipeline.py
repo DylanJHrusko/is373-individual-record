@@ -17,6 +17,8 @@ from typing import Iterator
 
 from .bm25 import BM25
 from .chunking import Chunk, Document, chunk_documents, load_documents
+from .docs_graph import build_docs_graph
+from .docs_import import load_docs_corpus
 from .config import CORPORA, DATA, Settings
 from .gemini import BATCH, Gemini, GeminiError
 from .graph import EXTRACT_SYSTEM, KnowledgeGraph, parse_triples
@@ -133,7 +135,13 @@ class GlassBox:
             return
         with self.build_lock:
             t = time.perf_counter()
-            docs = load_documents(CORPORA / corpus)
+            folder = CORPORA / corpus
+            docs_corpus = (folder / "manifest.json").is_file()
+            glossary = {}
+            if docs_corpus:                       # Ship Log: official docs, glossary-aware import
+                docs, glossary = load_docs_corpus(folder)
+            else:
+                docs = load_documents(folder)
             chunks = chunk_documents(docs, strategy, size, overlap)
             texts = [c.text for c in chunks]
             yield {"type": "progress", "message": f"Loaded {len(docs)} documents → {len(chunks)} chunks ({ms_since(t)} ms)"}
@@ -148,6 +156,13 @@ class GlassBox:
             state = IndexState(corpus, strategy, int(size), int(overlap), docs, chunks,
                                bm25, tfidf, tfidf_vectors, tfidf_proj)
 
+            if docs_corpus:                       # graph from the docs' own links + terms: no API calls
+                t = time.perf_counter()
+                state.graph = build_docs_graph(docs, chunks, glossary)
+                st = state.graph.stats()
+                yield {"type": "progress", "message": f"Knowledge graph from doc links and glossary terms: "
+                       f"{st['nodes']} entities, {st['edges']} relationships ({ms_since(t)} ms)"}
+
             if self.settings.has_key:
                 try:
                     vectors = yield from self._embed_documents(texts)
@@ -157,10 +172,11 @@ class GlassBox:
                     yield {"type": "progress", "message": f"Projected {len(vectors)} Gemini vectors to 2D ({ms_since(t)} ms)"}
                 except GeminiError as exc:
                     yield {"type": "warn", "message": f"Gemini embeddings unavailable ({exc}). Offline TF-IDF mode only."}
-                try:
-                    state.graph = yield from self._build_graph(chunks)
-                except GeminiError as exc:
-                    yield {"type": "warn", "message": f"Knowledge graph not built ({exc}). Graph mode unavailable."}
+                if not docs_corpus:
+                    try:
+                        state.graph = yield from self._build_graph(chunks)
+                    except GeminiError as exc:
+                        yield {"type": "warn", "message": f"Knowledge graph not built ({exc}). Graph mode unavailable."}
             else:
                 yield {"type": "warn", "message": "No GEMINI_API_KEY — running in offline TF-IDF mode."}
 

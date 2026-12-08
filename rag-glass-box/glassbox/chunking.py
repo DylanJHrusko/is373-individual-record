@@ -23,6 +23,7 @@ class Document:
     links: list = field(default_factory=list)            # other corpus doc IDs this page links to
     terms: list = field(default_factory=list)            # Kubernetes glossary term IDs it tags
     external_links: list = field(default_factory=list)   # links to pages outside the corpus
+    link_anchors: dict = field(default_factory=dict)     # linked doc ID -> the link texts used
 
 
 @dataclass
