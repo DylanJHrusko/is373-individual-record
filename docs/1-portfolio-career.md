@@ -110,7 +110,30 @@ The IT direction (P3 security, P4 support/sysadmin) is a third option I am keepi
 
 ## Portfolio page outline
 
-**Status: planned.** It will reuse the App Studio FastAPI app, brand, server and CI where that fits. Public pages will not require a login. Import and admin actions stay restricted on the server.
+**Status: observed hosted, Dec 8, 2026, at https://trifffling.com.**
+
+**Decision (changed from the plan):** I built it as a static site on my existing trifffling-site pipeline (nginx, QA → production) instead of the App Studio FastAPI app. The pipeline was already tested and hosted, and the portfolio has no server-side features to need FastAPI. It keeps Layout 2 (home + case-study pages). Code: [trifffling-site](https://github.com/DylanJHrusko/trifffling-site) ([PR #5](https://github.com/DylanJHrusko/trifffling-site/pull/5)).
+
+**Pages:**
+- Home: intro, target role, projects, the FIQ AI internship, education, skills, contact.
+- Group case study: [Coverage](https://trifffling.com/projects/coverage.html), with Alex Wiemer. The ownership table comes from the group record.
+- Individual case study: [RAG Glass Box](https://trifffling.com/projects/rag-glass-box.html).
+- Infrastructure case study: [self-hosted server & CI/CD](https://trifffling.com/projects/self-hosted-ci.html).
+
+**Privacy:** no phone number, email address or home town on any page. LinkedIn and GitHub are the contact routes.
+
+**Checks (Dec 8, 2026):**
+- **Local:** the real nginx image with the production security headers.
+  - Site tests: 7/7 pass.
+  - No console or CSP errors.
+  - A scan found no phone, email or town text, and no inline scripts or styles.
+  - Every internal link and anchor resolves, and every external link returns 200 (LinkedIn blocks automated requests, so I opened it by hand).
+- **Phone (local, 375 px wide):** no sideways scrolling on any of the four pages, and no tap target under 24 px. Two problems found and fixed: the sticky header took two rows on a phone (now it scrolls away), and the case-study layout overflowed by 5 px (grid fix).
+- **Keyboard (local):** the first Tab shows "Skip to content"; Enter jumps past the menu; the next Tab lands on the first call to action with a visible 3 px focus outline.
+- **CI:** [PR #5](https://github.com/DylanJHrusko/trifffling-site/pull/5) checks passed. The `main` and `qa` runs passed, including the step that waits for the live site to report the new commit.
+- **Hosted:** trifffling.com serves commit `d89909e`, and all four pages return 200.
+
+**Problem found while deploying:** my site's updater (WUD) checked Docker Hub every minute for two containers, using up Docker Hub's anonymous limit (100 pulls/hour per IP; 0 remaining when measured). So the server never saw new images, and every deploy step timed out after 10 minutes. **Decision:** publish to GitHub's container registry, like the Coverage app, using the workflow's own token, and check every 2 minutes. **Retest:** a test push to `qa` went live automatically about 2.5 minutes later, and the run was green.
 
 1. **Home / accurate introduction:** IT student at NJIT, target role, one-line proof (a deployed RAG app), contact button.
 2. **Case study: individual RAG app.** Problem, architecture, one traced question, evaluation results, limits. Link to the working app (planned for Build).

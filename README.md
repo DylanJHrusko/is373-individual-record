@@ -22,7 +22,7 @@ Status labels: **planned** (not run yet), **observed locally** (I ran it on my l
 | Two career directions compared | [Comparison](docs/1-portfolio-career.md#two-directions-compared) | done (desk research) |
 | Chosen target role and reader | [Target](docs/1-portfolio-career.md#provisional-target-and-reader) | decided (provisional) |
 | Responsibility-to-evidence map | [Map](docs/1-portfolio-career.md#responsibility-to-evidence-map) | done |
-| Portfolio page outline | [Outline](docs/1-portfolio-career.md#portfolio-page-outline) | planned |
+| Portfolio site (outline → built) | [Portfolio](docs/1-portfolio-career.md#portfolio-page-outline) | **observed hosted** Dec 8, 2026: [trifffling.com](https://trifffling.com); keyboard and phone checks recorded |
 | Two layouts compared and one chosen | [Layouts](docs/1-portfolio-career.md#two-layouts-compared) | decided |
 | Peer check: do reader and evidence follow from the postings? | [Peer check](docs/1-portfolio-career.md#peer-check) | partly done: Alex Wiemer reviewed (Dec 1, 2026); specific answers pending |
 
