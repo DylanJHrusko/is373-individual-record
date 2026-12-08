@@ -42,7 +42,7 @@ Status labels: **planned** (not run yet), **observed locally** (I ran it on my l
 | Partner walkthrough | [Checks](docs/2-rag-technical.md#checks-actually-run-vs-planned) | partly done: Alex Wiemer checked it works the same as his (Dec 1, 2026); traced walkthrough pending |
 | Stories and checks for Build | [Stories](docs/2-rag-technical.md#observable-stories-and-checks-for-build) | 4 of 5 checks passed locally Dec 1, 2026; app hosted; citation-click UI check planned |
 | Hosting, cost and resource limits | [Hosting](docs/2-rag-technical.md#hosting-and-resource-constraints) | **observed hosted** Dec 1, 2026: [rag.trifffling.com](https://rag.trifffling.com) (commit `5d511c1`) |
-| **Rebuild plan: Ship Log** (K8s/Docker/Traefik docs assistant) | [Plan](docs/2-rag-technical.md#rebuild-plan-ship-log-decided-dec-8-2026) | **planned** Dec 8, 2026 (phase 0 in progress) |
+| **Rebuild: Ship Log** (K8s/Docker/Traefik docs assistant) | [Plan and results](docs/2-rag-technical.md#progress-and-results-dec-8-2026) | phases 0–4 done Dec 8, 2026; **observed locally**: vector 15/15, hybrid 14/15, keyword 10/15, graph 6/15 |
 | Next check | [Next](docs/2-rag-technical.md#changed--checked--next) | planned |
 
 ### Decision trail and AI use

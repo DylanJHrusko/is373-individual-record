@@ -1,0 +1,115 @@
+Run started 2026-12-08 16:44 EST; chat=gemini-3.5-flash-lite; embed=gemini-embedding-001/768; has_key=True
+[progress] Loaded 54 documents → 809 chunks (106 ms)
+[progress] Built keyword index + offline TF-IDF vectors (1500 dims) in 14994 ms
+[progress] Knowledge graph from doc links and glossary terms: 152 entities, 864 relationships (5147 ms)
+[progress] Embedding cache: 0 hits, 809 new chunks to embed with gemini-embedding-001
+[progress] Embedded 25/809 chunks via Gemini (614 ms)
+[progress] Embedded 50/809 chunks via Gemini (608 ms)
+[progress] Embedded 75/809 chunks via Gemini (774 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 100/809 chunks via Gemini (616 ms)
+[progress] Embedded 125/809 chunks via Gemini (615 ms)
+[progress] Embedded 150/809 chunks via Gemini (752 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 175/809 chunks via Gemini (642 ms)
+[progress] Embedded 200/809 chunks via Gemini (629 ms)
+[progress] Embedded 225/809 chunks via Gemini (526 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 250/809 chunks via Gemini (659 ms)
+[progress] Embedded 275/809 chunks via Gemini (793 ms)
+[progress] Embedded 300/809 chunks via Gemini (771 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 325/809 chunks via Gemini (558 ms)
+[progress] Embedded 350/809 chunks via Gemini (524 ms)
+[progress] Embedded 375/809 chunks via Gemini (741 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 400/809 chunks via Gemini (538 ms)
+[progress] Embedded 425/809 chunks via Gemini (651 ms)
+[progress] Embedded 450/809 chunks via Gemini (727 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 475/809 chunks via Gemini (485 ms)
+[progress] Embedded 500/809 chunks via Gemini (519 ms)
+[progress] Embedded 525/809 chunks via Gemini (623 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 550/809 chunks via Gemini (664 ms)
+[progress] Embedded 575/809 chunks via Gemini (634 ms)
+[progress] Embedded 600/809 chunks via Gemini (494 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 625/809 chunks via Gemini (530 ms)
+[progress] Embedded 650/809 chunks via Gemini (516 ms)
+[progress] Embedded 675/809 chunks via Gemini (493 ms)
+[progress] Free-tier pacing: waiting 59s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 700/809 chunks via Gemini (483 ms)
+[progress] Embedded 725/809 chunks via Gemini (496 ms)
+[progress] Embedded 750/809 chunks via Gemini (487 ms)
+[progress] Free-tier pacing: waiting 60s before more chunks to embed (limit 90/min). Progress so far is saved.
+[progress] Embedded 775/809 chunks via Gemini (514 ms)
+[progress] Embedded 800/809 chunks via Gemini (477 ms)
+[progress] Embedded 809/809 chunks via Gemini (434 ms)
+[progress] Projected 809 Gemini vectors to 2D (6104 ms)
+[ready] 809 chunks, gemini_ready=True, graph_ready=True (638s)
+keyword Q1  pass                           retrieved=['k8s/workloads/controllers/deployment#46', 'k8s/workloads/controllers/deployment#47', 'k8s/tutorials/kubernetes-basics/update/update-intro#4', 'k8s/tutorials/kubernetes-basics/update/update-intro#3']
+keyword Q2  pass                           retrieved=['k8s/services-networking/service#18', 'k8s/configuration/secret#10', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#7', 'k8s/services-networking/ingress#28']
+keyword Q3  pass                           retrieved=['traefik/reference/install-configuration/tls/certificate-resolvers/acme#12', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#13', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#5', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#8']
+keyword Q4  fail: abstained                retrieved=['k8s/tutorials/kubernetes-basics#1', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#6', 'k8s/tutorials/kubernetes-basics#3', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5']
+keyword Q5  pass                           retrieved=['docker/compose/how-tos/startup-order#2', 'docker/compose/how-tos/startup-order#1', 'docker/compose/how-tos/startup-order#3', 'docker/compose/intro/compose-application-model#9']
+keyword Q6  pass                           retrieved=['docker/compose/how-tos/networking#2', 'docker/engine/network/drivers/bridge#21', 'docker/engine/network#3', 'docker/engine/network/drivers/bridge#3']
+keyword Q7  fail: abstained                retrieved=['k8s/workloads/controllers/deployment#15', 'docker/engine/storage/bind-mounts#3', 'docker/engine/storage/volumes#5', 'k8s/workloads/controllers/deployment#44']
+keyword Q8  fail: retrieval missed         retrieved=['docker/engine/storage/bind-mounts#13', 'k8s/services-networking#3', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5', 'k8s/tutorials/kubernetes-basics/update/update-intro#8']
+keyword Q9  pass                           retrieved=['k8s/workloads/controllers/replicaset#20', 'k8s/workloads/controllers/deployment#1', 'k8s/workloads/controllers/deployment#52', 'k8s/workloads/controllers/deployment#45']
+keyword Q10 pass                           retrieved=['traefik/expose/overview#1', 'traefik/getting-started/docker#1', 'k8s/services-networking/ingress#7', 'traefik/reference/install-configuration/providers/docker#8']
+keyword Q11 pass                           retrieved=['traefik/setup/docker#1', 'docker/engine/network#1', 'k8s/services-networking/ingress#3', 'traefik/expose/overview#4']
+keyword Q12 fail: retrieval missed         retrieved=['docker/engine/storage#7', 'k8s/overview#4', 'docker/compose/intro/compose-application-model#1', 'traefik/getting-started/docker#3']
+keyword Q13 fail: abstained                retrieved=['docker/engine/storage/bind-mounts#6', 'docker/engine/storage/volumes#7', 'docker/engine/storage/bind-mounts#8', 'docker/engine/storage/bind-mounts#9']
+keyword Q14 pass                           retrieved=['k8s/architecture#20', 'k8s/services-networking/ingress#2', 'k8s/workloads/controllers/replicaset#17', 'k8s/overview/components#6']
+keyword Q15 pass                           retrieved=['k8s/workloads/controllers/deployment#44', 'k8s/workloads/controllers/replicaset#1', 'k8s/containers/images#18', 'docker/build/concepts/overview#1']
+== keyword: 10/15 pass
+vector  Q1  pass                           retrieved=['k8s/workloads/controllers/deployment#11', 'k8s/workloads/controllers/deployment#47', 'k8s/workloads/controllers/deployment#13', 'k8s/workloads/controllers/deployment#46']
+vector  Q2  pass                           retrieved=['k8s/services-networking/service#18', 'k8s/services-networking/service#20', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#4', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#5']
+vector  Q3  pass                           retrieved=['traefik/reference/install-configuration/tls/certificate-resolvers/acme#6', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#8', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#10', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#9']
+vector  Q4  pass                           retrieved=['k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#1', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#7', 'k8s/workloads/controllers/deployment#4', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10']
+vector  Q5  pass                           retrieved=['docker/compose/how-tos/startup-order#2', 'docker/compose/how-tos/startup-order#3', 'docker/compose/how-tos/startup-order#1', 'docker/compose/how-tos/startup-order#4']
+vector  Q6  pass                           retrieved=['docker/compose/how-tos/networking#2', 'docker/engine/network/drivers/bridge#3', 'docker/compose/how-tos/networking#3', 'docker/engine/network/drivers/bridge#23']
+vector  Q7  pass                           retrieved=['docker/engine/storage/volumes#4', 'docker/engine/storage/bind-mounts#3', 'docker/engine/storage/volumes#1', 'docker/engine/storage/volumes#5']
+vector  Q8  pass                           retrieved=['k8s/architecture/self-healing#2', 'k8s/architecture/self-healing#1', 'docker/compose/how-tos/networking#5', 'k8s/architecture/self-healing#3']
+vector  Q9  pass                           retrieved=['k8s/workloads/controllers/replicaset#20', 'k8s/workloads/controllers/replicaset#1', 'k8s/workloads/controllers/replicaset#3', 'k8s/workloads/controllers/deployment#1']
+vector  Q10 pass                           retrieved=['traefik/reference/install-configuration/providers/docker#13', 'traefik/reference/install-configuration/providers/docker#14', 'traefik/reference/install-configuration/providers/docker#15', 'traefik/reference/routing-configuration/http/routing/rules-and-priority#1']
+vector  Q11 pass                           retrieved=['traefik/expose/docker/basic#1', 'traefik/setup/docker#1', 'traefik/expose/docker/basic#8', 'traefik/expose/overview#1']
+vector  Q12 pass                           retrieved=['k8s/configuration/configmap#1', 'k8s/configuration/configmap#4', 'docker/compose/intro/compose-application-model#1', 'docker/compose/how-tos/environment-variables/set-environment-variables#1']
+vector  Q13 pass                           retrieved=['docker/engine/storage/bind-mounts#1', 'docker/engine/storage/volumes#1', 'docker/engine/storage#5', 'docker/engine/storage/volumes#2']
+vector  Q14 pass                           retrieved=['k8s/architecture/nodes#1', 'k8s/overview#1', 'k8s/workloads/pods#1', 'k8s/architecture#1']
+vector  Q15 pass                           retrieved=['docker/engine/network#2', 'docker/engine#2', 'docker/engine#1', 'docker/engine/network#1']
+== vector: 15/15 pass
+hybrid  Q1  pass                           retrieved=['k8s/workloads/controllers/deployment#47', 'k8s/workloads/controllers/deployment#46', 'k8s/workloads/controllers/deployment#11', 'k8s/workloads/controllers/deployment#13']
+hybrid  Q2  pass                           retrieved=['k8s/services-networking/service#18', 'k8s/services-networking/service#22', 'k8s/services-networking/service#28', 'k8s/services-networking/service#32']
+hybrid  Q3  pass                           retrieved=['traefik/reference/install-configuration/tls/certificate-resolvers/acme#8', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#6', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#13', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#5']
+hybrid  Q4  pass                           retrieved=['k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#7', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#6', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10']
+hybrid  Q5  pass                           retrieved=['docker/compose/how-tos/startup-order#2', 'docker/compose/how-tos/startup-order#3', 'docker/compose/how-tos/startup-order#1', 'docker/compose/intro/compose-application-model#9']
+hybrid  Q6  pass                           retrieved=['docker/compose/how-tos/networking#2', 'docker/engine/network/drivers/bridge#3', 'docker/engine/network/drivers/bridge#21', 'docker/engine/network#3']
+hybrid  Q7  pass                           retrieved=['docker/engine/storage/bind-mounts#3', 'docker/engine/storage/volumes#5', 'docker/engine/storage/volumes#4', 'k8s/workloads/controllers/deployment#15']
+hybrid  Q8  pass                           retrieved=['docker/compose/how-tos/networking#3', 'k8s/architecture/self-healing#2', 'docker/engine/storage/bind-mounts#13', 'k8s/architecture/self-healing#1']
+hybrid  Q9  pass                           retrieved=['k8s/workloads/controllers/replicaset#20', 'k8s/workloads/controllers/deployment#1', 'k8s/workloads/controllers/replicaset#3', 'k8s/workloads/controllers/replicaset#25']
+hybrid  Q10 pass                           retrieved=['traefik/getting-started/docker#1', 'traefik/reference/install-configuration/providers/docker#8', 'traefik/reference/install-configuration/providers/docker#11', 'traefik/expose/docker/basic#1']
+hybrid  Q11 fail: abstained                retrieved=['traefik/setup/docker#1', 'traefik/expose/docker/basic#3', 'traefik/setup/docker#15', 'traefik/expose/docker/basic#1']
+hybrid  Q12 pass                           retrieved=['docker/compose/intro/compose-application-model#1', 'k8s/configuration/configmap#1', 'docker/engine/storage#7', 'k8s/configuration/configmap#4']
+hybrid  Q13 pass                           retrieved=['docker/engine/storage/bind-mounts#6', 'docker/engine/storage/volumes#1', 'docker/engine/storage#5', 'docker/engine/storage/bind-mounts#1']
+hybrid  Q14 pass                           retrieved=['k8s/architecture/nodes#1', 'k8s/tutorials/kubernetes-basics/explore/explore-intro#6', 'k8s/architecture#20', 'k8s/overview#1']
+hybrid  Q15 pass                           retrieved=['k8s/workloads/controllers/replicaset#1', 'docker/build/concepts/overview#1', 'docker/engine/network#2', 'k8s/workloads/controllers/deployment#44']
+== hybrid: 14/15 pass
+graph   Q1  fail: abstained                retrieved=['k8s/workloads/controllers/deployment#40', 'k8s/workloads/controllers/deployment#51', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#8']
+graph   Q2  fail: retrieval missed         retrieved=['k8s/services-networking#1', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#1', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#3', 'k8s/services-networking#2']
+graph   Q3  pass                           retrieved=['traefik/reference/install-configuration/tls/certificate-resolvers/acme#17', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#12', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#5', 'traefik/reference/install-configuration/tls/certificate-resolvers/acme#8']
+graph   Q4  fail: abstained                retrieved=['k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#1', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10', 'k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#3']
+graph   Q5  fail: retrieval missed         retrieved=['k8s/services-networking#1', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#1', 'k8s/tutorials/kubernetes-basics/expose/expose-intro#3', 'k8s/services-networking#2']
+graph   Q6  fail: retrieval missed         retrieved=['k8s/containers/images#2', 'docker/compose/how-tos/networking#5', 'docker/engine/network#16', 'docker/compose/how-tos/networking#3']
+graph   Q7  fail: retrieval missed         retrieved=['k8s/containers#1', 'docker/engine/storage/bind-mounts#12', 'docker/compose/how-tos/networking#5', 'docker/engine/network#16']
+graph   Q8  fail: retrieval missed         retrieved=['k8s/containers#1', 'docker/engine/storage/bind-mounts#12', 'docker/compose/how-tos/networking#5', 'docker/engine/network#16']
+graph   Q9  pass                           retrieved=['k8s/workloads/controllers/replicaset#20', 'k8s/workloads/controllers/replicaset#3', 'k8s/workloads/controllers/replicaset#25', 'k8s/tutorials/kubernetes-basics/scale/scale-intro#5']
+graph   Q10 fail: abstained                retrieved=['docker/engine/storage/volumes#15', 'traefik/setup/docker#1', 'docker/engine/storage/bind-mounts#12', 'docker/engine#1']
+graph   Q11 pass                           retrieved=['traefik/setup/docker#11', 'traefik/setup/docker#1', 'traefik/getting-started/configuration-overview#2', 'docker/engine/storage/volumes#15']
+graph   Q12 fail: abstained                retrieved=['traefik/setup/docker#1', 'docker/compose/how-tos/networking#2', 'docker/compose/intro/compose-application-model#1', 'docker/compose/how-tos/environment-variables/set-environment-variables#6']
+graph   Q13 pass                           retrieved=['docker/engine/storage/bind-mounts#12', 'docker/engine/storage/bind-mounts#15', 'docker/engine/storage/volumes#1', 'docker/engine/storage/volumes#11']
+graph   Q14 pass                           retrieved=['k8s/architecture/nodes#1', 'k8s/architecture#12', 'k8s/architecture#21', 'k8s/architecture/nodes#15']
+graph   Q15 pass                           retrieved=['traefik/expose/docker/advanced#22', 'traefik/getting-started/docker#8', 'traefik/reference/install-configuration/providers/docker#1', 'traefik/setup/docker#1']
+== graph: 6/15 pass
+Run finished 2026-12-08 17:05 EST

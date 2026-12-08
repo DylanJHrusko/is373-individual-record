@@ -1,8 +1,0 @@
-[
-  {"question": "Who introduced Sentence-BERT, and when?", "kind": "exact fact", "expect_docs": ["embeddings"]},
-  {"question": "Why shouldn't I compare vectors made by two different embedding models?", "kind": "paraphrase", "expect_docs": ["embeddings"]},
-  {"question": "My RAG app is broken. What should I check first?", "kind": "paraphrase", "expect_docs": ["stuck"]},
-  {"question": "What are Groq's free-tier request limits?", "kind": "exact fact", "expect_docs": ["ai-costs"]},
-  {"question": "Does Weaviate support hybrid search?", "kind": "exact term", "expect_docs": ["data-choices"]},
-  {"question": "What grade do I need on the final exam to pass IS373?", "kind": "unanswerable", "expect_docs": [], "expect_abstain": true}
-]

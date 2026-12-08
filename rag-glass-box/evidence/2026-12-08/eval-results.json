@@ -1,0 +1,1310 @@
+{
+ "keyword": [
+  {
+   "n": 1,
+   "question": "By default, how many extra Pods can a Deployment create above the desired count during a rolling update?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/deployment#46",
+    "k8s/workloads/controllers/deployment#47",
+    "k8s/tutorials/kubernetes-basics/update/update-intro#4",
+    "k8s/tutorials/kubernetes-basics/update/update-intro#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "By default, the maximum number of new Pods that can be created above the desired count during a rolling update is 25% (or 1, depending on the configuration context provided in the sources) [k8s/workloads/controllers/deployment#47, k8s/tutorials/kubernetes-basics/update/update-intro#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "What type does a Kubernetes Service get if you don't specify one?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/services-networking/service"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/services-networking/service#18",
+    "k8s/configuration/secret#10",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#7",
+    "k8s/services-networking/ingress#28"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "If you do not explicitly specify a `type` for a Service, Kubernetes uses `ClusterIP` as the default value [k8s/services-networking/service#18].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "Which challenge types can Traefik use to prove domain ownership to an ACME provider?",
+   "kind": "exact term",
+   "expected": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#12",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#13",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#5",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#8"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Based on the provided sources, Traefik uses the `DNS-01` challenge to generate and renew ACME certificates [traefik/reference/install-configuration/tls/certificate-resolvers/acme#8], which is also the required challenge type for generating wildcard certificates [traefik/reference/install-configuration/tls/certificate-resolvers/acme#13].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Which kubectl command creates a Deployment in the Kubernetes basics tutorial?",
+   "kind": "exact term",
+   "expected": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/tutorials/kubernetes-basics#1",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#6",
+    "k8s/tutorials/kubernetes-basics#3",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 5,
+   "question": "How do I make a Compose service wait until the database service is healthy before it starts?",
+   "kind": "exact term",
+   "expected": [
+    "docker/compose/how-tos/startup-order"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/startup-order#2",
+    "docker/compose/how-tos/startup-order#1",
+    "docker/compose/how-tos/startup-order#3",
+    "docker/compose/intro/compose-application-model#9"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To make a Compose service wait until the database service is healthy, you can use the `depends_on` attribute with the `condition: service_healthy` option on the dependent service [docker/compose/how-tos/startup-order#3]. Additionally, the database service itself must define a `healthcheck` configuration to determine its ready state [docker/compose/how-tos/startup-order#2, docker/compose/how-tos/startup-order#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Why can't my two containers reach each other by name on Docker's default network?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/network/drivers/bridge"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/networking#2",
+    "docker/engine/network/drivers/bridge#21",
+    "docker/engine/network#3",
+    "docker/engine/network/drivers/bridge#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Containers on the default bridge network can only access each other by IP addresses rather than by name [docker/engine/network#3, docker/engine/network/drivers/bridge#3]. Automatic DNS resolution between containers is a feature provided by user-defined bridges, not the default bridge network [docker/engine/network/drivers/bridge#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 7,
+   "question": "How do I keep my database files when I delete and recreate the container?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/deployment#15",
+    "docker/engine/storage/bind-mounts#3",
+    "docker/engine/storage/volumes#5",
+    "k8s/workloads/controllers/deployment#44"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 8,
+   "question": "My container crashed but the app came back by itself. What brought it back?",
+   "kind": "paraphrase",
+   "expected": [
+    "k8s/architecture/self-healing",
+    "k8s/workloads/pods",
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/bind-mounts#13",
+    "k8s/services-networking#3",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5",
+    "k8s/tutorials/kubernetes-basics/update/update-intro#8"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 9,
+   "question": "How are ReplicaSets related to Deployments and Pods?",
+   "kind": "relationship",
+   "expected": [
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/replicaset#20",
+    "k8s/workloads/controllers/deployment#1",
+    "k8s/workloads/controllers/deployment#52",
+    "k8s/workloads/controllers/deployment#45"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "A Deployment provides declarative updates for Pods and ReplicaSets, owning and managing them to orchestrate their creation, deletion, and updates [k8s/workloads/controllers/replicaset#20, k8s/workloads/controllers/deployment#1]. Deployments use ReplicaSets to store their revision history for rollbacks [k8s/workloads/controllers/deployment#52]. During a rolling update, a Deployment gradually scales down old ReplicaSets and scales up new ones to update Pods [k8s/workloads/controllers/deployment#45].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 10,
+   "question": "How does Traefik find out which Docker containers it should route traffic to?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/reference/install-configuration/providers/docker",
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/getting-started/docker"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/expose/overview#1",
+    "traefik/getting-started/docker#1",
+    "k8s/services-networking/ingress#7",
+    "traefik/reference/install-configuration/providers/docker#8"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Traefik offers native support for Docker containers and services [traefik/getting-started/docker#1]. By default, Traefik routes requests to the internal network IP and port of the matching container [traefik/reference/install-configuration/providers/docker#8]. When `useBindPortIP=true` is set, Traefik uses the IP and port attached to the container's binding instead of its inner network IP and port [traefik/reference/install-configuration/providers/docker#8]. Additionally, the `traefik.http.services.<name>.loadbalancer.server.port` label can be used to direct Traefik to route requests to a specific port [traefik/reference/install-configuration/providers/docker#8].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 11,
+   "question": "How do I expose a Docker container to the internet over HTTPS with Traefik?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/expose/docker/advanced",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/setup/docker#1",
+    "docker/engine/network#1",
+    "k8s/services-networking/ingress#3",
+    "traefik/expose/overview#4"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To set up and configure Traefik Proxy within a Docker container using Docker Compose, you can expose **web** (HTTP :80) and **websecure** (HTTPS :443) entrypoints, redirect all HTTP traffic to HTTPS, and terminate TLS with a self-signed certificate for `*.docker.localhost` [traefik/setup/docker#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 12,
+   "question": "How do I give a container configuration without rebuilding its image, in Docker Compose and in Kubernetes?",
+   "kind": "cross-tool",
+   "expected": [
+    "docker/compose/how-tos/environment-variables/set-environment-variables",
+    "k8s/configuration/configmap"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage#7",
+    "k8s/overview#4",
+    "docker/compose/intro/compose-application-model#1",
+    "traefik/getting-started/docker#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "In Docker Compose, you can provide configuration data that depends on runtime or platform by using the dedicated configs concept, where configs behave like files mounted from inside the container [docker/compose/intro/compose-application-model#1]. In Kubernetes, you can deploy and update application configuration and secrets without rebuilding your container images [k8s/overview#4].",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 13,
+   "question": "What is the difference between a Docker bind mount and a volume?",
+   "kind": "relationship",
+   "expected": [
+    "docker/engine/storage/bind-mounts",
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/bind-mounts#6",
+    "docker/engine/storage/volumes#7",
+    "docker/engine/storage/bind-mounts#8",
+    "docker/engine/storage/bind-mounts#9"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 14,
+   "question": "How much does a managed Kubernetes cluster cost per month on DigitalOcean?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "k8s/architecture#20",
+    "k8s/services-networking/ingress#2",
+    "k8s/workloads/controllers/replicaset#17",
+    "k8s/overview/components#6"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  },
+  {
+   "n": 15,
+   "question": "What uptime does Docker Hub guarantee in its SLA?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "k8s/workloads/controllers/deployment#44",
+    "k8s/workloads/controllers/replicaset#1",
+    "k8s/containers/images#18",
+    "docker/build/concepts/overview#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "vector": [
+  {
+   "n": 1,
+   "question": "By default, how many extra Pods can a Deployment create above the desired count during a rolling update?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/deployment#11",
+    "k8s/workloads/controllers/deployment#47",
+    "k8s/workloads/controllers/deployment#13",
+    "k8s/workloads/controllers/deployment#46"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "By default, a Deployment ensures that at most 125% of the desired number of Pods are up, which means there is a 25% max surge [k8s/workloads/controllers/deployment#11]. The default value for `maxSurge` is 25% [k8s/workloads/controllers/deployment#47].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "What type does a Kubernetes Service get if you don't specify one?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/services-networking/service"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/services-networking/service#18",
+    "k8s/services-networking/service#20",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#4",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#5"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "If you don't explicitly specify a `type` for a Service, Kubernetes uses `ClusterIP` as the default type [k8s/services-networking/service#18, k8s/tutorials/kubernetes-basics/expose/expose-intro#4].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "Which challenge types can Traefik use to prove domain ownership to an ACME provider?",
+   "kind": "exact term",
+   "expected": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#6",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#8",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#10",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#9"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Traefik can use the HTTP-01 challenge (`acme.httpChallenge`), the TLS-ALPN-01 challenge (`acme.tlsChallenge`), and the DNS-01 challenge (`dnsChallenge`) to prove domain ownership [traefik/reference/install-configuration/tls/certificate-resolvers/acme#6, traefik/reference/install-configuration/tls/certificate-resolvers/acme#8, traefik/reference/install-configuration/tls/certificate-resolvers/acme#10, traefik/reference/install-configuration/tls/certificate-resolvers/acme#9].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Which kubectl command creates a Deployment in the Kubernetes basics tutorial?",
+   "kind": "exact term",
+   "expected": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#1",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#7",
+    "k8s/workloads/controllers/deployment#4",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "In the Kubernetes basics tutorial, you create a Deployment using the `kubectl create deployment` command [k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#7].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "How do I make a Compose service wait until the database service is healthy before it starts?",
+   "kind": "exact term",
+   "expected": [
+    "docker/compose/how-tos/startup-order"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/startup-order#2",
+    "docker/compose/how-tos/startup-order#3",
+    "docker/compose/how-tos/startup-order#1",
+    "docker/compose/how-tos/startup-order#4"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To make a service wait until the database service is healthy, you can use the `depends_on` attribute with the `condition: service_healthy` option on the dependent service [docker/compose/how-tos/startup-order#2, docker/compose/how-tos/startup-order#3]. Additionally, the database service itself must define a `healthcheck` to determine its ready state [docker/compose/how-tos/startup-order#2, docker/compose/how-tos/startup-order#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Why can't my two containers reach each other by name on Docker's default network?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/network/drivers/bridge"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/networking#2",
+    "docker/engine/network/drivers/bridge#3",
+    "docker/compose/how-tos/networking#3",
+    "docker/engine/network/drivers/bridge#23"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "On the default bridge network, containers can only access each other by IP addresses rather than by name [docker/engine/network/drivers/bridge#3, docker/engine/network/drivers/bridge#23]. To resolve each other by name or alias, user-defined bridges must be used [docker/engine/network/drivers/bridge#3]. Alternatively, using the default network requires legacy `--link` options or manual manipulation of `/etc/hosts` files [docker/engine/network/drivers/bridge#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 7,
+   "question": "How do I keep my database files when I delete and recreate the container?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/volumes#4",
+    "docker/engine/storage/bind-mounts#3",
+    "docker/engine/storage/volumes#1",
+    "docker/engine/storage/volumes#5"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To keep your database files when a container is destroyed, you can use a volume [docker/engine/storage/volumes#4]. A volume ensures that data is persisted outside the container's lifecycle even after the container is removed [docker/engine/storage/volumes#4].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 8,
+   "question": "My container crashed but the app came back by itself. What brought it back?",
+   "kind": "paraphrase",
+   "expected": [
+    "k8s/architecture/self-healing",
+    "k8s/workloads/pods",
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/architecture/self-healing#2",
+    "k8s/architecture/self-healing#1",
+    "docker/compose/how-tos/networking#5",
+    "k8s/architecture/self-healing#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Kubernetes has self-healing capabilities that can automatically restart failed containers or replace failed Pods [k8s/architecture/self-healing#1, k8s/architecture/self-healing#2]. Specifically, if a container inside a Pod fails, Kubernetes restarts it based on the `restartPolicy` [k8s/architecture/self-healing#2]. The `kubelet` is a key component responsible for ensuring that containers are running and restarting those that fail [k8s/architecture/self-healing#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 9,
+   "question": "How are ReplicaSets related to Deployments and Pods?",
+   "kind": "relationship",
+   "expected": [
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/replicaset#20",
+    "k8s/workloads/controllers/replicaset#1",
+    "k8s/workloads/controllers/replicaset#3",
+    "k8s/workloads/controllers/deployment#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Deployments own, manage, and orchestrate ReplicaSets, while ReplicaSets in turn maintain a stable set of replica Pods running at any given time [k8s/workloads/controllers/replicaset#20, k8s/workloads/controllers/replicaset#1]. A Deployment provides declarative updates for both Pods and ReplicaSets [k8s/workloads/controllers/deployment#1]. Deployments use ReplicaSets as a mechanism to orchestrate Pod creation, deletion, and updates [k8s/workloads/controllers/replicaset#20].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 10,
+   "question": "How does Traefik find out which Docker containers it should route traffic to?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/reference/install-configuration/providers/docker",
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/getting-started/docker"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/reference/install-configuration/providers/docker#13",
+    "traefik/reference/install-configuration/providers/docker#14",
+    "traefik/reference/install-configuration/providers/docker#15",
+    "traefik/reference/routing-configuration/http/routing/rules-and-priority#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "When using Docker as a provider, Traefik uses container labels to retrieve its routing configuration [traefik/reference/install-configuration/providers/docker#13]. By default, Traefik watches for these container-level labels on a standalone Docker Engine [traefik/reference/install-configuration/providers/docker#14].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 11,
+   "question": "How do I expose a Docker container to the internet over HTTPS with Traefik?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/expose/docker/advanced",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/expose/docker/basic#1",
+    "traefik/setup/docker#1",
+    "traefik/expose/docker/basic#8",
+    "traefik/expose/overview#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To expose a Docker container over HTTPS with Traefik, you can use a `docker-compose.yml` configuration that defines your service, enables Traefik, and specifies TLS routing [traefik/expose/docker/basic#8]. First, generate a self-signed certificate and set up a dynamic TLS configuration directory [traefik/expose/docker/basic#8]. In your Traefik service command configuration, define your `web` (HTTP :80) and `websecure` (HTTPS :443) entrypoints and enable TLS on the websecure entrypoint [traefik/expose/docker/basic#8]. Mount your certificates and dynamic configuration volumes into the Traefik container [traefik/expose/docker/basic#8]. Finally, add Docker labels to your target service to enable Traefik (`traefik.enable=true`), define its routing rule with `Host`, set the entrypoint to `websecure`, and enable TLS (`traefik.http.routers.<service-name>.tls=true`) [traefik/expose/docker/basic#8].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 12,
+   "question": "How do I give a container configuration without rebuilding its image, in Docker Compose and in Kubernetes?",
+   "kind": "cross-tool",
+   "expected": [
+    "docker/compose/how-tos/environment-variables/set-environment-variables",
+    "k8s/configuration/configmap"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/configuration/configmap#1",
+    "k8s/configuration/configmap#4",
+    "docker/compose/intro/compose-application-model#1",
+    "docker/compose/how-tos/environment-variables/set-environment-variables#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "In Docker Compose, you can use a dedicated configs concept defined in the Compose file, where configs behave like volumes and are mounted as files inside the container [docker/compose/intro/compose-application-model#1]. In Kubernetes, you can use an API object called a ConfigMap to store non-confidential data in key-value pairs, which can then be consumed by containers as environment variables, command-line arguments, or configuration files in a volume [k8s/configuration/configmap#1, k8s/configuration/configmap#4].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 13,
+   "question": "What is the difference between a Docker bind mount and a volume?",
+   "kind": "relationship",
+   "expected": [
+    "docker/engine/storage/bind-mounts",
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/bind-mounts#1",
+    "docker/engine/storage/volumes#1",
+    "docker/engine/storage#5",
+    "docker/engine/storage/volumes#2"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "With a bind mount, a file or directory located anywhere on the host machine is mounted into the container, allowing both non-Docker host processes and container processes to modify the files simultaneously [docker/engine/storage/bind-mounts#1, docker/engine/storage#5]. In contrast, a volume is created and fully managed by Docker within a dedicated storage directory on the host, isolating it from the host machine's core functionality [docker/engine/storage/bind-mounts#1, docker/engine/storage/volumes#1, docker/engine/storage/volumes#2]. Bind mounts are dependent on the host's directory structure and OS, whereas volumes work on both Linux and Windows containers and are easier to back up or migrate [docker/engine/storage/volumes#2]. Finally, bind mounts should be used when you need to access files from both the host and the container, while volumes are managed entirely by Docker and are not a good choice if host-level file access is needed [docker/engine/storage/volumes#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 14,
+   "question": "How much does a managed Kubernetes cluster cost per month on DigitalOcean?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "k8s/architecture/nodes#1",
+    "k8s/overview#1",
+    "k8s/workloads/pods#1",
+    "k8s/architecture#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  },
+  {
+   "n": 15,
+   "question": "What uptime does Docker Hub guarantee in its SLA?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "docker/engine/network#2",
+    "docker/engine#2",
+    "docker/engine#1",
+    "docker/engine/network#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "hybrid": [
+  {
+   "n": 1,
+   "question": "By default, how many extra Pods can a Deployment create above the desired count during a rolling update?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/deployment#47",
+    "k8s/workloads/controllers/deployment#46",
+    "k8s/workloads/controllers/deployment#11",
+    "k8s/workloads/controllers/deployment#13"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "By default, a Deployment ensures that at most 125% of the desired number of Pods are up, which corresponds to a 25% max surge [k8s/workloads/controllers/deployment#11, k8s/workloads/controllers/deployment#47].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 2,
+   "question": "What type does a Kubernetes Service get if you don't specify one?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/services-networking/service"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/services-networking/service#18",
+    "k8s/services-networking/service#22",
+    "k8s/services-networking/service#28",
+    "k8s/services-networking/service#32"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "If you do not explicitly specify a `type` for a Service, Kubernetes uses `ClusterIP` as the default type [k8s/services-networking/service#18].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 3,
+   "question": "Which challenge types can Traefik use to prove domain ownership to an ACME provider?",
+   "kind": "exact term",
+   "expected": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#8",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#6",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#13",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#5"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Based on the provided sources, Traefik can use the following challenge types:\n- DNS-01 challenge (`dnsChallenge`) [traefik/reference/install-configuration/tls/certificate-resolvers/acme#8, traefik/reference/install-configuration/tls/certificate-resolvers/acme#13]\n- HTTP-01 challenge (`httpChallenge`) [traefik/reference/install-configuration/tls/certificate-resolvers/acme#6]\n- TLS-ALPN-01 challenge (`tlsChallenge`) [traefik/reference/install-configuration/tls/certificate-resolvers/acme#6]",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Which kubectl command creates a Deployment in the Kubernetes basics tutorial?",
+   "kind": "exact term",
+   "expected": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#7",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#6",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "The command used to create a deployment in the Kubernetes basics tutorial is `kubectl create deployment`.",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 5,
+   "question": "How do I make a Compose service wait until the database service is healthy before it starts?",
+   "kind": "exact term",
+   "expected": [
+    "docker/compose/how-tos/startup-order"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/startup-order#2",
+    "docker/compose/how-tos/startup-order#3",
+    "docker/compose/how-tos/startup-order#1",
+    "docker/compose/intro/compose-application-model#9"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To make a Compose service wait until a database service is healthy before starting, you can use the `depends_on` attribute with the `condition` set to `service_healthy` on the dependent service [docker/compose/how-tos/startup-order#2, docker/compose/how-tos/startup-order#3]. Additionally, the database service itself must define a `healthcheck` configuration [docker/compose/how-tos/startup-order#2, docker/compose/how-tos/startup-order#3]. Compose will then wait for those healthchecks to pass before creating the dependent service [docker/compose/how-tos/startup-order#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 6,
+   "question": "Why can't my two containers reach each other by name on Docker's default network?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/network/drivers/bridge"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/networking#2",
+    "docker/engine/network/drivers/bridge#3",
+    "docker/engine/network/drivers/bridge#21",
+    "docker/engine/network#3"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "On Docker's default bridge network, containers cannot refer to each other by name because the default network does not provide automatic DNS resolution between containers [docker/engine/network/drivers/bridge#3, docker/engine/network#3]. Instead, containers on the default bridge network can only access each other by their IP addresses [docker/engine/network/drivers/bridge#3, docker/engine/network#3].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 7,
+   "question": "How do I keep my database files when I delete and recreate the container?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/bind-mounts#3",
+    "docker/engine/storage/volumes#5",
+    "docker/engine/storage/volumes#4",
+    "k8s/workloads/controllers/deployment#15"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To ensure your data persists when a container is removed, you can use a volume, as a volume's contents exist outside the lifecycle of a given container [docker/engine/storage/volumes#4].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 8,
+   "question": "My container crashed but the app came back by itself. What brought it back?",
+   "kind": "paraphrase",
+   "expected": [
+    "k8s/architecture/self-healing",
+    "k8s/workloads/pods",
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/how-tos/networking#3",
+    "k8s/architecture/self-healing#2",
+    "docker/engine/storage/bind-mounts#13",
+    "k8s/architecture/self-healing#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "In Kubernetes, the `kubelet` ensures that containers are running and restarts them when they fail [k8s/architecture/self-healing#2]. Additionally, if a container inside a Pod fails, Kubernetes restarts it based on the `restartPolicy` [k8s/architecture/self-healing#2].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 9,
+   "question": "How are ReplicaSets related to Deployments and Pods?",
+   "kind": "relationship",
+   "expected": [
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/replicaset#20",
+    "k8s/workloads/controllers/deployment#1",
+    "k8s/workloads/controllers/replicaset#3",
+    "k8s/workloads/controllers/replicaset#25"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Deployments own and manage ReplicaSets, orchestrating their creation, deletion, and updates [k8s/workloads/controllers/replicaset#20]. A Deployment provides declarative updates for both Pods and ReplicaSets, while a ReplicaSet ensures that a specified number of pod replicas are running at any given time [k8s/workloads/controllers/deployment#1, k8s/workloads/controllers/replicaset#3]. Additionally, stateless applications running via Deployments rely on ReplicaSets to work [k8s/workloads/controllers/replicaset#25].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 10,
+   "question": "How does Traefik find out which Docker containers it should route traffic to?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/reference/install-configuration/providers/docker",
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/getting-started/docker"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/getting-started/docker#1",
+    "traefik/reference/install-configuration/providers/docker#8",
+    "traefik/reference/install-configuration/providers/docker#11",
+    "traefik/expose/docker/basic#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Traefik matches container labels against expressions defined in the `constraints` option to determine whether to create a route for a container [traefik/reference/install-configuration/providers/docker#11]. If the constraints expression is empty, all detected containers are included [traefik/reference/install-configuration/providers/docker#11]. Additionally, Traefik natively supports Docker containers and services, routing requests to the IP and port of matching containers [traefik/getting-started/docker#1, traefik/reference/install-configuration/providers/docker#8].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 11,
+   "question": "How do I expose a Docker container to the internet over HTTPS with Traefik?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/expose/docker/advanced",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/setup/docker#1",
+    "traefik/expose/docker/basic#3",
+    "traefik/setup/docker#15",
+    "traefik/expose/docker/basic#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 12,
+   "question": "How do I give a container configuration without rebuilding its image, in Docker Compose and in Kubernetes?",
+   "kind": "cross-tool",
+   "expected": [
+    "docker/compose/how-tos/environment-variables/set-environment-variables",
+    "k8s/configuration/configmap"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/compose/intro/compose-application-model#1",
+    "k8s/configuration/configmap#1",
+    "docker/engine/storage#7",
+    "k8s/configuration/configmap#4"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "In Docker Compose, you can use dedicated configs, which are defined differently at the platform level and mounted as files inside the container [docker/compose/intro/compose-application-model#1]. In Kubernetes, you can use a ConfigMap API object to store non-confidential data that is consumed as environment variables, command-line arguments, or configuration files in a volume [k8s/configuration/configmap#1, k8s/configuration/configmap#4].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 13,
+   "question": "What is the difference between a Docker bind mount and a volume?",
+   "kind": "relationship",
+   "expected": [
+    "docker/engine/storage/bind-mounts",
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/bind-mounts#6",
+    "docker/engine/storage/volumes#1",
+    "docker/engine/storage#5",
+    "docker/engine/storage/bind-mounts#1"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "A bind mount creates a direct link between an existing path on the host system and a container, allowing both non-Docker processes on the host and container processes to modify the files simultaneously [docker/engine/storage#5]. By contrast, a volume is a persistent data store created, managed, and isolated from the core functionality of the host machine by Docker [docker/engine/storage/volumes#1, docker/engine/storage/bind-mounts#1]. Additionally, when using a volume, a new directory is created within Docker's storage directory on the host machine [docker/engine/storage/bind-mounts#1].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 14,
+   "question": "How much does a managed Kubernetes cluster cost per month on DigitalOcean?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "k8s/architecture/nodes#1",
+    "k8s/tutorials/kubernetes-basics/explore/explore-intro#6",
+    "k8s/architecture#20",
+    "k8s/overview#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  },
+  {
+   "n": 15,
+   "question": "What uptime does Docker Hub guarantee in its SLA?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "k8s/workloads/controllers/replicaset#1",
+    "docker/build/concepts/overview#1",
+    "docker/engine/network#2",
+    "k8s/workloads/controllers/deployment#44"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ],
+ "graph": [
+  {
+   "n": 1,
+   "question": "By default, how many extra Pods can a Deployment create above the desired count during a rolling update?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/deployment#40",
+    "k8s/workloads/controllers/deployment#51",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#8"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 2,
+   "question": "What type does a Kubernetes Service get if you don't specify one?",
+   "kind": "exact fact",
+   "expected": [
+    "k8s/services-networking/service"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/services-networking#1",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#1",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#3",
+    "k8s/services-networking#2"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 3,
+   "question": "Which challenge types can Traefik use to prove domain ownership to an ACME provider?",
+   "kind": "exact term",
+   "expected": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#17",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#12",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#5",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme#8"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Based on the provided sources, Traefik uses the `DNS-01` challenge to generate and renew ACME certificates by provisioning a DNS record [traefik/reference/install-configuration/tls/certificate-resolvers/acme#8, traefik/reference/install-configuration/tls/certificate-resolvers/acme#12].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 4,
+   "question": "Which kubectl command creates a Deployment in the Kubernetes basics tutorial?",
+   "kind": "exact term",
+   "expected": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#5",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#1",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#10",
+    "k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro#3"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 5,
+   "question": "How do I make a Compose service wait until the database service is healthy before it starts?",
+   "kind": "exact term",
+   "expected": [
+    "docker/compose/how-tos/startup-order"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/services-networking#1",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#1",
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#3",
+    "k8s/services-networking#2"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 6,
+   "question": "Why can't my two containers reach each other by name on Docker's default network?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/network/drivers/bridge"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/containers/images#2",
+    "docker/compose/how-tos/networking#5",
+    "docker/engine/network#16",
+    "docker/compose/how-tos/networking#3"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 7,
+   "question": "How do I keep my database files when I delete and recreate the container?",
+   "kind": "paraphrase",
+   "expected": [
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/containers#1",
+    "docker/engine/storage/bind-mounts#12",
+    "docker/compose/how-tos/networking#5",
+    "docker/engine/network#16"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 8,
+   "question": "My container crashed but the app came back by itself. What brought it back?",
+   "kind": "paraphrase",
+   "expected": [
+    "k8s/architecture/self-healing",
+    "k8s/workloads/pods",
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/containers#1",
+    "docker/engine/storage/bind-mounts#12",
+    "docker/compose/how-tos/networking#5",
+    "docker/engine/network#16"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": false,
+   "verdict": "fail: retrieval missed"
+  },
+  {
+   "n": 9,
+   "question": "How are ReplicaSets related to Deployments and Pods?",
+   "kind": "relationship",
+   "expected": [
+    "k8s/workloads/controllers/replicaset",
+    "k8s/workloads/controllers/deployment"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "k8s/workloads/controllers/replicaset#20",
+    "k8s/workloads/controllers/replicaset#3",
+    "k8s/workloads/controllers/replicaset#25",
+    "k8s/tutorials/kubernetes-basics/scale/scale-intro#5"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "A Deployment is a higher-level concept that owns, manages, and creates ReplicaSets to orchestrate Pod creation, deletion, and updates [k8s/workloads/controllers/replicaset#20, k8s/workloads/controllers/replicaset#3]. ReplicaSets ensure that a specified number of pod replicas are running at any given time [k8s/workloads/controllers/replicaset#3]. Deployments can update ReplicaSets and their Pods via declarative, server-side rolling updates [k8s/workloads/controllers/replicaset#20]. Additionally, when a Deployment is created, it automatically creates a corresponding ReplicaSet whose name includes a random string and a pod-template-hash [k8s/tutorials/kubernetes-basics/scale/scale-intro#5].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 10,
+   "question": "How does Traefik find out which Docker containers it should route traffic to?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/reference/install-configuration/providers/docker",
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/getting-started/docker"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/volumes#15",
+    "traefik/setup/docker#1",
+    "docker/engine/storage/bind-mounts#12",
+    "docker/engine#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 11,
+   "question": "How do I expose a Docker container to the internet over HTTPS with Traefik?",
+   "kind": "cross-tool",
+   "expected": [
+    "traefik/setup/docker",
+    "traefik/expose/docker/basic",
+    "traefik/expose/docker/advanced",
+    "traefik/reference/install-configuration/tls/certificate-resolvers/acme"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/setup/docker#11",
+    "traefik/setup/docker#1",
+    "traefik/getting-started/configuration-overview#2",
+    "docker/engine/storage/volumes#15"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "To expose a Docker container over HTTPS using Traefik, you can enable Let's Encrypt (ACME) to automatically serve valid HTTPS certificates for the `websecure` entry point [traefik/setup/docker#11]. This is configured by adding specific command arguments to define a resolver, set your email, configure the storage path within a mounted volume, and enable the HTTP challenge [traefik/setup/docker#11]. Additionally, you can set the certificate resolver as the default for TLS-enabled routers using `--entrypoints.websecure.http.tls.certresolver=le` [traefik/setup/docker#11].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 12,
+   "question": "How do I give a container configuration without rebuilding its image, in Docker Compose and in Kubernetes?",
+   "kind": "cross-tool",
+   "expected": [
+    "docker/compose/how-tos/environment-variables/set-environment-variables",
+    "k8s/configuration/configmap"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "traefik/setup/docker#1",
+    "docker/compose/how-tos/networking#2",
+    "docker/compose/intro/compose-application-model#1",
+    "docker/compose/how-tos/environment-variables/set-environment-variables#6"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": true,
+   "verdict": "fail: abstained"
+  },
+  {
+   "n": 13,
+   "question": "What is the difference between a Docker bind mount and a volume?",
+   "kind": "relationship",
+   "expected": [
+    "docker/engine/storage/bind-mounts",
+    "docker/engine/storage/volumes",
+    "docker/engine/storage"
+   ],
+   "expect_abstain": false,
+   "retrieved": [
+    "docker/engine/storage/bind-mounts#12",
+    "docker/engine/storage/bind-mounts#15",
+    "docker/engine/storage/volumes#1",
+    "docker/engine/storage/volumes#11"
+   ],
+   "generated": true,
+   "abstained": false,
+   "citations": [],
+   "answer": "Volumes are managed by Docker and are isolated from the core functionality of the host machine [docker/engine/storage/volumes#1]. In contrast to bind mounts, you can create and manage volumes outside the scope of any container [docker/engine/storage/volumes#11]. Additionally, bind propagation is only configurable for bind mounts (and only on Linux host machines) [docker/engine/storage/bind-mounts#15]. Finally, bind-mounting a directory into a non-empty container directory obscures the existing contents, and this behavior differs from volumes [docker/engine/storage/bind-mounts#12].",
+   "hit": true,
+   "verdict": "pass"
+  },
+  {
+   "n": 14,
+   "question": "How much does a managed Kubernetes cluster cost per month on DigitalOcean?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "k8s/architecture/nodes#1",
+    "k8s/architecture#12",
+    "k8s/architecture#21",
+    "k8s/architecture/nodes#15"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  },
+  {
+   "n": 15,
+   "question": "What uptime does Docker Hub guarantee in its SLA?",
+   "kind": "unanswerable",
+   "expected": [],
+   "expect_abstain": true,
+   "retrieved": [
+    "traefik/expose/docker/advanced#22",
+    "traefik/getting-started/docker#8",
+    "traefik/reference/install-configuration/providers/docker#1",
+    "traefik/setup/docker#1"
+   ],
+   "generated": true,
+   "abstained": true,
+   "citations": [],
+   "answer": "I don't know based on these sources.",
+   "hit": null,
+   "verdict": "pass"
+  }
+ ]
+}

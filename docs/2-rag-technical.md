@@ -6,7 +6,7 @@
 
 ## Rebuild plan: Ship Log (decided Dec 8, 2026)
 
-**Status: planned.** Written before any of it is built or run. Everything below this section describes the current app (RAG Glass Box over course material), which Ship Log replaces.
+**Status: in progress.** The plan below was written before any of it was built or run. Results are added under *Progress and results*. Everything below this section describes the current app (RAG Glass Box over course material), which Ship Log replaces.
 
 **Why change:** the course-material app answered questions about the RAG handouts themselves. That's useful for learning RAG, but it isn't a tool anyone needs after the course. IS 373 students all have to deploy apps with Docker, Traefik and (later) Kubernetes, and they hit the same questions repeatedly. **New question:** *can a small RAG app answer deployment questions from the official Kubernetes, Docker and Traefik docs, with every claim cited to the official page, and say when the docs don't cover something?* **Reader:** an IS 373 student deploying their app for the first time.
 
@@ -29,6 +29,40 @@ I chose the docs assistant because every classmate needs it now.
 | Name | Ship Log | |
 
 **What stays:** keyword, vector, hybrid and graph retrieval side by side; the citation checker; "I don't know"; the embedding cache; the live UI; hosting and security.
+
+### Progress and results (Dec 8, 2026)
+
+- **Phase 0, deploys: done, observed hosted.**
+  - The RAG app publishes to `ghcr.io`, and the droplet's existing WUD updater deploys each new image by itself.
+  - A hands-off test push went live with no action on the server.
+  - **Found and fixed:** `/health` kept reporting the old commit after an auto-deploy. The updater recreates the container by copying the old container's environment variables, so the commit now comes from a `release.json` file baked into the image.
+- **Phase 1, sources: done.**
+  - 54 pages at pinned commits (k8s `91e8a7c`, docker `14f1c00`, traefik `43b2775`), 90,710 raw words, plus 163 glossary terms.
+  - All 54 official URLs returned 200.
+  - Docker's old "get started/concepts" pages no longer exist at this commit, so the Docker set uses the Engine, Build, networking, storage and Compose pages instead.
+- **Phase 2, import: done.**
+  - 809 chunks at 200 words each. That's above the planned 600–800, because the docs repeat YAML examples across tabs.
+  - **0** leftover site markup outside code, **0** split code blocks, and every chunk has its official URL. 23 tests.
+- **Phase 3, graph: done.** 152 entities and 864 relationships, built with no LLM calls. 9 tests.
+  - **Change from the plan:** the Docker and Traefik pages had almost no links or glossary terms, so a links-plus-K8s-glossary graph left them disconnected. I added 21 documented Docker/Traefik terms (`EXTRA_TERMS` in `glassbox/docs_graph.py`).
+  - **Change from the plan:** I also replaced loose word matching with exact term patterns, and ranked passages by rare concepts, because common terms like "Container" were flooding results.
+- **Phase 4, evaluation: run, observed locally, Dec 8, 2026, 16:44–17:05 EST.** 15 pre-written questions × 4 modes = 60 live Gemini answers. Raw results: [`evidence/2026-12-08/eval-results.json`](../rag-glass-box/evidence/2026-12-08/eval-results.json), [`run-log.txt`](../rag-glass-box/evidence/2026-12-08/run-log.txt).
+
+| Mode | Pass | Failures |
+|---|---|---|
+| Vector | **15/15** | — |
+| Hybrid (RRF) | 14/15 | Q11, cross-tool HTTPS: right Traefik pages retrieved, but the model abstained |
+| Keyword (BM25) | 10/15 | Q8 and Q12 retrieval missed (paraphrase, cross-tool); Q4, Q7 and Q13 abstained |
+| Graph (links + terms) | **6/15** | Q2, Q5, Q6, Q7 and Q8 retrieval missed; Q1, Q4, Q10 and Q12 abstained |
+
+**My prediction was wrong.** I expected graph and hybrid to beat vector on cross-tool questions. Instead, vector passed all three cross-tool questions, and graph passed only one (Q11).
+
+**Why the graph failed (diagnosed from the concepts each question matched):** the graph can only start from concepts named in the question.
+- Paraphrased questions matched only generic concepts. "Delete and recreate the container" and "my container crashed" matched only **Container**, and "Docker's default network" matched **Container / Docker / Name**. So the graph returned generic passages.
+- **Vocabulary gap:** "a Compose service" didn't match my *Docker Compose* term (I wrote "Docker Compose", "Compose file", "compose.yaml"), so Q5 matched only the Kubernetes **Service** concept and went to the wrong tool.
+- **Right page, wrong section:** Q1 and Q4 reached the right pages but not the exact passage (the "25% max surge" line, the `kubectl create deployment` step). The model then correctly said it didn't know.
+
+**Decision:** keep vector as the default mode, and hybrid as the recommended alternative. I'm not tuning the graph against these same 15 questions, because that would fit it to the test. **Next:** seed the graph walk from the top vector passages when a question names only generic concepts, add "Compose service" as an alias, then measure on a *new* held-out set of questions written before that run.
 
 **Phases:**
 0. **Deploys:** publish to GitHub's container registry (`ghcr.io`) instead of Docker Hub, which hit its pull limit, and let the droplet's existing updater deploy each new image automatically.
