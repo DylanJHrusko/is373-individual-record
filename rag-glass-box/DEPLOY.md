@@ -1,6 +1,6 @@
 # Deploying RAG Glass Box to my droplet
 
-This follows the same model as my `is373_ci_cd` calculator. GitHub Actions tests the app and builds one image, then smoke-tests that exact image. Only after that does it push the image to Docker Hub as `dylanhrusko/rag-glass-box:prod` and `:sha-<commit>`. The droplet pulls the image and Traefik routes HTTPS to it. GitHub never gets an SSH key to the server.
+This follows the same model as my `is373_ci_cd` calculator. GitHub Actions tests the app and builds one image, then smoke-tests that exact image. Only after that does it push the image to GitHub's container registry as `ghcr.io/dylanjhrusko/rag-glass-box:prod` and `:sha-<commit>`, using the workflow's own `GITHUB_TOKEN`. The droplet's WUD updater notices the new `:prod` digest and recreates the container; Traefik routes HTTPS to it. GitHub never gets an SSH key to the server. *(Until Dec 8, 2026 this used Docker Hub, whose anonymous pull limit kept blocking updates; see below.)*
 
 ```text
 push to main → CI: unit tests → docker build → smoke test (health, commit, page, ask, 429, non-root)
@@ -11,7 +11,7 @@ Traefik      → https://APP_HOST → container port 8000 on network hosting-web
 
 ## One-time setup
 
-**1. GitHub secret.** In this repo, go to Settings → Secrets and variables → Actions and add `DOCKER_API_KEY`. It's the same kind of Docker Hub access token the calculator repo uses. On Docker Hub, the first push creates `dylanhrusko/rag-glass-box`. Keep it public, or the droplet will need `docker login` to pull.
+**1. Registry.** Nothing to set up: the workflow pushes with GitHub's built-in token, and the package inherits this public repo's visibility, so the droplet pulls it without logging in.
 
 **2. DNS.** Add an A record for the hostname (for example `rag.trifffling.com`) pointing to the droplet. That's what I did for `calc.trifffling.com`.
 
@@ -63,11 +63,11 @@ curl -s https://rag.trifffling.com/health     # public check: expect "status": "
 
 `/health` reports the commit the image was built from, so I can confirm the public site runs the commit CI just published.
 
-## If Docker Hub says `429 Too Many Requests`
+## History: Docker Hub's `429 Too Many Requests` (why this moved to ghcr.io)
 
-Anonymous pulls are limited per IP (100 an hour when this was observed on Dec 1, 2026), and anything else on the droplet that polls Docker Hub, such as another WUD updater, uses up the same allowance. Two fixes:
+Anonymous pulls are limited per IP (100 an hour when this was observed on Dec 1, 2026), and anything else on the droplet that polls Docker Hub, such as another WUD updater, uses up the same allowance. What I did then:
 - **Copy the exact image from a machine that has it** (no rebuild): `docker save dylanhrusko/rag-glass-box:prod | gzip > rag-image.tar.gz` → `scp` → `sudo docker load -i rag-image.tar.gz` → `sudo docker compose up -d --pull never prod`.
-- **Long-term:** `sudo docker login -u dylanhrusko` on the droplet, with a **read-only** Docker Hub token (never the CI read/write one), so pulls get the higher authenticated limit.
+- **Long-term (done Dec 8, 2026):** moved publishing to `ghcr.io`, which has no such limit here, the same as the Coverage app and my trifffling-site.
 
 ## Replacing the Gemini key
 
@@ -82,8 +82,8 @@ Then revoke the old key in AI Studio.
 ## Updating
 
 - **Manual:** after CI publishes, run `sudo docker compose pull && sudo docker compose up -d prod`.
-- **Automatic (optional):** `sudo docker compose --profile updater up -d` starts WUD. It checks Docker Hub every 5 minutes and recreates `prod` when the `:prod` digest changes. It mounts the Docker socket, so its dashboard stays on `127.0.0.1:8093` (reach it with an SSH tunnel).
-- **Rollback:** `PROD_IMAGE=dylanhrusko/rag-glass-box:sha-<good-commit> sudo -E docker compose up -d prod`. Stop WUD first, or it will move back to `:prod`.
+- **Automatic (default):** the WUD updater that trifffling-site already runs on the droplet watches this container (labels `wud.watch` and `wud.trigger.include: docker.autodeploy`). It checks `ghcr.io` every 2 minutes and recreates `prod` with the same configuration when `:prod` changes. No second updater is needed.
+- **Rollback:** `PROD_IMAGE=ghcr.io/dylanjhrusko/rag-glass-box:sha-<good-commit> sudo -E docker compose up -d prod`. Pause the shared updater first (`sudo docker stop trifffling-site-wud-1`), or it may move the container back to `:prod`. Note that pausing it also pauses trifffling.com's automatic deploys.
 
 ## What the hosted app does and doesn't protect
 

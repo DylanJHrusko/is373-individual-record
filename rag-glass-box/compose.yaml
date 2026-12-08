@@ -4,11 +4,13 @@
 # read-only at /run/secrets/gemini_api_key. It is never an environment variable, so it does
 # not show up in `docker inspect`, `docker compose config` or the container's environment.
 # This joins the existing Traefik network; it never starts another proxy.
+# Updates: the droplet's existing WUD updater (from trifffling-site) watches this container's
+# labels, sees a new ghcr.io/...:prod digest, and recreates it with the same config.
 name: rag-glass-box
 
 services:
   prod:
-    image: ${PROD_IMAGE:-dylanhrusko/rag-glass-box:prod}
+    image: ${PROD_IMAGE:-ghcr.io/dylanjhrusko/rag-glass-box:prod}
     user: "10001:10001"
     read_only: true
     cap_drop: [ALL]
@@ -36,35 +38,13 @@ services:
       traefik.docker.network: ${TRAEFIK_NETWORK:-hosting-web}
       traefik.http.routers.rag.rule: Host(`${APP_HOST:?Set APP_HOST in .env}`)
       traefik.http.routers.rag.entrypoints: websecure
-      # No tls=true label: it drops the entry point's certificate resolver (see my calculator deployment notes).
+      # No tls=true label: it can drop the entry point's certificate resolver (a known Traefik pitfall).
       traefik.http.routers.rag.service: rag
       traefik.http.services.rag.loadbalancer.server.port: "8000"
       wud.watch: "true"
       wud.watch.digest: "true"
       wud.tag.include: "^prod$$"
-      wud.trigger.include: docker.production
-    restart: unless-stopped
-
-  # Optional automatic updates (same updater as is373_ci_cd). Start with:
-  #   docker compose --profile updater up -d
-  # It polls Docker Hub for a new :prod digest, so GitHub never needs an SSH key to the server.
-  # It mounts the Docker socket, which gives it host control; its dashboard stays on loopback.
-  wud:
-    profiles: [updater]
-    image: getwud/wud:9.0.2@sha256:257b2221f201a0231db295b662882c5873ff72dc687be94dbae2e15f5394f151
-    ports:
-      - "127.0.0.1:8093:3000"
-    environment:
-      WUD_WATCHER_LOCAL_WATCHBYDEFAULT: "false"
-      WUD_WATCHER_LOCAL_WATCHDIGESTDEFAULT: "true"
-      WUD_WATCHER_LOCAL_CRON: "*/5 * * * *"
-      WUD_TRIGGER_DOCKER_PRODUCTION_AUTO: "true"
-      WUD_TRIGGER_DOCKER_PRODUCTION_PRUNE: "false"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - wud-data:/store
-    labels:
-      wud.watch: "false"
+      wud.trigger.include: docker.autodeploy   # the server's WUD trigger name
     restart: unless-stopped
 
 secrets:
@@ -78,4 +58,3 @@ networks:
 
 volumes:
   rag-data:
-  wud-data:
