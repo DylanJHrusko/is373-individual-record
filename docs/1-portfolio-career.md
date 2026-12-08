@@ -120,6 +120,8 @@ The IT direction (P3 security, P4 support/sysadmin) is a third option I am keepi
 - Individual case study: [RAG Glass Box](https://trifffling.com/projects/rag-glass-box.html).
 - Infrastructure case study: [self-hosted server & CI/CD](https://trifffling.com/projects/self-hosted-ci.html).
 
+**Update, Dec 8, 2026 (later):** I removed the RAG Glass Box and self-hosted CI/CD case studies from the portfolio for now, because I'm rebuilding RAG Glass Box into a better RAG app. The site now features Coverage (group) and Baseline. That change went out through [PR #6](https://github.com/DylanJHrusko/trifffling-site/pull/6) and deployed automatically. The two removed pages now return 404. The RAG app itself is still running at https://rag.trifffling.com and is documented in [section 2](2-rag-technical.md).
+
 **Privacy:** no phone number, email address or home town on any page. LinkedIn and GitHub are the contact routes.
 
 **Checks (Dec 8, 2026):**
