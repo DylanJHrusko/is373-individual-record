@@ -1,0 +1,17 @@
+[
+  {"question": "By default, how many extra Pods can a Deployment create above the desired count during a rolling update?", "kind": "exact fact", "expect_docs": ["k8s/workloads/controllers/deployment"]},
+  {"question": "What type does a Kubernetes Service get if you don't specify one?", "kind": "exact fact", "expect_docs": ["k8s/services-networking/service"]},
+  {"question": "Which challenge types can Traefik use to prove domain ownership to an ACME provider?", "kind": "exact term", "expect_docs": ["traefik/reference/install-configuration/tls/certificate-resolvers/acme"]},
+  {"question": "Which kubectl command creates a Deployment in the Kubernetes basics tutorial?", "kind": "exact term", "expect_docs": ["k8s/tutorials/kubernetes-basics/deploy-app/deploy-intro"]},
+  {"question": "How do I make a Compose service wait until the database service is healthy before it starts?", "kind": "exact term", "expect_docs": ["docker/compose/how-tos/startup-order"]},
+  {"question": "Why can't my two containers reach each other by name on Docker's default network?", "kind": "paraphrase", "expect_docs": ["docker/engine/network/drivers/bridge"]},
+  {"question": "How do I keep my database files when I delete and recreate the container?", "kind": "paraphrase", "expect_docs": ["docker/engine/storage/volumes", "docker/engine/storage"]},
+  {"question": "My container crashed but the app came back by itself. What brought it back?", "kind": "paraphrase", "expect_docs": ["k8s/architecture/self-healing", "k8s/workloads/pods", "k8s/workloads/controllers/replicaset", "k8s/workloads/controllers/deployment"]},
+  {"question": "How are ReplicaSets related to Deployments and Pods?", "kind": "relationship", "expect_docs": ["k8s/workloads/controllers/replicaset", "k8s/workloads/controllers/deployment"]},
+  {"question": "How does Traefik find out which Docker containers it should route traffic to?", "kind": "cross-tool", "expect_docs": ["traefik/reference/install-configuration/providers/docker", "traefik/setup/docker", "traefik/expose/docker/basic", "traefik/getting-started/docker"]},
+  {"question": "How do I expose a Docker container to the internet over HTTPS with Traefik?", "kind": "cross-tool", "expect_docs": ["traefik/setup/docker", "traefik/expose/docker/basic", "traefik/expose/docker/advanced", "traefik/reference/install-configuration/tls/certificate-resolvers/acme"]},
+  {"question": "How do I give a container configuration without rebuilding its image, in Docker Compose and in Kubernetes?", "kind": "cross-tool", "expect_docs": ["docker/compose/how-tos/environment-variables/set-environment-variables", "k8s/configuration/configmap"]},
+  {"question": "What is the difference between a Docker bind mount and a volume?", "kind": "relationship", "expect_docs": ["docker/engine/storage/bind-mounts", "docker/engine/storage/volumes", "docker/engine/storage"]},
+  {"question": "How much does a managed Kubernetes cluster cost per month on DigitalOcean?", "kind": "unanswerable", "expect_docs": [], "expect_abstain": true},
+  {"question": "What uptime does Docker Hub guarantee in its SLA?", "kind": "unanswerable", "expect_docs": [], "expect_abstain": true}
+]
