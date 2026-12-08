@@ -2,3 +2,8 @@
 data/glassbox.sqlite
 __pycache__/
 *.pyc
+
+# editor swap/lock files (nano, vim)
+*.swp
+*.swo
+.*.swp

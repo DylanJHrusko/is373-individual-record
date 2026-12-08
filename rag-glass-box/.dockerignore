@@ -5,3 +5,5 @@
 data/glassbox.sqlite
 evidence
 tests
+*.swp
+.*.swp
