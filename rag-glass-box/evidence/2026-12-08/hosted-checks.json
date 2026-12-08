@@ -1,0 +1,132 @@
+{
+ "when": "2026-12-08 18:18 EST",
+ "health": {
+  "status": "ok",
+  "commit": "ac9e0912f08d8f5cc93fdfe8de65edd1b88735a7",
+  "built_at": "2026-12-08T23:13:15Z",
+  "has_key": true,
+  "corpus": "shiplog",
+  "chunks": 809,
+  "gemini_ready": true
+ },
+ "supported": {
+  "question": "By default, how many extra Pods can a Deployment create above the desired count during a rolling update?",
+  "mode": "vector",
+  "warnings": [],
+  "embed_backend": "gemini",
+  "sent": [
+   "k8s/workloads/controllers/deployment#11",
+   "k8s/workloads/controllers/deployment#47",
+   "k8s/workloads/controllers/deployment#13",
+   "k8s/workloads/controllers/deployment#46"
+  ],
+  "sent_urls": [
+   "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+  ],
+  "live": true,
+  "answer": "By default, a Deployment ensures that at most 125% of the desired number of Pods are up, meaning it allows a 25% max surge [k8s/workloads/controllers/deployment#11]. The default value for `maxSurge` is 25% [k8s/workloads/controllers/deployment#47].",
+  "abstained": false,
+  "citations": [
+   [
+    "k8s/workloads/controllers/deployment#11",
+    "retrieved"
+   ],
+   [
+    "k8s/workloads/controllers/deployment#47",
+    "retrieved"
+   ]
+  ]
+ },
+ "partly_supported": {
+  "question": "What type does a Kubernetes Service get by default, and how much does a LoadBalancer Service cost on DigitalOcean?",
+  "mode": "vector",
+  "warnings": [],
+  "embed_backend": "gemini",
+  "sent": [
+   "k8s/services-networking/service#18",
+   "k8s/tutorials/kubernetes-basics/expose/expose-intro#4",
+   "k8s/services-networking/service#27",
+   "k8s/services-networking/service#32"
+  ],
+  "sent_urls": [
+   "https://kubernetes.io/docs/concepts/services-networking/service/",
+   "https://kubernetes.io/docs/tutorials/kubernetes-basics/expose/expose-intro/"
+  ],
+  "live": true,
+  "answer": "A Kubernetes Service gets the `ClusterIP` type by default [k8s/services-networking/service#18, k8s/tutorials/kubernetes-basics/expose/expose-intro#4]. I don't know based on these sources how much a LoadBalancer Service costs on DigitalOcean.",
+  "abstained": true,
+  "citations": [
+   [
+    "k8s/services-networking/service#18",
+    "retrieved"
+   ],
+   [
+    "k8s/tutorials/kubernetes-basics/expose/expose-intro#4",
+    "retrieved"
+   ]
+  ]
+ },
+ "unanswerable": {
+  "question": "What uptime does Docker Hub guarantee in its SLA?",
+  "mode": "vector",
+  "warnings": [],
+  "embed_backend": "gemini",
+  "sent": [
+   "docker/engine/network#2",
+   "docker/engine#2",
+   "docker/engine#1",
+   "docker/engine/network#1"
+  ],
+  "sent_urls": [
+   "https://docs.docker.com/engine/",
+   "https://docs.docker.com/engine/network/"
+  ],
+  "live": true,
+  "answer": "I don't know based on these sources.",
+  "abstained": true,
+  "citations": []
+ },
+ "cross_tool_hybrid": {
+  "question": "How do I expose a Docker container to the internet over HTTPS with Traefik?",
+  "mode": "hybrid",
+  "warnings": [],
+  "embed_backend": "gemini",
+  "sent": [
+   "traefik/setup/docker#1",
+   "traefik/expose/docker/basic#3",
+   "traefik/setup/docker#15",
+   "traefik/expose/docker/basic#1"
+  ],
+  "sent_urls": [
+   "https://doc.traefik.io/traefik/expose/docker/basic/",
+   "https://doc.traefik.io/traefik/setup/docker/"
+  ],
+  "live": true,
+  "answer": "I don't know based on these sources.",
+  "abstained": true,
+  "citations": []
+ },
+ "repeat_import": {
+  "messages": [
+   "Loaded 54 documents \u2192 809 chunks (267 ms)",
+   "Embedding cache: 809 hits, 0 new chunks to embed with gemini-embedding-001"
+  ],
+  "ready": {
+   "chunk_count": 809,
+   "gemini_ready": true,
+   "graph_ready": true
+  }
+ },
+ "permission_rechunk": {
+  "messages": [
+   "Re-chunking is turned off on the hosted demo (it would spend embedding quota and change the index for everyone). Using the default settings. Run the app locally",
+   "Embedding cache: 809 hits, 0 new chunks to embed with gemini-embedding-001"
+  ]
+ },
+ "permission_status": {
+  "public": true,
+  "corpora": [
+   "shiplog"
+  ]
+ }
+}

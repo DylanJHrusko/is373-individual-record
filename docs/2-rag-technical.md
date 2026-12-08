@@ -64,6 +64,23 @@ I chose the docs assistant because every classmate needs it now.
 
 **Decision:** keep vector as the default mode, and hybrid as the recommended alternative. I'm not tuning the graph against these same 15 questions, because that would fit it to the test. **Next:** seed the graph walk from the top vector passages when a question names only generic concepts, add "Compose service" as an alias, then measure on a *new* held-out set of questions written before that run.
 
+- **Phase 5, app: done, observed hosted, Dec 8, 2026.**
+  - rag.trifffling.com is now **Ship Log**. The docs set is the only live document set; the course set was removed, and Harbor Club was kept as a test fixture.
+  - Every retrieved passage links to its official page, and answers list "Read the sources".
+  - The footer credits the Kubernetes (CC BY 4.0), Docker (Apache-2.0) and Traefik (MIT) docs.
+  - It deployed itself through CI → `ghcr.io` → WUD.
+- **Problem: daily embedding quota.** After the evaluation, the server's first start hit Gemini's free-tier daily embedding limit (`HTTP 429`). My laptop and server keys share one Google project, and limits are per project. **Decision:** copy my laptop's cache (all 809 embeddings, same model and dimensions) into the server's volume, instead of waiting for the reset.
+- **Phase 6, hosted checks: observed hosted, Dec 8, 2026, 18:18 EST, commit `ac9e091`.** Raw output: [`evidence/2026-12-08/hosted-checks.json`](../rag-glass-box/evidence/2026-12-08/hosted-checks.json).
+  - **Data after a restart:** the updater recreated the container for a new commit while the embedding quota was at zero, and the app came back with `gemini_ready: true`. So the 809 embeddings were read from the persistent volume, not from new API calls.
+  - **Supported question:** "how many extra Pods … rolling update?" got the answer *25% max surge*, citing `deployment#11` and `#47`. Both were green (sent to the model) and link to kubernetes.io.
+  - **Partly supported question:** "default Service type, and the cost of a LoadBalancer on DigitalOcean?" The app answered *ClusterIP* with two green citations, and said the sources don't cover the DigitalOcean price.
+  - **Unanswerable question:** the Docker Hub SLA question got "I don't know based on these sources", with no citation.
+  - **Repeat import:** 809 cache hits, 0 new embeddings, so nothing was duplicated.
+  - **Permissions:** a public re-chunk request was refused; Ship Log is the only document set; the API key appears in no response (checked by searching the saved output).
+  - **Cross-tool, hybrid:** the HTTPS-with-Traefik question got "I don't know", even though the right Traefik pages were retrieved. This matches the local result (Q11).
+- **Bug found by the hosted checks, and fixed:** Ship Log IDs contain `/` (`k8s/workloads/pods#3`), but the citation pattern (server and UI) only allowed letters, digits, `.` and `-`. Citations in answers were silently ignored, so there were no green/red checks. The first hosted run is kept as [`hosted-checks-before-citation-fix.json`](../rag-glass-box/evidence/2026-12-08/hosted-checks-before-citation-fix.json). Fixed in `ac9e091`, with a test.
+  - **Effect on phase 4:** the evaluation's citation checks had been skipped. I re-checked all 60 saved answers with the fixed parser: **82 citations, all to passages that were actually sent; 0 invented or unsent.** So every verdict stands.
+
 **Phases:**
 0. **Deploys:** publish to GitHub's container registry (`ghcr.io`) instead of Docker Hub, which hit its pull limit, and let the droplet's existing updater deploy each new image automatically.
 1. **Sources:**
