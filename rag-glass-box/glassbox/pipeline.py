@@ -486,7 +486,7 @@ def parse_citations(answer: str) -> list[str]:
     for group in CITATION.findall(answer):
         for part in re.split(r"[,;]\s*", group):
             part = part.strip()
-            if re.fullmatch(r"[\w.-]+#\d+", part) and part not in found:
+            if re.fullmatch(r"[\w./-]+#\d+", part) and part not in found:   # docs IDs contain "/" (k8s/workloads/pods#3)
                 found.append(part)
     return found
 

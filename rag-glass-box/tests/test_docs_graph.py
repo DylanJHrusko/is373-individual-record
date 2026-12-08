@@ -119,5 +119,12 @@ class OfflinePipelineBuild(unittest.TestCase):
                 pipeline.CORPORA = old
 
 
+class DocsCitations(unittest.TestCase):
+    def test_docs_ids_with_slashes_are_recognized_as_citations(self):
+        from glassbox.pipeline import parse_citations
+        self.assertEqual(parse_citations("25% [k8s/workloads/controllers/deployment#11]. See [docker/engine#1, traefik/setup/docker#2]."),
+                         ["k8s/workloads/controllers/deployment#11", "docker/engine#1", "traefik/setup/docker#2"])
+
+
 if __name__ == "__main__":
     unittest.main()

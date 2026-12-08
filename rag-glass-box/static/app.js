@@ -239,7 +239,7 @@ function onStep(ev) {
     case "prompt": {
       step("prompt", "done", ev.ms); step("generate", "active");
       $("#prompt-system").textContent = ev.system;
-      $("#prompt-user").innerHTML = esc(ev.user).replace(/^\[([\w.-]+#\d+)\]/gm, '<span class="src">[$1]</span>');
+      $("#prompt-user").innerHTML = esc(ev.user).replace(/^\[([\w./-]+#\d+)\]/gm, '<span class="src">[$1]</span>');
       $("#prompt-tag").textContent = `≈${ev.est_tokens} tokens (estimate)`;
       break;
     }
@@ -331,7 +331,7 @@ function renderRetrieval(ev) {
 function renderAnswer() {
   const html = esc(ui.answer).replace(/\[([^\[\]]+)\]/g, (whole, inner) => {
     const ids = inner.split(/[,;]\s*/).map((s) => s.trim());
-    if (!ids.every((id) => /^[\w.-]+#\d+$/.test(id))) return whole;
+    if (!ids.every((id) => /^[\w./-]+#\d+$/.test(id))) return whole;
     return ids.map((id) => `<span class="cite ${ui.verifyStatus[id] || ""}" data-id="${id}">${id}</span>`).join(" ");
   });
   $("#answer").innerHTML = html;
