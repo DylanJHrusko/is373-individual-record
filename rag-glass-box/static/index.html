@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RAG Glass Box</title>
+  <title>Ship Log</title>
+  <meta name="description" content="Ask deployment questions and get answers from the official Kubernetes, Docker and Traefik docs, with every source shown and checked.">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -11,8 +12,8 @@
   <div class="brand">
     <span class="logo" aria-hidden="true">◇</span>
     <div>
-      <h1>RAG Glass Box</h1>
-      <p class="sub">Watch retrieval-augmented generation happen, one stage at a time.</p>
+      <h1>Ship Log</h1>
+      <p class="sub">Deployment questions answered from the official Kubernetes, Docker and Traefik docs. Watch every RAG stage, and check every source.</p>
     </div>
   </div>
   <div class="top-right">
@@ -27,7 +28,7 @@
   <!-- Ask bar -->
   <section class="card ask">
     <form id="ask-form" autocomplete="off">
-      <input id="question" type="text" placeholder="Ask a question about the documents…" maxlength="500" required>
+      <input id="question" type="text" placeholder="Ask about Kubernetes, Docker or Traefik… e.g. How do I expose a container over HTTPS?" maxlength="500" required>
       <button type="submit" id="ask-btn">Ask</button>
     </form>
     <div class="controls">
@@ -141,10 +142,11 @@
     <div class="controls">
       <div class="seg" id="strategy">
         <span class="seg-label">Strategy</span>
-        <button type="button" data-v="paragraph" class="on">Paragraphs</button>
+        <button type="button" data-v="section" class="on">Sections</button>
+        <button type="button" data-v="paragraph">Paragraphs</button>
         <button type="button" data-v="fixed">Fixed words</button>
       </div>
-      <label class="field inline">Max words <input type="range" id="size" min="30" max="400" step="10" value="120"><output id="size-out">120</output></label>
+      <label class="field inline">Max words <input type="range" id="size" min="30" max="400" step="10" value="200"><output id="size-out">200</output></label>
       <label class="field inline">Overlap <input type="range" id="overlap" min="0" max="60" step="5" value="0"><output id="overlap-out">0</output></label>
       <label class="field inline">Show <select id="chunk-doc"></select></label>
       <button type="button" id="apply" class="secondary">Apply &amp; rebuild</button>
@@ -167,7 +169,14 @@
   </section>
 </main>
 
-<footer class="foot">Local teaching demo · Documents: IS373 RAG student handouts and the lab's fictional Harbor Club fixtures · Models via the Gemini API</footer>
+<footer class="foot">
+  Ship Log is a student project (NJIT IS 373), not affiliated with or endorsed by the Kubernetes project, Docker Inc. or Traefik Labs.
+  Sources: <a href="https://github.com/kubernetes/website">Kubernetes Documentation</a> © The Kubernetes Authors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+  <a href="https://github.com/docker/docs">Docker Documentation</a> © Docker Inc., Apache License 2.0 ·
+  <a href="https://github.com/traefik/traefik">Traefik Documentation</a> © Traefik Labs, MIT.
+  Pages are copied at pinned commits; site markup is removed and the text is split into passages (<a href="https://github.com/DylanJHrusko/is373-individual-record/blob/main/rag-glass-box/data/corpora/shiplog/NOTICE.md">details and licenses</a>).
+  Answers by the Gemini API.
+</footer>
 <script src="/static/app.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ from glassbox.docs_graph import build_docs_graph, build_docs_triples  # noqa: E4
 from glassbox.docs_import import GlossaryTerm, load_docs_corpus  # noqa: E402
 from glassbox.store import Store  # noqa: E402
 
-SHIPLOG = Path(__file__).resolve().parent.parent / "data" / "sources" / "shiplog"
+SHIPLOG = Path(__file__).resolve().parent.parent / "data" / "corpora" / "shiplog"
 
 
 class SmallGraph(unittest.TestCase):

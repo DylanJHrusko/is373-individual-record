@@ -10,7 +10,9 @@ const ui = {
   status: null,
   mode: "vector",
   backend: "gemini",
-  strategy: "paragraph",
+  strategy: "section",
+  urls: {},
+  titles: {},
   source: null,         // current EventSource
   t0: 0,                // when the current run started
   lastMapBackend: null,
@@ -302,6 +304,7 @@ function renderRetrieval(ev) {
       continue;
     }
     const top = Math.max(...cards.map((c) => c.score), 1e-9);
+    cards.forEach((c) => { if (c.url) { ui.urls[c.id] = c.url; ui.titles[c.id] = c.title; } });
     ol.innerHTML = cards.map((c, i) => {
       const isSent = sent.has(c.id) && name === ev.mode;
       const badge = name === "vector" && onlyV.has(c.id) ? `<span class="badge">only vector</span>`
@@ -311,7 +314,8 @@ function renderRetrieval(ev) {
         ${isSent ? `<span class="badge sent">→ model</span>` : ""}${badge}<span class="score">${c.score}</span></div>
         <div class="bar"><i style="width:${Math.max(4, (c.score / top) * 100)}%"></i></div>
         ${(c.facts || []).slice(0, 3).map((f) => `<div class="fact">↳ ${esc(f)}</div>`).join("")}
-        <div class="text">${highlight(c.text, name === "keyword" || name === "hybrid" ? c.matched : [])}</div></li>`;
+        <div class="text">${highlight(c.text, name === "keyword" || name === "hybrid" ? c.matched : [])}</div>
+        ${c.url ? `<a class="src-link" href="${esc(c.url)}" target="_blank" rel="noopener">Official page: ${esc(c.title)} ↗</a>` : ""}</li>`;
     }).join("");
   }
   $$(".hits li[data-chunk]").forEach((li) => li.addEventListener("click", () => { li.classList.toggle("open"); flashChunk(li.dataset.chunk); }));
@@ -351,6 +355,8 @@ function renderVerify(ev) {
   const good = ev.cited.filter((c) => c.status === "retrieved");
   const bad = ev.cited.filter((c) => c.status !== "retrieved");
   if (good.length) out.push(`<div class="banner good">✓ ${good.length} citation${good.length > 1 ? "s" : ""} point to chunks that were actually sent to the model.</div>`);
+  const pages = [...new Map(good.filter((c) => ui.urls[c.id]).map((c) => [ui.urls[c.id], ui.titles[c.id]])).entries()];
+  if (pages.length) out.push(`<div class="sources">Read the sources: ${pages.map(([url, title]) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)} ↗</a>`).join(" · ")}</div>`);
   if (bad.length) out.push(`<div class="banner bad">✗ ${bad.map((c) => `${esc(c.id)} (${c.status === "invented" ? "doesn't exist" : "exists but wasn't sent to the model"})`).join(", ")}</div>`);
   $("#verify").innerHTML = out.join("");
   if (ev.rag && good.length) explain("#answer-explain", "Green citations were checked: the model only saw those chunks, so it could have read the claim there. You should still read the chunk to confirm it actually supports the sentence.");
@@ -450,7 +456,7 @@ function rebuild(corpus) {
   ui.t0 = 0;
   $("#apply").disabled = true; $("#ask-btn").disabled = true;
   const params = ui.public   // hosted: switching doc sets always uses the default (cached) chunking
-    ? new URLSearchParams({ corpus, strategy: "paragraph", size: 120, overlap: 0 })
+    ? new URLSearchParams({ corpus, strategy: "section", size: 200, overlap: 0 })
     : new URLSearchParams({ corpus, strategy: ui.strategy, size: $("#size").value, overlap: $("#overlap").value });
   log("step", `rebuilding index: ${params}`);
   stream(`/api/index?${params}`, (ev) => {

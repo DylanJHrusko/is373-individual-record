@@ -19,6 +19,13 @@ from glassbox.graph import normalize as normalize_name  # noqa: E402
 from glassbox.pipeline import GlassBox, parse_citations, reciprocal_rank_fusion, verify_citations  # noqa: E402
 from glassbox.store import Store  # noqa: E402
 from glassbox.vectors import Projection, TfidfEmbedder, cosine, normalize  # noqa: E402
+from glassbox import pipeline as _pipeline  # noqa: E402
+
+# The live app now serves the Ship Log docs; these tests keep using the small fictional
+# Harbor Club fixture (and its check-mode questions) from tests/fixtures/.
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+_pipeline.CORPORA = FIXTURES / "corpora"
+_pipeline.DATA = FIXTURES
 
 DOC = Document("events", "Events", "events.txt",
                "# Events\n\nThe Events Committee organizes monthly workshops.\n\n"

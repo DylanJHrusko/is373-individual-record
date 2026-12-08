@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from glassbox.chunking import Document, chunk_documents, load_documents  # noqa: E402
 from glassbox.docs_import import GlossaryTerm, chunk_sections, clean_page, resolve_link  # noqa: E402
 
-SHIPLOG = Path(__file__).resolve().parent.parent / "data" / "sources" / "shiplog"
+SHIPLOG = Path(__file__).resolve().parent.parent / "data" / "corpora" / "shiplog"
 GLOSSARY = {"pod": GlossaryTerm("pod", "Pod", "A Pod represents a set of running containers in your cluster."),
             "deployment": GlossaryTerm("deployment", "Deployment", "Manages a replicated application.")}
 

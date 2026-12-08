@@ -4,9 +4,9 @@
 Downloads exactly the files listed in MANIFEST from GitHub (raw files at a fixed
 commit, so the corpus is reproducible), plus each repo's license, and writes:
 
-    data/sources/shiplog/<source>/<path as in the repo>
-    data/sources/shiplog/<source>/LICENSE
-    data/sources/shiplog/manifest.json   (one row per page: id, path, official URL, words)
+    data/corpora/shiplog/<source>/<path as in the repo>
+    data/corpora/shiplog/<source>/LICENSE
+    data/corpora/shiplog/manifest.json   (one row per page: id, path, official URL, words)
 
 Standard library only. Run from rag-glass-box/:  python3 scripts/fetch_docs.py
 """
@@ -19,7 +19,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "data" / "sources" / "shiplog"
+OUT = ROOT / "data" / "corpora" / "shiplog"
 
 SOURCES = {
     "k8s": {

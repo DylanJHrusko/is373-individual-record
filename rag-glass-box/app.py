@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RAG Glass Box — run `python3 app.py` and open http://localhost:8000
+"""Ship Log (built on RAG Glass Box) — run `python3 app.py` and open http://localhost:8000
 
 Commands:
   python3 app.py               start the web app (default)
@@ -53,7 +53,8 @@ RATE_LIMIT = int(os.environ.get("RATE_LIMIT_PER_MINUTE", "0"))
 # Hosted mode: visitors may switch doc sets (cached, free) but not re-chunk, because new chunk
 # settings mean new embedding calls on my key and would change the index for every visitor.
 PUBLIC_MODE = os.environ.get("PUBLIC_MODE", "0") == "1"
-DEFAULT_CHUNKING = ("paragraph", 120, 0)
+DEFAULT_CHUNKING = ("section", 200, 0)
+DEFAULT_CORPUS = "shiplog"
 ROUTE_COST = {"/api/ask": 1, "/api/check": 6, "/api/index": 3}
 _hits: dict[str, list[float]] = {}
 _hits_lock = threading.Lock()
@@ -152,8 +153,8 @@ class Handler(BaseHTTPRequestHandler):
         url = urlparse(self.path)
         q = parse_qs(url.query)
         corpus = q.get("corpus", [""])[0]
-        strategy = q.get("strategy", ["paragraph"])[0]
-        size, overlap = _int(q, "size", 120), _int(q, "overlap", 0)
+        strategy = q.get("strategy", [DEFAULT_CHUNKING[0]])[0]
+        size, overlap = _int(q, "size", DEFAULT_CHUNKING[1]), _int(q, "overlap", 0)
 
         if url.path in ROUTE_COST:
             # Behind Traefik the real client is the first X-Forwarded-For address.
@@ -185,8 +186,8 @@ class Handler(BaseHTTPRequestHandler):
                         "(it would spend embedding quota and change the index for everyone). "
                         "Using the default settings. Run the app locally to try other chunk sizes."}
                 strategy, size, overlap = DEFAULT_CHUNKING
-                return self._sse(itertools.chain([note], box.build(corpus or "course", strategy, size, overlap)))
-            return self._sse(box.build(corpus or "course", strategy, size, overlap))
+                return self._sse(itertools.chain([note], box.build(corpus or DEFAULT_CORPUS, strategy, size, overlap)))
+            return self._sse(box.build(corpus or DEFAULT_CORPUS, strategy, size, overlap))
         if url.path == "/api/ask":
             return self._sse(box.ask(
                 q.get("q", [""])[0], _int(q, "k", 4), q.get("mode", ["vector"])[0],
@@ -257,12 +258,12 @@ def main(argv: list[str]) -> int:
     if cmd == "doctor":
         return doctor()
     if cmd == "ingest":
-        for corpus in ("club", "course"):
+        for corpus in [c["id"] for c in box.corpora()]:
             print(f"\n== {corpus} ==")
-            print_events(box.build(corpus))
+            print_events(box.build(corpus, *DEFAULT_CHUNKING))
         return 0
     if cmd == "ask":
-        print_events(box.build("course" if len(argv) < 4 else argv[3]))
+        print_events(box.build(DEFAULT_CORPUS if len(argv) < 4 else argv[3], *DEFAULT_CHUNKING))
         print_events(box.ask(argv[2] if len(argv) > 2 else "What is chunking?"))
         return 0
     if cmd != "serve":
@@ -272,10 +273,10 @@ def main(argv: list[str]) -> int:
     # Serve right away and build in the background: a first import on a fresh server can take
     # minutes (free-tier pacing), and /health should answer "starting" meanwhile, not time out.
     print("Building the index in the background…")
-    threading.Thread(target=lambda: print_events(box.build("course")), daemon=True).start()
+    threading.Thread(target=lambda: print_events(box.build(DEFAULT_CORPUS, *DEFAULT_CHUNKING)), daemon=True).start()
     server = ThreadingHTTPServer((HOST, settings.port), Handler)
     server.daemon_threads = True
-    print(f"\n  RAG Glass Box running →  http://localhost:{settings.port}\n  (Ctrl+C to stop)\n")
+    print(f"\n  Ship Log running →  http://localhost:{settings.port}\n  (Ctrl+C to stop)\n")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

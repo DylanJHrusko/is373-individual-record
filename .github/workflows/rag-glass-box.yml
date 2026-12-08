@@ -1,4 +1,4 @@
-name: RAG Glass Box CI / CD
+name: Ship Log (RAG app) CI / CD
 
 # Test → build one image → smoke-test that exact image → (main only) push it to GitHub's
 # container registry (ghcr.io) with the workflow's own token. The droplet's WUD updater sees the
@@ -56,15 +56,18 @@ jobs:
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m \
             -e RATE_LIMIT_PER_MINUTE=5 \
             "$IMAGE:sha-${{ github.sha }}"
-          for i in $(seq 1 30); do
+          # The Ship Log index (809 doc passages + graph) builds at startup; allow time for it
+          for i in $(seq 1 150); do
             body=$(curl -fsS http://127.0.0.1:18092/health || true)
             echo "$body" | grep -q '"status": "ok"' && break
             sleep 1
           done
           echo "health: $body"
           echo "$body" | grep -q "\"commit\": \"${{ github.sha }}\""
-          curl -fsS http://127.0.0.1:18092/api/status | python3 -c 'import json,sys; s=json.load(sys.stdin); print(s["corpus"], s["chunk_count"]); assert s["chunk_count"] > 0'
-          curl -fsS http://127.0.0.1:18092/ | grep -q "RAG Glass Box"
+          curl -fsS http://127.0.0.1:18092/api/status | python3 -c 'import json,sys; s=json.load(sys.stdin); print(s["corpus"], s["chunk_count"], "graph:", s["graph_ready"]); assert s["corpus"] == "shiplog" and s["chunk_count"] > 500 and s["graph_ready"]'
+          curl -fsS http://127.0.0.1:18092/ | grep -q "Ship Log"
+          # Graph mode works offline (built from doc links + glossary) and cites an official page
+          curl -fsS -N --max-time 60 "http://127.0.0.1:18092/api/ask?q=How%20does%20Traefik%20get%20a%20Let%27s%20Encrypt%20certificate%3F&backend=tfidf&mode=graph" | grep -q 'doc.traefik.io'
           # A question in offline TF-IDF mode returns real retrieval events
           curl -fsS -N --max-time 20 "http://127.0.0.1:18092/api/ask?q=What%20is%20chunking%3F&backend=tfidf" | grep -q '"id": "retrieve"'
           # The rate limit answers 429 once a client spends its 5 per minute
@@ -75,7 +78,7 @@ jobs:
           # Hosted mode: re-chunking is refused (no new embedding spend), doc-set switching still works
           curl -fsS http://127.0.0.1:18092/api/status | grep -q '"public": true'
           docker restart smoke >/dev/null; sleep 3
-          curl -fsS -N --max-time 20 "http://127.0.0.1:18092/api/index?corpus=club&strategy=fixed&size=40" | grep -q "Re-chunking is turned off"
+          curl -fsS -N --max-time 180 "http://127.0.0.1:18092/api/index?corpus=shiplog&strategy=fixed&size=40" | grep -q "Re-chunking is turned off"
 
       - name: Show container log on failure
         if: failure()

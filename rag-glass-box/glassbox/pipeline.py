@@ -26,6 +26,7 @@ from .store import Store, text_hash
 from .vectors import Projection, TfidfEmbedder, rank_by_similarity
 
 CORPUS_LABELS = {
+    "shiplog": "Kubernetes, Docker & Traefik docs",
     "course": "IS373 RAG student handouts",
     "club": "Fictional Harbor Club (professor's lab fixtures)",
 }
@@ -128,8 +129,8 @@ class GlassBox:
                 "missing_embeddings": missing}
 
     # ------------------------------------------------------------ build the index
-    def build(self, corpus: str = "course", strategy: str = "paragraph",
-              size: int = 120, overlap: int = 0) -> Iterator[Event]:
+    def build(self, corpus: str = "shiplog", strategy: str = "section",
+              size: int = 200, overlap: int = 0) -> Iterator[Event]:
         if not (CORPORA / corpus).is_dir():
             yield {"type": "error", "message": f"Unknown corpus {corpus!r}"}
             return
@@ -336,7 +337,7 @@ class GlassBox:
 
         def card(h: dict, rank: int) -> dict:
             c = s.chunks[h["index"]]
-            return {"id": c.id, "doc": c.doc_id, "title": c.title, "rank": rank,
+            return {"id": c.id, "doc": c.doc_id, "title": c.title, "url": c.url, "rank": rank,
                     "score": round(h["score"], 4), "matched": h.get("matched", []),
                     "facts": h.get("facts", []), "text": c.text}
         retrieval = {name: [card(h, r) for r, h in enumerate(hits, 1)] for name, hits in lists.items()}
