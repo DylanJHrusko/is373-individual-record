@@ -7,7 +7,7 @@ back to the exact passage it came from.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from pathlib import Path
 
 
@@ -17,6 +17,12 @@ class Document:
     title: str
     filename: str
     text: str
+    # Docs corpora (Ship Log) only; empty for plain Markdown folders
+    url: str = ""                       # official page URL, used in citations
+    source: str = ""                    # k8s / docker / traefik
+    links: list = field(default_factory=list)            # other corpus doc IDs this page links to
+    terms: list = field(default_factory=list)            # Kubernetes glossary term IDs it tags
+    external_links: list = field(default_factory=list)   # links to pages outside the corpus
 
 
 @dataclass
@@ -28,6 +34,7 @@ class Chunk:
     text: str
     words: int
     overlap_words: int = 0   # how many leading words were copied from the previous chunk
+    url: str = ""            # official page this passage came from (docs corpora)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -52,6 +59,9 @@ def clean_markdown(text: str) -> tuple[str, str | None]:
 
 
 def load_documents(folder: Path) -> list[Document]:
+    if (folder / "manifest.json").is_file():          # a docs corpus (Ship Log): Hugo/MkDocs pages
+        from .docs_import import load_docs_corpus
+        return load_docs_corpus(folder)[0]
     docs = []
     for path in sorted(list(folder.glob("*.md")) + list(folder.glob("*.txt"))):
         text, title = clean_markdown(path.read_text(encoding="utf-8"))
@@ -122,8 +132,13 @@ def chunk_documents(docs: list[Document], strategy: str = "paragraph",
                     size: int = 120, overlap: int = 0) -> list[Chunk]:
     size = max(20, min(int(size), 600))
     overlap = max(0, min(int(overlap), size // 2))
-    splitter = chunk_fixed if strategy == "fixed" else chunk_paragraphs
     out: list[Chunk] = []
+    if strategy == "section":                     # heading-aware, code-safe (docs corpora)
+        from .docs_import import chunk_sections
+        for doc in docs:
+            out.extend(chunk_sections(doc, size))
+        return out
+    splitter = chunk_fixed if strategy == "fixed" else chunk_paragraphs
     for doc in docs:
         out.extend(splitter(doc, size, overlap))
     return out
