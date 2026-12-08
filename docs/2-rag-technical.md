@@ -4,6 +4,61 @@
 
 **Stage:** Plan. A working local prototype exists, called **RAG Glass Box**. It is **not hosted yet**; hosting is planned for Build (Nov 24). Each item below is labeled **observed locally** (I ran it, with a date) or **planned**.
 
+## Rebuild plan: Ship Log (decided Dec 8, 2026)
+
+**Status: planned.** Written before any of it is built or run. Everything below this section describes the current app (RAG Glass Box over course material), which Ship Log replaces.
+
+**Why change:** the course-material app answered questions about the RAG handouts themselves. That's useful for learning RAG, but it isn't a tool anyone needs after the course. IS 373 students all have to deploy apps with Docker, Traefik and (later) Kubernetes, and they hit the same questions repeatedly. **New question:** *can a small RAG app answer deployment questions from the official Kubernetes, Docker and Traefik docs, with every claim cited to the official page, and say when the docs don't cover something?* **Reader:** an IS 373 student deploying their app for the first time.
+
+**Alternatives considered (Dec 8):**
+- a NIST SP 800-53 security-controls assistant;
+- an IETF RFC networking navigator;
+- a Cisco IOS config explainer, rejected because Cisco's docs are copyrighted;
+- an O'Reilly *Generative AI on Kubernetes* PDF, rejected because it is "All rights reserved" with no sharing license, so it can't be hosted publicly.
+
+I chose the docs assistant because every classmate needs it now.
+
+**Decisions (made with my assistant, Dec 8):**
+
+| Decision | Choice | Reason |
+|---|---|---|
+| Sources | Kubernetes docs (`kubernetes/website`, **CC BY 4.0**), Docker docs (`docker/docs`, **Apache-2.0**), Traefik docs (`traefik/traefik`, **MIT**). Licenses checked in each repo on Dec 8, 2026. | All allow public hosting with attribution |
+| Scope | Beginner core, about 60,000–80,000 words (about 600–800 chunks) | The full docs are far too large for the free Gemini tier. Measured Dec 8: K8s "Concepts" alone is about 260k words, and Traefik's reference section about 140k. |
+| Graph | Built from the docs' own page-to-page links and the Kubernetes glossary terms, instead of LLM fact extraction | Exact, free, and a fair test against vector search. The K8s concept pages contain about 2,200 links to other doc pages (counted Dec 8). |
+| Old data | Replace the course and Harbor Club sets | Their results stay below and in `evidence/2026-12-01/` as history |
+| Name | Ship Log | |
+
+**What stays:** keyword, vector, hybrid and graph retrieval side by side; the citation checker; "I don't know"; the embedding cache; the live UI; hosting and security.
+
+**Phases:**
+0. **Deploys:** publish to GitHub's container registry (`ghcr.io`) instead of Docker Hub, which hit its pull limit, and let the droplet's existing updater deploy each new image automatically.
+1. **Sources:**
+   - Pin a commit of each docs repo.
+   - A fetch script copies the chosen files, their license notices, and each page's official URL.
+   - *Check:* 600–800 chunks.
+2. **Import:**
+   - Unique IDs like `k8s/pods`.
+   - Strip Hugo and MkDocs markup.
+   - Never split code blocks; start each chunk with its section heading.
+   - Record links before cleaning.
+   - *Check:* new unit tests.
+3. **Graph:** pages and glossary terms as nodes; links and "explains" as edges; graph mode walks from the terms in the question. *Check:* tests on known links.
+4. **Evaluation**, written before running:
+   - About 15 questions: exact, paraphrase, cross-tool (Docker + Traefik), and two unanswerable.
+   - Run in all 4 modes.
+   - *Expectation to test:* graph and hybrid beat vector on cross-tool questions.
+5. **App:**
+   - Rename to Ship Log.
+   - Citations link to the official pages.
+   - Add a credits and licenses page.
+6. **Deploy and hosted checks:** restart persistence; supported, partly supported and unanswerable questions; citations; repeat import; permissions. Each labeled local, CI or hosted.
+7. **Record and portfolio:** update this section; add Ship Log to trifffling.com.
+
+**Risks:**
+- the free-tier daily embedding limit (the import resumes the next day if needed);
+- Hugo markup edge cases;
+- glossary aliases ("deployments" vs "Deployment").
+
 ## Research question and user
 
 - **Question:** can a small RAG app answer questions about IS373 course material *and show its evidence*: which chunks or graph facts it used, with citations that can be checked? Can it say "I don't know" when the material doesn't cover the question?
