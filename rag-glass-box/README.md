@@ -97,6 +97,7 @@ See **[LEARN.md](LEARN.md)** for a stage-by-stage walkthrough of the code.
 - The 2D map is a PCA projection, so distances are approximate. Ranking happens in the full 768 dimensions.
 - The knowledge graph is extracted by an LLM, so it can miss facts or invent odd entities. Entity matching is simple ("secretary" reaches "club secretary", but "applications" and "membership applications" stay separate nodes). The graph helps most on the Harbor Club files, which are full of roles and relationships, and less on the conceptual handouts.
 - Free-tier Gemini content may be used by Google to improve products. The corpora here are public course handouts and fictional fixtures only.
+- **Deploys:** every push to `main` that changes this folder is tested, published to `ghcr.io`, and picked up by the droplet's updater within a few minutes (see [DEPLOY.md](DEPLOY.md)).
 - No accounts. Locally it binds to `127.0.0.1` only. For hosting, the Docker image binds `0.0.0.0` inside the container and rate-limits the routes that spend Gemini quota. See **[DEPLOY.md](DEPLOY.md)**.
 
 Documents in `data/corpora/` are copied from the public is373-rag repository (commit in `data/corpora/SOURCE_COMMIT`) for local teaching use.
